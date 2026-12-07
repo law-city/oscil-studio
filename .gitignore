@@ -1,0 +1,15 @@
+oscil-project-*.json
+*.glb
+*.gltf
+*.mp4
+*.webm
+*.mov
+*.wav
+*.mp3
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+Thumbs.db
+verify_script_*
+*.log
