@@ -2,7 +2,7 @@
 
 A single-file, browser-based audio-reactive 3D & WebGL visual studio for music reels and live visuals — featuring 6 built-in procedural 3D/shader stages, `.glb`/`.gltf` model import, video/photo FX post-processing, 18+ timed lyric styles, 4 HUD themes, and offline 60s WebM export.
 
-**Live Demo (GitHub Pages):** `https://<your-username>.github.io/oscil-studio/`
+**Live Demo (GitHub Pages):** `https://<law-city>.github.io/oscil-studio/`
 
 ## Features
 - **WebGL & 3D Stages**: 6 procedural scenes (*The Ashen Canopy*, *Hollow Monoliths*, *Prism Crystal*, *Aurora Veil*, *Event Horizon*, *The Infinite Spans*) plus `.glb`/`.gltf` import, **Auto-Vibe Camera**, and **Cam Dots** beat-synced camera keyframes.
