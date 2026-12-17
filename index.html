@@ -5344,6 +5344,341 @@
       border-color: #ffffff;
     }
 
+    /* ==================== ENGINE MONITOR PILL & POPOVER ==================== */
+    .eng-mon-pill {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .eng-mon-pill:hover,
+    .eng-mon-pill.open {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: 0 0 10px var(--accent-soft);
+    }
+    .eng-mon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-bright);
+      box-shadow: 0 0 7px var(--accent-glow);
+      flex-shrink: 0;
+    }
+    .eng-mon-fps {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      min-width: 44px;
+      text-align: right;
+      color: var(--text-main);
+    }
+    .eng-mon-bar-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .eng-mon-bar-track {
+      width: 36px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .eng-mon-bar-fill {
+      display: block;
+      height: 100%;
+      width: 12%;
+      min-width: 8%;
+      border-radius: 99px;
+      background: var(--accent-bright);
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+    .eng-mon-metric {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-dim);
+      min-width: 22px;
+    }
+    /* Pill severity states */
+    .eng-mon-pill[data-state="warn"] {
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .eng-mon-pill[data-state="warn"] .eng-mon-dot,
+    .eng-mon-pill[data-state="warn"] .eng-mon-bar-fill {
+      background: #f59e0b;
+      box-shadow: 0 0 7px rgba(245, 158, 11, 0.55);
+    }
+    .eng-mon-pill[data-state="warn"] .eng-mon-metric {
+      color: #fcd34d;
+    }
+    .eng-mon-pill[data-state="crit"] {
+      border-color: rgba(255, 69, 96, 0.58);
+      background: rgba(255, 69, 96, 0.09);
+    }
+    .eng-mon-pill[data-state="crit"] .eng-mon-dot,
+    .eng-mon-pill[data-state="crit"] .eng-mon-bar-fill {
+      background: #ff4560;
+      box-shadow: 0 0 8px rgba(255, 69, 96, 0.65);
+    }
+    .eng-mon-pill[data-state="crit"] .eng-mon-metric {
+      color: #fda4af;
+    }
+
+    /* Engine Monitor Floating Popover (Body-Rooted) */
+    .eng-mon-popover {
+      position: fixed;
+      top: 52px;
+      right: 16px;
+      width: 288px;
+      padding: 11px 12px 12px;
+      border-radius: var(--radius);
+      background: var(--bg-panel-solid);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72), 0 0 24px var(--accent-soft);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 10040;
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+      color: var(--text-main);
+      font-family: var(--font-ui);
+    }
+    .eng-mon-popover.open {
+      display: flex;
+    }
+    .eng-mon-pop-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eng-mon-pop-title {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--text-dim);
+    }
+    .eng-mon-status-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+    .eng-mon-status-badge[data-state="warn"] {
+      border-color: rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+    }
+    .eng-mon-status-badge[data-state="crit"] {
+      border-color: rgba(255, 69, 96, 0.55);
+      background: rgba(255, 69, 96, 0.16);
+      color: #fda4af;
+    }
+    .eng-mon-gpu-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 7px;
+      border-radius: 5px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .eng-mon-gpu-name {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .eng-mon-hw-badge {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 1.5px 5px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+    .eng-mon-hw-badge.sw {
+      border-color: rgba(255, 69, 96, 0.6);
+      background: rgba(255, 69, 96, 0.18);
+      color: #fda4af;
+    }
+    .eng-mon-meters {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .eng-mon-meter-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .eng-mon-meter-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+    }
+    .eng-mon-meter-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 700;
+      color: var(--text-dim);
+      letter-spacing: 0.04em;
+    }
+    .eng-mon-est-tag {
+      font-size: 8px;
+      font-weight: 600;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+    .eng-mon-os-pill {
+      font-size: 8px;
+      font-weight: 700;
+      padding: 0 4px;
+      border-radius: 3px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      display: none;
+    }
+    .eng-mon-os-pill.visible { display: inline-block; }
+    .eng-mon-os-pill.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .eng-mon-os-pill.crit { background: rgba(255, 69, 96, 0.2); color: #fda4af; }
+    .eng-mon-meter-val {
+      font-variant-numeric: tabular-nums;
+      color: var(--text-main);
+    }
+    .eng-mon-meter-track {
+      width: 100%;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .eng-mon-meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: var(--accent-bright);
+      transition: width 0.25s ease, background-color 0.2s ease;
+    }
+    .eng-mon-meter-fill.warn { background: #f59e0b; }
+    .eng-mon-meter-fill.crit { background: #ff4560; }
+    .eng-mon-diag {
+      font-size: 11px;
+      line-height: 1.38;
+      padding: 7px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-dim);
+    }
+    .eng-mon-diag[data-state="warn"] {
+      border-color: rgba(245, 158, 11, 0.42);
+      background: rgba(245, 158, 11, 0.09);
+      color: #fde68a;
+    }
+    .eng-mon-diag[data-state="crit"] {
+      border-color: rgba(255, 69, 96, 0.48);
+      background: rgba(255, 69, 96, 0.11);
+      color: #fecdd3;
+    }
+    .eng-mon-foot {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 7px;
+      border-top: 1px solid var(--border);
+    }
+    .eng-mon-foot-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .eng-mon-preview-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--text-dim);
+    }
+    .eng-mon-safe-btn {
+      appearance: none;
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card-hover);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .eng-mon-safe-btn:hover {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+    .eng-mon-safe-btn.urgent {
+      background: var(--accent);
+      border-color: var(--accent-bright);
+      color: var(--accent-text);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+    .eng-mon-safe-btn.urgent:hover {
+      background: var(--accent-bright);
+      color: var(--accent-text);
+    }
+    .eng-mon-safe-btn.restore {
+      border-color: var(--accent-bright);
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+    }
+    .eng-mon-caption {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
     /* Floating live trim readout tooltip */
     .tl-trim-tooltip {
       position: fixed;
@@ -6191,6 +6526,15 @@
       </div>
 
       <div class="tb-group">
+        <button type="button" class="eng-mon-pill" id="engineMonitorPill" data-state="ok" aria-expanded="false" aria-controls="engineMonitorPopover" title="Engine Monitor — Live FPS, GPU, CPU &amp; Memory telemetry">
+          <span class="eng-mon-dot" id="engMonDot"></span>
+          <span class="eng-mon-fps" id="engMonPillFps">-- FPS</span>
+          <span class="eng-mon-bar-wrap">
+            <span class="eng-mon-bar-track"><span class="eng-mon-bar-fill" id="engMonPillBar"></span></span>
+            <span class="eng-mon-metric" id="engMonPillMetric">GPU</span>
+          </span>
+        </button>
+
         <div class="theme-dots" title="UI accent theme">
           <button type="button" class="theme-dot active" data-theme-set="mono" style="background:#10b981;" title="Brutalist Forest (Emerald)"></button>
           <button type="button" class="theme-dot" data-theme-set="cyan" style="background:#8476b0;" title="Minimal Wave (Purple)"></button>
@@ -8397,6 +8741,56 @@
 
   <!-- ==================== FLOATING TIMELINE TRIM TOOLTIP ==================== -->
   <div class="tl-trim-tooltip" id="tlTrimTooltip" aria-hidden="true"></div>
+
+  <!-- ==================== ENGINE MONITOR POPOVER (BODY-ROOTED) ==================== -->
+  <div class="eng-mon-popover" id="engineMonitorPopover" role="dialog" aria-label="Engine Performance Monitor">
+    <div class="eng-mon-pop-head">
+      <span class="eng-mon-pop-title">ENGINE MONITOR</span>
+      <span class="eng-mon-status-badge" id="engMonStatusBadge" data-state="ok">SMOOTH</span>
+    </div>
+    <div class="eng-mon-gpu-row">
+      <span class="eng-mon-gpu-name" id="engMonGpuName" title="Detected WebGL Renderer">Detecting GPU…</span>
+      <span class="eng-mon-hw-badge" id="engMonHwBadge">HW ACCEL</span>
+    </div>
+    <div class="eng-mon-meters">
+      <div class="eng-mon-meter-row">
+        <div class="eng-mon-meter-top">
+          <span class="eng-mon-meter-lbl">FPS</span>
+          <span class="eng-mon-meter-val" id="engMonFpsVal">-- fps (-- ms)</span>
+        </div>
+        <div class="eng-mon-meter-track"><div class="eng-mon-meter-fill" id="engMonFpsBar"></div></div>
+      </div>
+      <div class="eng-mon-meter-row">
+        <div class="eng-mon-meter-top">
+          <span class="eng-mon-meter-lbl">GPU <span class="eng-mon-est-tag" id="engMonGpuEstTag" style="display:none;">Est.</span></span>
+          <span class="eng-mon-meter-val" id="engMonGpuVal">0.0 ms · 0%</span>
+        </div>
+        <div class="eng-mon-meter-track"><div class="eng-mon-meter-fill" id="engMonGpuBar"></div></div>
+      </div>
+      <div class="eng-mon-meter-row">
+        <div class="eng-mon-meter-top">
+          <span class="eng-mon-meter-lbl">CPU <span class="eng-mon-os-pill" id="engMonOsPressure">OS: Nominal</span></span>
+          <span class="eng-mon-meter-val" id="engMonCpuVal">0.0 ms · 0%</span>
+        </div>
+        <div class="eng-mon-meter-track"><div class="eng-mon-meter-fill" id="engMonCpuBar"></div></div>
+      </div>
+      <div class="eng-mon-meter-row">
+        <div class="eng-mon-meter-top">
+          <span class="eng-mon-meter-lbl">MEM</span>
+          <span class="eng-mon-meter-val" id="engMonMemVal">0 MB · 0%</span>
+        </div>
+        <div class="eng-mon-meter-track"><div class="eng-mon-meter-fill" id="engMonMemBar"></div></div>
+      </div>
+    </div>
+    <div class="eng-mon-diag" id="engMonDiag" data-state="ok">Smooth · All systems nominal</div>
+    <div class="eng-mon-foot">
+      <div class="eng-mon-foot-row">
+        <span class="eng-mon-preview-lbl" id="engMonPreviewLbl">Preview: Auto</span>
+        <button type="button" class="eng-mon-safe-btn" id="engMonSafePreviewBtn">Safe Preview</button>
+      </div>
+      <div class="eng-mon-caption">Preview only — WebCodecs export always renders at full quality.</div>
+    </div>
+  </div>
 
   <!-- ==================== AUDIO REACTIVITY POPOVER (BODY-ROOTED) ==================== -->
   <div class="tl-react-popover" id="reactPopover" role="dialog" aria-label="Audio reactivity controls">
@@ -26770,6 +27164,9 @@
           if (!gl) throw new Error('WebGL is not supported in this browser.');
 
           khrParallelCompile = gl.getExtension('KHR_parallel_shader_compile');
+          if (typeof OscilPerfMonitor !== 'undefined' && typeof OscilPerfMonitor.attachWebGL === 'function') {
+            OscilPerfMonitor.attachWebGL(gl);
+          }
           try {
             const maxTex = Number(gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 4096;
             glMaxTexSize = Math.max(1024, Math.min(16384, maxTex));
@@ -38910,6 +39307,7 @@ if __name__ == "__main__":
         window.addEventListener('resize', () => {
           closeReactPopover();
           closeClipContextMenu();
+          if (typeof OscilPerfMonitor !== 'undefined') OscilPerfMonitor.closePopover();
           refreshTimelineZoomViews();
         });
         document.addEventListener('pointerdown', (e) => {
@@ -39022,7 +39420,13 @@ if __name__ == "__main__":
           markCompDirty(200);
           const labels = { auto: 'Auto (Adaptive)', 1: 'Full (100%)', 0.5: 'Half (1/2)', 0.25: 'Quarter (1/4)' };
           showToast(`Preview Resolution: ${labels[state.previewScale] || 'Auto (Adaptive)'}`);
+          if (typeof OscilPerfMonitor !== 'undefined' && typeof OscilPerfMonitor.onPreviewScaleChanged === 'function') {
+            OscilPerfMonitor.onPreviewScaleChanged();
+          }
         });
+        if (typeof OscilPerfMonitor !== 'undefined' && typeof OscilPerfMonitor.bindUI === 'function') {
+          OscilPerfMonitor.bindUI();
+        }
 
         $('viewportGridSelect')?.addEventListener('change', (e) => {
           pushUndoSnapshot('Change viewport grid');
@@ -40396,6 +40800,7 @@ if __name__ == "__main__":
             }
             closeClipContextMenu();
             closeTlAddMenu();
+            if (typeof OscilPerfMonitor !== 'undefined') OscilPerfMonitor.closePopover();
             clearMultiSelection();
             if (document.activeElement === $('tlRulerSlot') && loopRange.enabled) {
               clearLoopRange();
@@ -40458,6 +40863,676 @@ if __name__ == "__main__":
       const _tmpTintC = [0, 0, 0];
       const _tmpFogRgb = [0, 0, 0];
 
+      // =======================================================================
+      // ENGINE MONITOR (REAL-TIME READ-ONLY GPU / CPU / MEM / HW-ACCEL TELEMETRY)
+      // =======================================================================
+      const OscilPerfMonitor = (() => {
+        const BUDGET_MS = 16.67;
+        const UI_INTERVAL_MS = 330; // ~3 Hz DOM refresh (zero self-induced lag)
+        const EMA_ALPHA = 0.14;
+        const MAX_PENDING_QUERIES = 6;
+        const SW_REGEX = /swiftshader|llvmpipe|software|basic render driver|mesa offscreen|microsoft basic/i;
+
+        let glCtx = null;
+        let timerExt = null;
+        let timerMode = 'none'; // 'webgl2' | 'webgl1' | 'none'
+        const pendingQueries = [];
+        let activeQuery = null;
+
+        let rawRenderer = '';
+        let cleanGpuName = 'WebGL GPU';
+        let isSoftwareRenderer = false;
+        let gpuIsEstimated = true;
+
+        let lastRafMs = 0;
+        let emaFrameMs = 16.67;
+        let emaFps = 60;
+        let emaGpuMs = 2.0;
+        let emaCpuMs = 2.0;
+        let gpuPassStartMs = 0;
+        let lastUiFlushMs = 0;
+        let hasValidSample = false;
+
+        let osPressureState = ''; // '' | 'nominal' | 'fair' | 'serious' | 'critical'
+        let pressureObserver = null;
+
+        let popoverOpen = false;
+        let uiBound = false;
+        let safePreviewActive = false;
+        let savedPreviewScale = null;
+        let safePreviewTarget = null;
+        let isDispatchingSafePreview = false;
+
+        // Latest computed snapshot (read-only for UI & diagnostics)
+        const snap = {
+          fps: 60,
+          frameMs: 16.67,
+          gpuMs: 0,
+          gpuPct: 0,
+          gpuEst: true,
+          cpuMs: 0,
+          cpuPct: 0,
+          osPressure: '',
+          memMb: 0,
+          memPct: 0,
+          isSoftwareRenderer: false,
+          gpuName: 'WebGL GPU',
+          rawRenderer: '',
+          state: 'ok',       // 'ok' | 'warn' | 'crit'
+          statusText: 'SMOOTH',
+          pillMetric: 'GPU',
+          pillPct: 0,
+          diagnosis: 'Smooth · All systems nominal'
+        };
+
+        function cleanRendererName(raw) {
+          const s = String(raw || '').trim();
+          if (!s) return 'WebGL Renderer';
+          if (/swiftshader/i.test(s)) return 'SwiftShader (Software)';
+          if (/llvmpipe/i.test(s)) return 'LLVMpipe (Software)';
+          if (/microsoft basic render/i.test(s)) return 'Basic Render Driver (SW)';
+          let out = s;
+          // Unwrap ANGLE (Vendor, Device String ..., Backend)
+          if (/^ANGLE\s*\(/i.test(out)) {
+            const inner = out.replace(/^ANGLE\s*\(/i, '').replace(/\)\s*$/, '');
+            const parts = inner.split(',').map((p) => p.trim()).filter(Boolean);
+            out = (parts.length >= 2) ? parts[1] : (parts[0] || inner);
+            out = out.replace(/^ANGLE\s+Metal\s+Renderer:\s*/i, '');
+          }
+          // Strip PCI device IDs, Direct3D/shader-model/backend suffixes, and extra parentheticals
+          out = out
+            .replace(/\(\s*0x[0-9a-fA-F]+\s*\)/g, '')
+            .replace(/\b0x[0-9a-fA-F]+\b/g, '')
+            .replace(/\bDirect3D\d*\b.*$/i, '')
+            .replace(/\bD3D\d+\b.*$/i, '')
+            .replace(/\bvs_\d+_\d+\b.*$/i, '')
+            .replace(/\bps_\d+_\d+\b.*$/i, '')
+            .replace(/\bOpenGL\b.*$/i, '')
+            .replace(/\bVulkan\b.*$/i, '')
+            .replace(/\([^)]*\)/g, '')
+            .replace(/\s{2,}/g, ' ')
+            .replace(/[\s,-]+$/, '')
+            .trim();
+          return (out || 'WebGL Renderer').slice(0, 42);
+        }
+
+        function attachWebGL(nextGl) {
+          glCtx = nextGl || null;
+          timerExt = null;
+          timerMode = 'none';
+          pendingQueries.length = 0;
+          activeQuery = null;
+          gpuIsEstimated = true;
+          if (!glCtx) return;
+
+          // 1. Hardware Acceleration / Software Renderer detection (feature-detected, safe across all browsers)
+          try {
+            let r = '';
+            const dbg = glCtx.getExtension('WEBGL_debug_renderer_info');
+            if (dbg) {
+              r = String(glCtx.getParameter(dbg.UNMASKED_RENDERER_WEBGL) || '');
+            }
+            if (!r) {
+              r = String(glCtx.getParameter(glCtx.RENDERER) || '');
+            }
+            rawRenderer = r;
+            isSoftwareRenderer = SW_REGEX.test(r);
+            cleanGpuName = cleanRendererName(r);
+          } catch (_) {
+            rawRenderer = '';
+            isSoftwareRenderer = false;
+            cleanGpuName = 'WebGL GPU';
+          }
+
+          // 2. Non-blocking GPU timer query extension detection (WebGL2 or WebGL1)
+          try {
+            const isWebGL2 = (typeof WebGL2RenderingContext !== 'undefined') && (glCtx instanceof WebGL2RenderingContext);
+            if (isWebGL2) {
+              const ext2 = glCtx.getExtension('EXT_disjoint_timer_query_webgl2');
+              if (ext2 && typeof glCtx.createQuery === 'function') {
+                timerExt = ext2;
+                timerMode = 'webgl2';
+                gpuIsEstimated = false;
+              }
+            }
+            if (!timerExt) {
+              const ext1 = glCtx.getExtension('EXT_disjoint_timer_query');
+              if (ext1 && typeof ext1.createQueryEXT === 'function') {
+                timerExt = ext1;
+                timerMode = 'webgl1';
+                gpuIsEstimated = false;
+              }
+            }
+          } catch (_) {
+            timerExt = null;
+            timerMode = 'none';
+            gpuIsEstimated = true;
+          }
+
+          snap.gpuName = cleanGpuName;
+          snap.rawRenderer = rawRenderer;
+          snap.isSoftwareRenderer = isSoftwareRenderer;
+          snap.gpuEst = gpuIsEstimated;
+          syncGpuHeaderDOM();
+        }
+
+        function initPressureObserver() {
+          if (pressureObserver || typeof PressureObserver !== 'function') return;
+          try {
+            pressureObserver = new PressureObserver((records) => {
+              if (!records || !records.length) return;
+              const last = records[records.length - 1];
+              if (last && typeof last.state === 'string') {
+                osPressureState = last.state.toLowerCase();
+              }
+            });
+            const obsRes = pressureObserver.observe('cpu', { sampleInterval: 1000 });
+            if (obsRes && typeof obsRes.catch === 'function') {
+              obsRes.catch(() => { pressureObserver = null; });
+            }
+          } catch (_) {
+            pressureObserver = null;
+          }
+        }
+
+        function onFrameStart(nowMs) {
+          if (document.visibilityState !== 'visible') {
+            lastRafMs = 0;
+            return;
+          }
+          if (lastRafMs > 0) {
+            const dt = nowMs - lastRafMs;
+            if (dt > 1 && dt < 1000) {
+              if (!hasValidSample) {
+                emaFrameMs = dt;
+                hasValidSample = true;
+              } else {
+                emaFrameMs += EMA_ALPHA * (dt - emaFrameMs);
+              }
+              emaFps = Math.max(1, Math.min(240, 1000 / Math.max(4, emaFrameMs)));
+            }
+          }
+          lastRafMs = nowMs;
+          pollPendingGpuQueries();
+        }
+
+        function beginGpuPass() {
+          gpuPassStartMs = performance.now();
+          if (activeQuery || !glCtx || !timerExt || glContextLost || pendingQueries.length >= MAX_PENDING_QUERIES) return;
+          try {
+            if (timerMode === 'webgl2') {
+              const q = glCtx.createQuery();
+              if (q) {
+                glCtx.beginQuery(timerExt.TIME_ELAPSED_EXT, q);
+                activeQuery = q;
+              }
+            } else if (timerMode === 'webgl1') {
+              const q = timerExt.createQueryEXT();
+              if (q) {
+                timerExt.beginQueryEXT(timerExt.TIME_ELAPSED_EXT, q);
+                activeQuery = q;
+              }
+            }
+          } catch (_) {
+            activeQuery = null;
+          }
+        }
+
+        function endGpuPass() {
+          const submitMs = Math.max(0, performance.now() - gpuPassStartMs);
+          if (activeQuery && glCtx && timerExt && !glContextLost) {
+            try {
+              if (timerMode === 'webgl2') {
+                glCtx.endQuery(timerExt.TIME_ELAPSED_EXT);
+              } else if (timerMode === 'webgl1') {
+                timerExt.endQueryEXT(timerExt.TIME_ELAPSED_EXT);
+              }
+              pendingQueries.push(activeQuery);
+            } catch (_) {
+              deleteQuerySafe(activeQuery);
+            }
+            activeQuery = null;
+          } else {
+            // Fallback when timer queries unavailable: combine render-pass submission time with frame interval slack
+            const estMs = Math.max(submitMs, emaFrameMs > 20 ? (emaFrameMs - 2.0) * 0.72 : submitMs * 1.15);
+            emaGpuMs += EMA_ALPHA * (estMs - emaGpuMs);
+            gpuIsEstimated = true;
+          }
+        }
+
+        function deleteQuerySafe(q) {
+          if (!q || !glCtx || !timerExt) return;
+          try {
+            if (timerMode === 'webgl2') glCtx.deleteQuery(q);
+            else if (timerMode === 'webgl1') timerExt.deleteQueryEXT(q);
+          } catch (_) {}
+        }
+
+        function pollPendingGpuQueries() {
+          if (!glCtx || !timerExt || !pendingQueries.length || glContextLost) return;
+          try {
+            const disjoint = Boolean(glCtx.getParameter(timerExt.GPU_DISJOINT_EXT));
+            if (disjoint) {
+              while (pendingQueries.length) deleteQuerySafe(pendingQueries.shift());
+              return;
+            }
+            while (pendingQueries.length) {
+              const q = pendingQueries[0];
+              const avail = timerMode === 'webgl2'
+                ? glCtx.getQueryParameter(q, glCtx.QUERY_RESULT_AVAILABLE)
+                : timerExt.getQueryObjectEXT(q, timerExt.QUERY_RESULT_AVAILABLE_EXT);
+              if (!avail) break;
+              const ns = timerMode === 'webgl2'
+                ? Number(glCtx.getQueryParameter(q, glCtx.QUERY_RESULT))
+                : Number(timerExt.getQueryObjectEXT(q, timerExt.QUERY_RESULT_EXT));
+              pendingQueries.shift();
+              deleteQuerySafe(q);
+              if (Number.isFinite(ns) && ns >= 0 && ns < 2e9) {
+                const ms = ns / 1e6;
+                emaGpuMs += EMA_ALPHA * (ms - emaGpuMs);
+                gpuIsEstimated = false;
+              }
+            }
+          } catch (_) {
+            while (pendingQueries.length) deleteQuerySafe(pendingQueries.shift());
+          }
+        }
+
+        function estimateSessionMemory() {
+          // 1. Chromium JS heap (if exposed)
+          let heapMb = 0;
+          let heapPct = 0;
+          try {
+            const pm = performance && performance.memory;
+            if (pm && Number.isFinite(pm.usedJSHeapSize) && pm.usedJSHeapSize > 0) {
+              heapMb = pm.usedJSHeapSize / (1024 * 1024);
+              if (Number.isFinite(pm.jsHeapSizeLimit) && pm.jsHeapSizeLimit > 0) {
+                heapPct = (pm.usedJSHeapSize / pm.jsHeapSizeLimit) * 100;
+              }
+            }
+          } catch (_) {}
+
+          // 2. Lightweight read-only tally of loaded session media + active WebGL FBO footprint (works in ALL browsers)
+          let sessionMb = 0;
+          try {
+            const w = glCanvas ? (glCanvas.width || 720) : 720;
+            const h = glCanvas ? (glCanvas.height || 1280) : 1280;
+            // ~12 RGBA offscreen FBO textures in pipeline
+            sessionMb += (w * h * 4 * 12) / (1024 * 1024);
+            if (typeof mediaAssets !== 'undefined' && mediaAssets) {
+              mediaAssets.forEach((a) => {
+                if (!a) return;
+                const aw = a.width || 720;
+                const ah = a.height || 1280;
+                sessionMb += ((aw * ah * 4) / (1024 * 1024)) * (a.type === 'video' ? 4 : 1.5);
+              });
+            }
+            if (typeof audioAssets !== 'undefined' && audioAssets) {
+              audioAssets.forEach((a) => {
+                if (a && a.buffer) {
+                  sessionMb += (a.buffer.length * a.buffer.numberOfChannels * 4) / (1024 * 1024);
+                }
+              });
+            }
+          } catch (_) {}
+
+          const totalMb = Math.max(1, Math.round(heapMb + sessionMb));
+          const estSessionPct = Math.min(100, (totalMb / 1024) * 100);
+          const pct = Math.max(0, Math.min(100, Math.round(Math.max(heapPct, estSessionPct))));
+          return { memMb: totalMb, memPct: pct };
+        }
+
+        function onFrameEnd(workStartMs, nowMs) {
+          const cpuMs = Math.max(0, performance.now() - workStartMs);
+          emaCpuMs += EMA_ALPHA * (cpuMs - emaCpuMs);
+          if (nowMs - lastUiFlushMs >= UI_INTERVAL_MS) {
+            lastUiFlushMs = nowMs;
+            refreshSnapshotAndDOM();
+          }
+        }
+
+        function getPreviewScaleLabel(val) {
+          const k = String(normalizePreviewScale(val));
+          if (k === '1') return 'Full';
+          if (k === '0.5') return 'Half';
+          if (k === '0.25') return '1/4';
+          return 'Auto';
+        }
+
+        function computeDiagnosis() {
+          const fps = Math.round(emaFps);
+          const frameMs = Number(emaFrameMs.toFixed(1));
+          // Physical throughput cap: on high-refresh Windows ANGLE/D3D11, sustained per-frame GPU time
+          // cannot exceed frameMs when smoothly hitting >=55fps (excess is swapchain/preemption latency)
+          const rawGpuMs = Math.max(0, emaGpuMs);
+          const effectiveGpuMs = (fps >= 55 && rawGpuMs > emaFrameMs)
+            ? Math.min(rawGpuMs, emaFrameMs * 0.85)
+            : rawGpuMs;
+          const gpuMs = Number(effectiveGpuMs.toFixed(1));
+          const gpuPct = Math.max(1, Math.min(100, Math.round((effectiveGpuMs / BUDGET_MS) * 100)));
+          const cpuMs = Number(emaCpuMs.toFixed(1));
+          const cpuPct = Math.max(1, Math.min(100, Math.round((emaCpuMs / BUDGET_MS) * 100)));
+          const { memMb, memPct } = estimateSessionMemory();
+
+          let stateLvl = 'ok';
+          let statusText = 'SMOOTH';
+          let pillMetric = 'GPU';
+          let pillPct = gpuPct;
+          let diagnosis = 'Smooth · All systems nominal';
+
+          const osSevere = (osPressureState === 'serious' || osPressureState === 'critical');
+
+          if (isSoftwareRenderer) {
+            stateLvl = 'crit';
+            statusText = 'SOFTWARE GPU';
+            pillMetric = 'SW!';
+            pillPct = Math.max(gpuPct, 90);
+            diagnosis = 'Software rendering detected — enable Hardware Acceleration in browser settings';
+          } else if (fps < 28 || (fps < 48 && (gpuPct >= 85 || cpuPct >= 85))) {
+            stateLvl = 'crit';
+            statusText = 'BOTTLENECK';
+            if (cpuPct > gpuPct && cpuPct >= 85) {
+              pillMetric = 'CPU';
+              pillPct = cpuPct;
+              diagnosis = 'High CPU load — close heavy browser tabs or pause background apps';
+            } else {
+              pillMetric = 'GPU';
+              pillPct = Math.max(gpuPct, fps < 28 ? 90 : gpuPct);
+              diagnosis = 'High GPU shader load — switch to Safe Preview for smoother playback';
+            }
+          } else if (fps < 52 || osSevere || memPct >= 85) {
+            stateLvl = 'warn';
+            statusText = 'STRAINED';
+            if (memPct >= 85) {
+              pillMetric = 'MEM';
+              pillPct = memPct;
+              diagnosis = 'High memory usage — remove unused media clips to free RAM';
+            } else if (osSevere || (cpuPct > gpuPct && cpuPct >= 65)) {
+              pillMetric = 'CPU';
+              pillPct = Math.max(cpuPct, osSevere ? 75 : cpuPct);
+              diagnosis = 'High CPU load — close heavy browser tabs or pause background apps';
+            } else {
+              pillMetric = 'GPU';
+              pillPct = Math.max(gpuPct, fps < 52 ? 68 : gpuPct);
+              diagnosis = 'Moderate GPU load — Safe Preview can boost frame rate if needed';
+            }
+          } else {
+            // Smooth (>= 52 FPS & HW accelerated): never falsely flag BOTTLENECK or STRAINED
+            stateLvl = 'ok';
+            statusText = 'SMOOTH';
+            pillMetric = 'GPU';
+            pillPct = gpuPct;
+            diagnosis = 'Smooth · All systems nominal';
+          }
+
+          snap.fps = fps;
+          snap.frameMs = frameMs;
+          snap.gpuMs = gpuMs;
+          snap.gpuPct = gpuPct;
+          snap.gpuEst = gpuIsEstimated;
+          snap.cpuMs = cpuMs;
+          snap.cpuPct = cpuPct;
+          snap.osPressure = osPressureState;
+          snap.memMb = memMb;
+          snap.memPct = memPct;
+          snap.isSoftwareRenderer = isSoftwareRenderer;
+          snap.gpuName = cleanGpuName;
+          snap.rawRenderer = rawRenderer;
+          snap.state = stateLvl;
+          snap.statusText = statusText;
+          snap.pillMetric = pillMetric;
+          snap.pillPct = pillPct;
+          snap.diagnosis = diagnosis;
+        }
+
+        function setBarFill(el, pct, forceSeverity = '') {
+          if (!el) return;
+          el.style.width = `${Math.max(5, Math.min(100, Math.round(pct)))}%`;
+          const cls = forceSeverity !== ''
+            ? forceSeverity
+            : (pct >= 85 ? 'crit' : (pct >= 65 ? 'warn' : ''));
+          el.classList.toggle('warn', cls === 'warn');
+          el.classList.toggle('crit', cls === 'crit');
+        }
+
+        function syncGpuHeaderDOM() {
+          const nameEl = $('engMonGpuName');
+          if (nameEl) {
+            nameEl.textContent = cleanGpuName;
+            nameEl.title = rawRenderer || cleanGpuName;
+          }
+          const hwEl = $('engMonHwBadge');
+          if (hwEl) {
+            hwEl.textContent = isSoftwareRenderer ? 'SW RENDER' : 'HW ACCEL';
+            hwEl.classList.toggle('sw', isSoftwareRenderer);
+          }
+        }
+
+        function syncSafePreviewDOM() {
+          const curScale = normalizePreviewScale(state.previewScale);
+          const lbl = $('engMonPreviewLbl');
+          if (lbl) lbl.textContent = `Preview: ${getPreviewScaleLabel(curScale)}`;
+          const btn = $('engMonSafePreviewBtn');
+          if (btn) {
+            if (safePreviewActive && savedPreviewScale !== null) {
+              btn.textContent = 'Restore Preview';
+              btn.classList.remove('urgent');
+              btn.classList.add('restore');
+              btn.title = `Restore previous Preview Quality (${getPreviewScaleLabel(savedPreviewScale)})`;
+            } else {
+              btn.textContent = 'Safe Preview';
+              btn.classList.remove('restore');
+              const isUrgent = snap.state !== 'ok' || isSoftwareRenderer;
+              btn.classList.toggle('urgent', isUrgent);
+              btn.title = 'Lower live preview resolution for smoother playback (export always stays 100%)';
+            }
+          }
+        }
+
+        function refreshSnapshotAndDOM() {
+          computeDiagnosis();
+
+          // Always update compact top-bar pill (3 Hz)
+          const pill = $('engineMonitorPill');
+          if (pill) {
+            if (pill.dataset.state !== snap.state) pill.dataset.state = snap.state;
+          }
+          const pFps = $('engMonPillFps');
+          if (pFps) pFps.textContent = `${snap.fps} FPS`;
+          const pBar = $('engMonPillBar');
+          if (pBar) pBar.style.width = `${Math.max(8, Math.min(100, Math.round(snap.pillPct)))}%`;
+          const pMet = $('engMonPillMetric');
+          if (pMet) pMet.textContent = snap.pillMetric;
+
+          // Update popover meters only while open (zero wasted DOM work when collapsed!)
+          if (!popoverOpen) return;
+
+          const badge = $('engMonStatusBadge');
+          if (badge) {
+            badge.textContent = snap.statusText;
+            badge.dataset.state = snap.state;
+          }
+          syncGpuHeaderDOM();
+
+          const fpsVal = $('engMonFpsVal');
+          if (fpsVal) fpsVal.textContent = `${snap.fps} fps (${snap.frameMs.toFixed(1)} ms)`;
+          const fpsPct = Math.max(5, Math.min(100, Math.round((snap.fps / 60) * 100)));
+          const fpsSev = snap.fps >= 50 ? 'ok' : (snap.fps >= 30 ? 'warn' : 'crit');
+          setBarFill($('engMonFpsBar'), fpsPct, fpsSev);
+
+          const gpuEst = $('engMonGpuEstTag');
+          if (gpuEst) gpuEst.style.display = snap.gpuEst ? '' : 'none';
+          const gpuVal = $('engMonGpuVal');
+          if (gpuVal) gpuVal.textContent = `${snap.gpuMs.toFixed(1)} ms · ${snap.gpuPct}%`;
+          setBarFill($('engMonGpuBar'), snap.gpuPct);
+
+          const cpuVal = $('engMonCpuVal');
+          if (cpuVal) cpuVal.textContent = `${snap.cpuMs.toFixed(1)} ms · ${snap.cpuPct}%`;
+          setBarFill($('engMonCpuBar'), snap.cpuPct);
+
+          const osEl = $('engMonOsPressure');
+          if (osEl) {
+            if (snap.osPressure) {
+              const label = snap.osPressure.charAt(0).toUpperCase() + snap.osPressure.slice(1);
+              osEl.textContent = `OS: ${label}`;
+              osEl.classList.add('visible');
+              osEl.classList.toggle('warn', snap.osPressure === 'fair');
+              osEl.classList.toggle('crit', snap.osPressure === 'serious' || snap.osPressure === 'critical');
+            } else {
+              osEl.classList.remove('visible');
+            }
+          }
+
+          const memVal = $('engMonMemVal');
+          if (memVal) memVal.textContent = `${snap.memMb} MB · ${snap.memPct}%`;
+          setBarFill($('engMonMemBar'), snap.memPct);
+
+          const diag = $('engMonDiag');
+          if (diag) {
+            diag.textContent = snap.diagnosis;
+            diag.dataset.state = snap.state;
+          }
+          syncSafePreviewDOM();
+        }
+
+        function positionPopover() {
+          const pill = $('engineMonitorPill');
+          const pop = $('engineMonitorPopover');
+          if (!pill || !pop) return;
+          const r = pill.getBoundingClientRect();
+          const popW = pop.offsetWidth || 288;
+          const popH = pop.offsetHeight || 290;
+          const left = Math.max(8, Math.min((window.innerWidth || 1280) - popW - 8, r.right - popW));
+          const top = Math.max(8, Math.min((window.innerHeight || 800) - popH - 8, r.bottom + 6));
+          pop.style.left = `${Math.round(left)}px`;
+          pop.style.top = `${Math.round(top)}px`;
+          pop.style.right = 'auto';
+        }
+
+        function openPopover() {
+          const pop = $('engineMonitorPopover');
+          const pill = $('engineMonitorPill');
+          if (!pop || !pill) return;
+          popoverOpen = true;
+          pop.classList.add('open');
+          pill.classList.add('open');
+          pill.setAttribute('aria-expanded', 'true');
+          refreshSnapshotAndDOM();
+          positionPopover();
+        }
+
+        function closePopover() {
+          const pop = $('engineMonitorPopover');
+          const pill = $('engineMonitorPill');
+          popoverOpen = false;
+          if (pop) pop.classList.remove('open');
+          if (pill) {
+            pill.classList.remove('open');
+            pill.setAttribute('aria-expanded', 'false');
+          }
+        }
+
+        function toggleSafePreview() {
+          const sel = $('previewResSelect');
+          if (!sel) return;
+          isDispatchingSafePreview = true;
+          try {
+            if (safePreviewActive && savedPreviewScale !== null) {
+              const restoreVal = String(savedPreviewScale);
+              safePreviewActive = false;
+              savedPreviewScale = null;
+              safePreviewTarget = null;
+              sel.value = restoreVal;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            } else {
+              const cur = String(normalizePreviewScale(state.previewScale));
+              savedPreviewScale = cur;
+              const target = (isSoftwareRenderer || snap.fps < 20)
+                ? '0.25'
+                : (cur === '0.5' ? '0.25' : '0.5');
+              safePreviewTarget = target;
+              safePreviewActive = true;
+              sel.value = target;
+              sel.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+          } finally {
+            isDispatchingSafePreview = false;
+          }
+          syncSafePreviewDOM();
+        }
+
+        function onPreviewScaleChanged() {
+          if (!isDispatchingSafePreview && safePreviewActive) {
+            const cur = String(normalizePreviewScale(state.previewScale));
+            if (cur !== safePreviewTarget) {
+              safePreviewActive = false;
+              savedPreviewScale = null;
+              safePreviewTarget = null;
+            }
+          }
+          syncSafePreviewDOM();
+        }
+
+        function bindUI() {
+          if (uiBound) return;
+          uiBound = true;
+          initPressureObserver();
+
+          $('engineMonitorPill')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (popoverOpen) closePopover();
+            else openPopover();
+          });
+          $('engMonSafePreviewBtn')?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSafePreview();
+          });
+          document.addEventListener('pointerdown', (e) => {
+            if (!popoverOpen) return;
+            if (!e.target.closest('#engineMonitorPopover') && !e.target.closest('#engineMonitorPill')) {
+              closePopover();
+            }
+          });
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState !== 'visible') {
+              lastRafMs = 0;
+            }
+          });
+          syncGpuHeaderDOM();
+          syncSafePreviewDOM();
+        }
+
+        return {
+          attachWebGL,
+          bindUI,
+          onFrameStart,
+          beginGpuPass,
+          endGpuPass,
+          onFrameEnd,
+          openPopover,
+          closePopover,
+          toggleSafePreview,
+          onPreviewScaleChanged,
+          cleanRendererName,
+          _simulateMetricsForTest: (m) => {
+            if (!m) return;
+            if (typeof m.fps === 'number') emaFps = m.fps;
+            if (typeof m.frameMs === 'number') emaFrameMs = m.frameMs;
+            if (typeof m.gpuMs === 'number') emaGpuMs = m.gpuMs;
+            if (typeof m.cpuMs === 'number') emaCpuMs = m.cpuMs;
+            if (typeof m.isSoftwareRenderer === 'boolean') isSoftwareRenderer = m.isSoftwareRenderer;
+            if (typeof m.rawRenderer === 'string') {
+              rawRenderer = m.rawRenderer;
+              cleanGpuName = cleanRendererName(m.rawRenderer);
+            }
+            if (typeof m.osPressure === 'string') osPressureState = m.osPressure;
+            refreshSnapshotAndDOM();
+          },
+          forceRefresh: () => refreshSnapshotAndDOM(),
+          getSnapshot: () => ({ ...snap, safePreviewActive, savedPreviewScale })
+        };
+      })();
+
       function renderFrame(nowMs) {
         mainRenderRafId = 0;
         if (isExporting || exportState.active || isOfflineExporting || isMediaRecorderExporting) return;
@@ -40469,6 +41544,8 @@ if __name__ == "__main__":
           frameAccumulatorMs = 0;
           return;
         }
+
+        OscilPerfMonitor.onFrameStart(nowMs);
 
         const projFps = getProjectFps();
         const targetIntervalMs = timeline.isPlaying ? (1000 / projFps) : TARGET_FRAME_MS;
@@ -40513,7 +41590,10 @@ if __name__ == "__main__":
         drawBlenderGrid(liveElapsed);
         drawWaveformTimeline();
 
+        OscilPerfMonitor.beginGpuPass();
         renderCompositionPass(nowMs, liveElapsed, false);
+        OscilPerfMonitor.endGpuPass();
+        OscilPerfMonitor.onFrameEnd(workStartMs, nowMs);
 
         if (timeline.isPlaying) {
           const workMs = performance.now() - workStartMs;
