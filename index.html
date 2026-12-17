@@ -2972,10 +2972,11 @@
       overflow-x: hidden;
     }
     .tl-tracks-rows {
+      position: relative;
       display: flex;
       flex-direction: column;
-      flex: 1 1 auto;
-      min-height: 0;
+      flex: 1 0 auto;
+      min-height: 100%;
     }
     .tl-track-row {
       display: grid;
@@ -2985,14 +2986,18 @@
       min-width: 0;
     }
     .tl-track-row.tl-ruler-reserve {
+      position: sticky;
+      top: 0;
+      z-index: 35;
       height: 22px;
       flex: 0 0 22px;
-      background: rgba(10, 14, 19, 0.88);
-      border-bottom: 1px solid rgba(148, 168, 184, 0.16);
+      background: var(--bg-app, #070a09);
+      border-bottom: 1px solid rgba(148, 168, 184, 0.22);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.42);
     }
     .tl-track-row.tl-ruler-reserve .tl-track-lane {
       position: relative;
-      background-color: rgba(6, 9, 13, 0.92);
+      background-color: var(--bg-app, #070a09);
       cursor: pointer;
       user-select: none;
       touch-action: none;
@@ -3201,7 +3206,11 @@
     .tl-txt-clip.dragging,
     .tl-sub-clip.dragging { cursor: grabbing; z-index: 30; opacity: 0.88; }
     .tl-txt-clip.multi-selected,
-    .tl-sub-clip.multi-selected { outline: 1.5px solid #34d399 !important; z-index: 7; }
+    .tl-sub-clip.multi-selected {
+      outline: 1.5px solid var(--accent-bright) !important;
+      box-shadow: 0 0 0 1px var(--accent-glow), 0 0 10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+      z-index: 12;
+    }
     .tl-txt-label,
     .tl-sub-label {
       position: relative;
@@ -3369,11 +3378,14 @@
       flex: 0 0 1px;
     }
     .tl-track-row.tl-zoom-reserve {
+      position: sticky;
+      bottom: 0;
+      z-index: 43;
       height: 24px;
       flex: 0 0 24px;
       border-bottom: none;
-      background: rgba(10, 14, 19, 0.84);
-      border-top: 1px solid rgba(148, 168, 184, 0.14);
+      background: var(--bg-app, #070a09);
+      border-top: 1px solid rgba(148, 168, 184, 0.18);
     }
 
     .tl-track-label {
@@ -3388,11 +3400,11 @@
       min-width: 0;
     }
     .tl-track-row.tl-ruler-reserve .tl-track-label {
-      background: rgba(10, 14, 19, 0.76);
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), var(--bg-app, #070a09);
       padding: 0;
     }
     .tl-track-row.tl-zoom-reserve .tl-track-label {
-      background: rgba(10, 14, 19, 0.88);
+      background: linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)), var(--bg-app, #070a09);
       padding: 2px 6px;
       justify-content: flex-start;
     }
@@ -3568,9 +3580,19 @@
     .tl-audio-clip.multi-selected,
     .tl-fx-clip.multi-selected,
     .tl-text-clip.multi-selected {
-      outline: 1.5px solid #34d399 !important;
-      box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
-      z-index: 7;
+      outline: 1.5px solid var(--accent-bright) !important;
+      box-shadow: 0 0 0 1px var(--accent-glow), 0 0 10px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+      z-index: 12;
+    }
+    .tl-marquee-box {
+      position: fixed;
+      z-index: 95;
+      pointer-events: none;
+      display: none;
+      border: 1px solid var(--accent-bright);
+      background: var(--accent-soft);
+      box-shadow: 0 0 12px var(--accent-glow);
+      border-radius: 2px;
     }
     .tl-label-name {
       display: inline-flex;
@@ -3676,6 +3698,13 @@
       box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
       transform: translate(-50%, -50%) scale(1.22);
       z-index: 6;
+    }
+    .cam-dot.multi-selected {
+      background: var(--accent-bright);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--accent), 0 0 10px var(--accent-glow);
+      transform: translate(-50%, -50%) scale(1.32);
+      z-index: 12;
     }
 
     .media-track-stage {
@@ -4621,7 +4650,8 @@
       right: 0;
       pointer-events: none;
       z-index: 40;
-      overflow: hidden;
+      overflow-x: clip;
+      overflow-y: visible;
     }
     .tl-unified-playhead {
       position: absolute;
@@ -4645,10 +4675,9 @@
       pointer-events: none;
     }
     .tl-playhead-cap {
-      position: absolute;
+      position: sticky;
       top: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      margin-left: -13px;
       width: 28px;
       height: 22px;
       display: flex;
@@ -8723,21 +8752,24 @@
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Single Unified Playhead Running Through All Tracks -->
-        <div class="tl-playhead-overlay">
-          <div class="tl-loop-mask-overlay" id="loopMaskOverlay">
-            <div class="tl-loop-mask-left" id="loopMaskLeft"></div>
-            <div class="tl-loop-mask-right" id="loopMaskRight"></div>
-          </div>
-          <div class="tl-unified-playhead" id="unifiedPlayhead">
-            <div class="tl-playhead-cap" id="playheadCap" title="Drag to scrub timeline"><span class="tl-playhead-shield"></span></div>
+          <!-- Single Unified Playhead Running Through All Tracks -->
+          <div class="tl-playhead-overlay">
+            <div class="tl-loop-mask-overlay" id="loopMaskOverlay">
+              <div class="tl-loop-mask-left" id="loopMaskLeft"></div>
+              <div class="tl-loop-mask-right" id="loopMaskRight"></div>
+            </div>
+            <div class="tl-unified-playhead" id="unifiedPlayhead">
+              <div class="tl-playhead-cap" id="playheadCap" title="Drag to scrub timeline"><span class="tl-playhead-shield"></span></div>
+            </div>
           </div>
         </div>
       </div>
     </footer>
   </div>
+
+  <!-- ==================== TIMELINE MARQUEE SELECTION RECTANGLE ==================== -->
+  <div class="tl-marquee-box" id="tlMarqueeBox" aria-hidden="true"></div>
 
   <!-- ==================== FLOATING TIMELINE TRIM TOOLTIP ==================== -->
   <div class="tl-trim-tooltip" id="tlTrimTooltip" aria-hidden="true"></div>
@@ -11079,6 +11111,457 @@
           const cue = lyricCues[idx];
           el.classList.toggle('multi-selected', Boolean(cue && selectedClipIds.has(`text:${cue.id}`)));
         });
+        document.querySelectorAll('.cam-dot[data-cam-dot-id]').forEach((el) => {
+          el.classList.toggle('multi-selected', selectedClipIds.has(`cam:${el.dataset.camDotId}`));
+        });
+      }
+
+      function getActiveSingleSelectionToken() {
+        const pref = lastTimelineSelection || selectedClipType;
+        if (pref === 'cam' && selectedCamDotId && (state.camDots || []).some((d) => d.id === selectedCamDotId)) return `cam:${selectedCamDotId}`;
+        if (pref === 'media' && selectedMediaClipId && mediaClips.some((c) => c.id === selectedMediaClipId)) return `media:${selectedMediaClipId}`;
+        if (pref === 'audio' && selectedAudioClipId && audioClips.some((c) => c.id === selectedAudioClipId)) return `audio:${selectedAudioClipId}`;
+        if (pref === 'fx' && selectedFxClipId && fxClips.some((c) => c.id === selectedFxClipId)) return `fx:${selectedFxClipId}`;
+        if (pref === 'txt' && selectedTextClipId && textClips.some((c) => c.id === selectedTextClipId)) return `txt:${selectedTextClipId}`;
+        if (pref === 'sub' && selectedSubtitleCueId && subtitleCues.some((c) => c.id === selectedSubtitleCueId)) return `sub:${selectedSubtitleCueId}`;
+        if (pref === 'text' && selectedCueIdx >= 0 && lyricCues[selectedCueIdx]) return `text:${lyricCues[selectedCueIdx].id}`;
+        if (selectedCamDotId && (state.camDots || []).some((d) => d.id === selectedCamDotId)) return `cam:${selectedCamDotId}`;
+        if (selectedMediaClipId && mediaClips.some((c) => c.id === selectedMediaClipId)) return `media:${selectedMediaClipId}`;
+        if (selectedAudioClipId && audioClips.some((c) => c.id === selectedAudioClipId)) return `audio:${selectedAudioClipId}`;
+        if (selectedFxClipId && fxClips.some((c) => c.id === selectedFxClipId)) return `fx:${selectedFxClipId}`;
+        if (selectedTextClipId && textClips.some((c) => c.id === selectedTextClipId)) return `txt:${selectedTextClipId}`;
+        if (selectedSubtitleCueId && subtitleCues.some((c) => c.id === selectedSubtitleCueId)) return `sub:${selectedSubtitleCueId}`;
+        if (selectedCueIdx >= 0 && lyricCues[selectedCueIdx]) return `text:${lyricCues[selectedCueIdx].id}`;
+        return null;
+      }
+
+      function toggleMultiSelectionItem(kind, id) {
+        const token = `${kind}:${id}`;
+        if (selectedClipIds.size === 0) {
+          const seed = getActiveSingleSelectionToken();
+          if (seed && seed !== token) selectedClipIds.add(seed);
+        }
+        if (selectedClipIds.has(token)) {
+          selectedClipIds.delete(token);
+        } else {
+          selectedClipIds.add(token);
+          if (kind === 'cam') {
+            selectedCamDotId = id;
+            lastTimelineSelection = 'cam';
+          }
+        }
+        syncMultiSelectClasses();
+      }
+
+      function getTimelineSnapTimeSecMulti(proposedT, excludeIdsSet, stageWidthPx, altKey, minBound, maxBound, includeBeats = true) {
+        if (altKey) return proposedT;
+        const { span } = getTimelineViewWindow();
+        const thresh = (8 / Math.max(40, stageWidthPx)) * span;
+        const candidates = [0, timeline.currentTime];
+        for (let i = 0; i < mediaClips.length; i++) {
+          const mc = mediaClips[i];
+          if (excludeIdsSet.has(`media:${mc.id}`)) continue;
+          candidates.push(mc.startTime, mc.endTime);
+        }
+        for (let i = 0; i < audioClips.length; i++) {
+          const ac = audioClips[i];
+          if (excludeIdsSet.has(`audio:${ac.id}`)) continue;
+          candidates.push(ac.startTime, ac.endTime);
+        }
+        for (let i = 0; i < fxClips.length; i++) {
+          const fc = fxClips[i];
+          if (excludeIdsSet.has(`fx:${fc.id}`)) continue;
+          candidates.push(fc.startTime, fc.endTime);
+        }
+        for (let i = 0; i < textClips.length; i++) {
+          const tc = textClips[i];
+          if (excludeIdsSet.has(`txt:${tc.id}`)) continue;
+          candidates.push(tc.startTime, tc.endTime);
+        }
+        for (let i = 0; i < subtitleCues.length; i++) {
+          const sc = subtitleCues[i];
+          if (excludeIdsSet.has(`sub:${sc.id}`)) continue;
+          candidates.push(sc.startTime, sc.endTime);
+        }
+        for (let i = 0; i < lyricCues.length; i++) {
+          const lc = lyricCues[i];
+          if (excludeIdsSet.has(`text:${lc.id}`)) continue;
+          candidates.push(lc.startTime, lc.endTime);
+        }
+        const dots = Array.isArray(state.camDots) ? state.camDots : [];
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          if (excludeIdsSet.has(`cam:${d.id}`)) continue;
+          candidates.push(d.time);
+        }
+        if (includeBeats) {
+          const snapBeats = getTimelineAudioBeatTimes();
+          for (let i = 0; i < snapBeats.length; i++) candidates.push(snapBeats[i].t);
+        }
+        let bestT = proposedT;
+        let bestDist = thresh;
+        for (let i = 0; i < candidates.length; i++) {
+          const cand = candidates[i];
+          if (cand < minBound - 1e-4 || cand > maxBound + 1e-4) continue;
+          const d = Math.abs(cand - proposedT);
+          if (d < bestDist) {
+            bestDist = d;
+            bestT = cand;
+          }
+        }
+        return bestT;
+      }
+
+      let multiGroupDragActive = false;
+
+      function startMultiGroupDrag(e, opts = {}) {
+        const { anchorKind, anchorId, stageEl, onClickNoDrag } = opts;
+        const bypassLink = Boolean(e.altKey);
+        const moveMap = new Map();
+
+        const addClipItem = (kind, item) => {
+          if (!item) return;
+          const tok = `${kind}:${item.id}`;
+          if (moveMap.has(tok)) return;
+          moveMap.set(tok, {
+            token: tok,
+            kind,
+            id: String(item.id),
+            item,
+            initStart: Number(item.startTime || 0),
+            initEnd: Number(item.endTime || 0)
+          });
+        };
+
+        selectedClipIds.forEach((tok) => {
+          const sep = tok.indexOf(':');
+          if (sep < 0) return;
+          const kind = tok.slice(0, sep);
+          const id = tok.slice(sep + 1);
+          if (kind === 'media') {
+            const c = mediaClips.find((x) => x.id === id);
+            if (c) {
+              addClipItem('media', c);
+              if (!bypassLink && c.linkGroupId && typeof getLinkedAudioClipsFor === 'function') {
+                getLinkedAudioClipsFor(c).forEach((ac) => addClipItem('audio', ac));
+              }
+            }
+          } else if (kind === 'audio') {
+            const c = audioClips.find((x) => x.id === id);
+            if (c) {
+              addClipItem('audio', c);
+              if (!bypassLink && c.linkGroupId && typeof getLinkedMediaClipsFor === 'function') {
+                getLinkedMediaClipsFor(c).forEach((mc) => addClipItem('media', mc));
+              }
+            }
+          } else if (kind === 'fx') {
+            addClipItem('fx', fxClips.find((x) => x.id === id));
+          } else if (kind === 'txt') {
+            addClipItem('txt', textClips.find((x) => x.id === id));
+          } else if (kind === 'sub') {
+            addClipItem('sub', subtitleCues.find((x) => x.id === id));
+          } else if (kind === 'text') {
+            addClipItem('text', lyricCues.find((x) => String(x.id) === id));
+          } else if (kind === 'cam') {
+            const d = (state.camDots || []).find((x) => x.id === id);
+            if (d && !moveMap.has(tok)) {
+              moveMap.set(tok, {
+                token: tok,
+                kind: 'cam',
+                id: String(d.id),
+                item: d,
+                initTime: Number(d.time || 0)
+              });
+            }
+          }
+        });
+
+        const moveItems = Array.from(moveMap.values());
+        if (!moveItems.length) return;
+
+        let minStart = Infinity;
+        moveItems.forEach((m) => {
+          const s = m.kind === 'cam' ? m.initTime : m.initStart;
+          if (s < minStart) minStart = s;
+        });
+        if (!Number.isFinite(minStart)) minStart = 0;
+
+        const anchorTok = `${anchorKind}:${anchorId}`;
+        const anchorItem = moveMap.get(anchorTok) || moveItems[0];
+        const excludeTokens = new Set(moveMap.keys());
+        const rect = (stageEl || $('tlRulerSlot'))?.getBoundingClientRect();
+        const stageW = Math.max(24, rect ? rect.width : getTimelineViewportWidth());
+        const startClientX = e.clientX;
+        const beforeSnap = captureTimelineSnapshot();
+
+        // Cache DOM nodes for smooth 60fps in-place movement
+        const domNodes = [];
+        moveItems.forEach((m) => {
+          let el = null;
+          if (m.kind === 'media') el = document.querySelector(`.tl-media-clip[data-media-clip-id="${m.id}"]`);
+          else if (m.kind === 'audio') el = document.querySelector(`.tl-audio-clip[data-audio-clip-id="${m.id}"]`);
+          else if (m.kind === 'fx') el = document.querySelector(`.tl-fx-clip[data-fx-clip-id="${m.id}"]`);
+          else if (m.kind === 'txt') el = document.querySelector(`.tl-txt-clip[data-txt-clip-id="${m.id}"]`);
+          else if (m.kind === 'sub') el = document.querySelector(`.tl-sub-clip[data-sub-clip-id="${m.id}"]`);
+          else if (m.kind === 'text') {
+            const idx = lyricCues.findIndex((c) => String(c.id) === m.id);
+            if (idx >= 0) el = document.querySelector(`.tl-text-clip[data-clip-index="${idx}"]`);
+          } else if (m.kind === 'cam') el = document.querySelector(`.cam-dot[data-cam-dot-id="${m.id}"]`);
+          if (el) {
+            el.classList.add('dragging');
+            domNodes.push({ m, el });
+          }
+        });
+
+        multiGroupDragActive = true;
+        let moved = false;
+
+        const updateGroupDomPositions = () => {
+          domNodes.forEach(({ m, el }) => {
+            if (m.kind === 'cam') {
+              el.style.left = `${timeToViewPct(m.item.time).toFixed(3)}%`;
+            } else {
+              const lp = timeToViewPct(m.item.startTime);
+              const rp = timeToViewPct(m.item.endTime);
+              el.style.left = `${lp.toFixed(3)}%`;
+              el.style.width = `${Math.max(0.8, rp - lp).toFixed(3)}%`;
+            }
+          });
+        };
+
+        const onGroupMove = (ev) => {
+          const dx = ev.clientX - startClientX;
+          if (!moved && Math.abs(dx) < 3) return;
+          moved = true;
+
+          const wView = getTimelineViewWindow();
+          const rawDt = (dx / stageW) * wView.span;
+          const clampedDt = Math.max(rawDt, -minStart);
+
+          let finalDt = clampedDt;
+          let didSnap = false;
+          if (!ev.altKey && anchorItem) {
+            if (anchorItem.kind === 'cam') {
+              const propT = anchorItem.initTime + clampedDt;
+              const snappedT = getTimelineSnapTimeSecMulti(propT, excludeTokens, stageW, false, anchorItem.initTime - minStart, timeline.duration + 600, true);
+              if (Math.abs(snappedT - propT) > 1e-4) {
+                finalDt = Math.max(snappedT - anchorItem.initTime, -minStart);
+                didSnap = true;
+              }
+            } else {
+              const propS = anchorItem.initStart + clampedDt;
+              const propE = anchorItem.initEnd + clampedDt;
+              const durA = Math.max(0.05, anchorItem.initEnd - anchorItem.initStart);
+              const snapS = getTimelineSnapTimeSecMulti(propS, excludeTokens, stageW, false, anchorItem.initStart - minStart, timeline.duration + 600, true);
+              const snapE = getTimelineSnapTimeSecMulti(propE, excludeTokens, stageW, false, anchorItem.initEnd - minStart, timeline.duration + 600, true);
+              const dS = Math.abs(snapS - propS);
+              const dE = Math.abs(snapE - propE);
+              if (dS > 1e-4 || dE > 1e-4) {
+                if (dS > 1e-4 && (dE <= 1e-4 || dS <= dE)) {
+                  finalDt = Math.max(snapS - anchorItem.initStart, -minStart);
+                  didSnap = true;
+                } else if (dE > 1e-4) {
+                  finalDt = Math.max((snapE - durA) - anchorItem.initStart, -minStart);
+                  didSnap = true;
+                }
+              }
+            }
+          }
+
+          let maxEnd = 0;
+          moveItems.forEach((m) => {
+            if (m.kind === 'cam') {
+              m.item.time = Number(Math.max(0, m.initTime + finalDt).toFixed(3));
+              if (m.item.time > maxEnd) maxEnd = m.item.time;
+            } else {
+              m.item.startTime = Number(Math.max(0, m.initStart + finalDt).toFixed(3));
+              m.item.endTime = Number(Math.max(m.item.startTime + 0.05, m.initEnd + finalDt).toFixed(3));
+              if (m.item.endTime > maxEnd) maxEnd = m.item.endTime;
+            }
+          });
+
+          if (maxEnd > timeline.duration - 1) {
+            expandTimelineForEdit(maxEnd + 2);
+          }
+          updateGroupDomPositions();
+
+          const tip = $('tlTrimTooltip');
+          if (tip) {
+            const sign = finalDt >= 0 ? '+' : '−';
+            tip.textContent = `Move ${moveItems.length} items · ${sign}${Math.abs(finalDt).toFixed(2)}s${didSnap ? ' · SNAP' : ''}`;
+            tip.classList.add('open');
+            tip.style.left = `${Math.max(8, Math.min(window.innerWidth - 180, ev.clientX + 12))}px`;
+            tip.style.top = `${Math.max(8, ev.clientY - 34)}px`;
+          }
+        };
+
+        const onGroupUp = () => {
+          window.removeEventListener('pointermove', onGroupMove);
+          window.removeEventListener('pointerup', onGroupUp);
+          window.removeEventListener('pointercancel', onGroupUp);
+          multiGroupDragActive = false;
+          domNodes.forEach(({ el }) => el.classList.remove('dragging'));
+          hideTrimTooltip();
+
+          if (!moved) {
+            clearMultiSelection();
+            if (typeof onClickNoDrag === 'function') onClickNoDrag();
+            return;
+          }
+
+          sortMediaClips();
+          sortAudioClips();
+          sortFxClips();
+          sortTextClips();
+          sortSubtitleCues();
+          lyricCues.sort((a, b) => a.startTime - b.startTime);
+          if (Array.isArray(state.camDots)) state.camDots.sort((a, b) => a.time - b.time);
+
+          pushUndoSnapshot(`Move ${moveItems.length} items`, beforeSnap);
+          updateTimelineDuration();
+          renderTimelineMediaTrack();
+          renderTimelineAudioTrack();
+          renderTimelineFxTrack();
+          renderTimelineTxtTrack();
+          renderTimelineSubTrack();
+          renderTimelineTextTrack();
+          if (typeof renderCamTrack === 'function') renderCamTrack();
+          syncMultiSelectClasses();
+          applyEffectiveFxForTime(timeline.currentTime);
+          syncVideoToTimeline(true);
+          rescheduleAudioIfPlaying();
+          scheduleSaveTextClips();
+          markCompDirty(0);
+        };
+
+        window.addEventListener('pointermove', onGroupMove);
+        window.addEventListener('pointerup', onGroupUp);
+        window.addEventListener('pointercancel', onGroupUp);
+      }
+
+      function handleMultiSelectOrGroupDragPointerDown(e, kind, id, stageEl, onClickNoDrag) {
+        const tok = `${kind}:${id}`;
+        if (e.shiftKey || e.ctrlKey || e.metaKey) {
+          e.preventDefault();
+          toggleMultiSelectionItem(kind, id);
+          return true;
+        }
+        if (selectedClipIds.has(tok) && selectedClipIds.size > 1) {
+          e.preventDefault();
+          startMultiGroupDrag(e, { anchorKind: kind, anchorId: id, stageEl, onClickNoDrag });
+          return true;
+        }
+        clearMultiSelection();
+        return false;
+      }
+
+      function bindEmptyLaneMarqueeOrSeek(stageEl, options = {}) {
+        if (!stageEl || stageEl.dataset.boundMarqueeLane) return;
+        stageEl.dataset.boundMarqueeLane = '1';
+        const ignoreSelector = options.ignoreSelector || '.tl-media-clip, .tl-audio-clip, .tl-fx-clip, .tl-txt-clip, .tl-sub-clip, .tl-text-clip, .cam-dot, .tl-speed-graph, button, input, select';
+        stageEl.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 || e.altKey) return;
+          if (e.target.closest(ignoreSelector)) return;
+          e.preventDefault();
+
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const additive = Boolean(e.shiftKey || e.ctrlKey || e.metaKey);
+          const baseSelection = additive ? new Set(selectedClipIds) : new Set();
+          const marqueeEl = $('tlMarqueeBox');
+          const shellEl = $('tlTracksShell');
+          const rulerEl = $('tlRulerSlot');
+          const zoomEl = $('tlZoomSlot');
+          let isMarquee = false;
+
+          const getClampBounds = () => {
+            const sr = shellEl ? shellEl.getBoundingClientRect() : stageEl.getBoundingClientRect();
+            const rr = rulerEl ? rulerEl.getBoundingClientRect() : null;
+            const zr = zoomEl ? zoomEl.getBoundingClientRect() : null;
+            return {
+              left: rr ? rr.left : sr.left,
+              right: rr ? rr.right : sr.right,
+              top: rr ? rr.bottom : sr.top,
+              bottom: zr ? Math.min(sr.bottom, zr.top) : sr.bottom
+            };
+          };
+
+          const collectIntersectingTokens = (bx0, by0, bx1, by1) => {
+            const hits = new Set();
+            const overlaps = (r) => r.width > 0 && r.height > 0 && r.left <= bx1 && r.right >= bx0 && r.top <= by1 && r.bottom >= by0;
+            const checkAll = (sel, getToken) => {
+              document.querySelectorAll(sel).forEach((el) => {
+                if (el.offsetParent === null) return;
+                const r = el.getBoundingClientRect();
+                if (overlaps(r)) {
+                  const tok = getToken(el);
+                  if (tok) hits.add(tok);
+                }
+              });
+            };
+            checkAll('.tl-media-clip[data-media-clip-id]', (el) => `media:${el.dataset.mediaClipId}`);
+            checkAll('.tl-audio-clip[data-audio-clip-id]', (el) => `audio:${el.dataset.audioClipId}`);
+            checkAll('.tl-fx-clip[data-fx-clip-id]', (el) => `fx:${el.dataset.fxClipId}`);
+            checkAll('.tl-txt-clip[data-txt-clip-id]', (el) => `txt:${el.dataset.txtClipId}`);
+            checkAll('.tl-sub-clip[data-sub-clip-id]', (el) => `sub:${el.dataset.subClipId}`);
+            checkAll('.tl-text-clip[data-clip-index]', (el) => {
+              const cue = lyricCues[Number(el.dataset.clipIndex)];
+              return cue ? `text:${cue.id}` : null;
+            });
+            checkAll('.cam-dot[data-cam-dot-id]', (el) => `cam:${el.dataset.camDotId}`);
+            return hits;
+          };
+
+          const onMove = (ev) => {
+            if (!isMarquee) {
+              if (Math.hypot(ev.clientX - startX, ev.clientY - startY) < 5) return;
+              isMarquee = true;
+            }
+            const b = getClampBounds();
+            const cx0 = Math.max(b.left, Math.min(b.right, startX));
+            const cy0 = Math.max(b.top, Math.min(b.bottom, startY));
+            const cx1 = Math.max(b.left, Math.min(b.right, ev.clientX));
+            const cy1 = Math.max(b.top, Math.min(b.bottom, ev.clientY));
+            const left = Math.min(cx0, cx1);
+            const right = Math.max(cx0, cx1);
+            const top = Math.min(cy0, cy1);
+            const bottom = Math.max(cy0, cy1);
+            if (marqueeEl) {
+              marqueeEl.style.display = 'block';
+              marqueeEl.style.left = `${left}px`;
+              marqueeEl.style.top = `${top}px`;
+              marqueeEl.style.width = `${Math.max(1, right - left)}px`;
+              marqueeEl.style.height = `${Math.max(1, bottom - top)}px`;
+            }
+            const hits = collectIntersectingTokens(left, top, right, bottom);
+            selectedClipIds.clear();
+            baseSelection.forEach((t) => selectedClipIds.add(t));
+            hits.forEach((t) => selectedClipIds.add(t));
+            syncMultiSelectClasses();
+          };
+
+          const onUp = (ev) => {
+            window.removeEventListener('pointermove', onMove);
+            window.removeEventListener('pointerup', onUp);
+            window.removeEventListener('pointercancel', onUp);
+            if (marqueeEl) marqueeEl.style.display = 'none';
+            if (!isMarquee) {
+              if (!additive) {
+                clearMultiSelection();
+                if (selectedCamDotId) {
+                  selectedCamDotId = null;
+                  if (typeof renderCamTrack === 'function') renderCamTrack();
+                }
+                if (options.onEmptyClick) options.onEmptyClick();
+              }
+              seekTimeline(clientXToTimelineSec(ev.clientX, stageEl.getBoundingClientRect()));
+            }
+          };
+
+          window.addEventListener('pointermove', onMove);
+          window.addEventListener('pointerup', onUp);
+          window.addEventListener('pointercancel', onUp);
+        });
       }
 
       function getTimelineViewportWidth() {
@@ -11321,6 +11804,7 @@
             selectedTextClipId,
             selectedSubtitleCueId,
             selectedCueIdx,
+            selectedCamDotId,
             selectedClipType,
             lastTimelineSelection
           }
@@ -11441,6 +11925,7 @@
             selectedTextClipId = textClips.some((c) => c.id === snap.sel.selectedTextClipId) ? snap.sel.selectedTextClipId : null;
             selectedSubtitleCueId = subtitleCues.some((c) => c.id === snap.sel.selectedSubtitleCueId) ? snap.sel.selectedSubtitleCueId : null;
             selectedCueIdx = (snap.sel.selectedCueIdx >= 0 && snap.sel.selectedCueIdx < lyricCues.length) ? snap.sel.selectedCueIdx : -1;
+            selectedCamDotId = (state.camDots || []).some((d) => d.id === snap.sel.selectedCamDotId) ? snap.sel.selectedCamDotId : null;
             selectedClipType = snap.sel.selectedClipType || null;
             lastTimelineSelection = snap.sel.lastTimelineSelection || 'media';
           }
@@ -13087,26 +13572,8 @@
         ));
         const hasDragFiles = (e) => Boolean(e.dataTransfer?.types && Array.from(e.dataTransfer.types).includes('Files'));
 
-        // Empty-lane pointer scrub
-        stageEl.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 || e.target.closest('.tl-audio-clip')) return;
-          clearMultiSelection();
-          stageEl.setPointerCapture?.(e.pointerId);
-          const seekX = (cx) => {
-            seekTimeline(clientXToTimelineSec(cx, stageEl.getBoundingClientRect()));
-          };
-          seekX(e.clientX);
-          const onMove = (ev) => seekX(ev.clientX);
-          const onUp = (ev) => {
-            stageEl.releasePointerCapture?.(ev.pointerId);
-            stageEl.removeEventListener('pointermove', onMove);
-            stageEl.removeEventListener('pointerup', onUp);
-            stageEl.removeEventListener('pointercancel', onUp);
-          };
-          stageEl.addEventListener('pointermove', onMove);
-          stageEl.addEventListener('pointerup', onUp);
-          stageEl.addEventListener('pointercancel', onUp);
-        });
+        // Empty-lane marquee box drag select & click-to-seek
+        bindEmptyLaneMarqueeOrSeek(stageEl);
 
         const clearDrop = () => {
           stageEl.classList.remove('drag-over');
@@ -13454,8 +13921,12 @@
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
+            if (!edge && !e.target.closest('.tl-clip-del, button')) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'audio', clip.id, stage, () => selectAudioClip(clip.id, true))) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge && !e.target.closest('.tl-clip-del') && !clip.linkGroupId) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -14111,24 +14582,10 @@
       function bindFxStageInteractions(stageEl, ti) {
         if (!stageEl || stageEl.dataset.boundFxStage) return;
         stageEl.dataset.boundFxStage = '1';
-        stageEl.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 || e.target.closest('.tl-fx-clip')) return;
-          clearMultiSelection();
-          if (selectedFxClipId) selectFxClip(null, true);
-          e.preventDefault();
-          const scrubTo = (ev) => {
-            seekTimeline(clientXToTimelineSec(ev.clientX, stageEl.getBoundingClientRect()));
-          };
-          scrubTo(e);
-          const onMove = (ev) => scrubTo(ev);
-          const onUp = () => {
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', onUp);
-            window.removeEventListener('pointercancel', onUp);
-          };
-          window.addEventListener('pointermove', onMove);
-          window.addEventListener('pointerup', onUp);
-          window.addEventListener('pointercancel', onUp);
+        bindEmptyLaneMarqueeOrSeek(stageEl, {
+          onEmptyClick: () => {
+            if (selectedFxClipId) selectFxClip(null, true);
+          }
         });
       }
 
@@ -14735,9 +15192,13 @@
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
             const fadeSide = e.target?.dataset?.fade;
+            if (!edge && !fadeSide && !e.target.closest('.tl-clip-del, button')) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'txt', clip.id, stage, () => setSelectedTimelineClip('txt', clip.id, true))) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge && !fadeSide) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -14927,8 +15388,12 @@
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
+            if (!edge && !e.target.closest('.tl-clip-del, button')) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'sub', cue.id, stage, () => setSelectedTimelineClip('sub', cue.id, true))) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -15500,8 +15965,12 @@
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
+            if (!edge && !e.target.closest('.tl-clip-del, button')) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'fx', clip.id, stage, () => selectFxClip(clip.id, true))) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge && !e.target.closest('.tl-clip-del')) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -18390,24 +18859,7 @@
         stageEl.dataset.boundMediaStage = '1';
         const hasDragFiles = (e) => Boolean(e.dataTransfer?.types && Array.from(e.dataTransfer.types).includes('Files'));
 
-        stageEl.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 || e.target.closest('.tl-media-clip')) return;
-          clearMultiSelection();
-          e.preventDefault();
-          const scrubTo = (ev) => {
-            seekTimeline(clientXToTimelineSec(ev.clientX, stageEl.getBoundingClientRect()));
-          };
-          scrubTo(e);
-          const onMove = (ev) => scrubTo(ev);
-          const onUp = () => {
-            window.removeEventListener('pointermove', onMove);
-            window.removeEventListener('pointerup', onUp);
-            window.removeEventListener('pointercancel', onUp);
-          };
-          window.addEventListener('pointermove', onMove);
-          window.addEventListener('pointerup', onUp);
-          window.addEventListener('pointercancel', onUp);
-        });
+        bindEmptyLaneMarqueeOrSeek(stageEl);
 
         const clearState = () => {
           stageEl.classList.remove('drag-over');
@@ -18813,8 +19265,12 @@
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
+            if (!edge && !e.target.closest('.tl-clip-del, .tl-speed-graph, button')) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'media', clip.id, stage, () => selectMediaClip(clip.id, true))) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge && !e.target.closest('.tl-clip-del') && !clip.linkGroupId) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -19473,6 +19929,14 @@
       }
 
       function deleteSelectedOrActiveClipAtPlayhead(ripple = false) {
+        if ((selectedClipType === 'cam' || lastTimelineSelection === 'cam') && selectedCamDotId && (state.camDots || []).some((d) => d.id === selectedCamDotId)) {
+          pushUndoSnapshot('Remove camera keyframe');
+          state.camDots = state.camDots.filter((d) => d.id !== selectedCamDotId);
+          selectedCamDotId = null;
+          if (typeof renderCamTrack === 'function') renderCamTrack();
+          showToast('Deleted camera keyframe');
+          return true;
+        }
         if ((selectedClipType === 'txt' || lastTimelineSelection === 'txt') && getSelectedTextClip()) {
           return deleteTextClipById(getSelectedTextClip().id, ripple);
         }
@@ -31566,8 +32030,12 @@ if __name__ == "__main__":
           bar.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button !== 0) return;
-            clearMultiSelection();
             const edge = e.target?.dataset?.edge;
+            if (!edge) {
+              if (handleMultiSelectOrGroupDragPointerDown(e, 'text', String(clip.id), stage, () => { selectTextClip(i, false); lastTimelineSelection = 'text'; })) return;
+            } else {
+              clearMultiSelection();
+            }
             if (e.altKey && !edge) {
               seekTimeline(clientXToTimelineSec(e.clientX, stage.getBoundingClientRect()));
               return;
@@ -38465,7 +38933,11 @@ if __name__ == "__main__":
         });
         $('delMediaClipBtn')?.addEventListener('click', (e) => {
           e.stopPropagation();
-          deleteSelectedOrActiveClipAtPlayhead(Boolean(e.shiftKey));
+          if (selectedClipIds.size >= 1) {
+            deleteMultiSelectedClips(Boolean(e.shiftKey));
+          } else {
+            deleteSelectedOrActiveClipAtPlayhead(Boolean(e.shiftKey));
+          }
         });
 
         // Unified Pointer Scrubbing on Ruler, Playhead Cap, and Empty Track Lanes
@@ -38658,11 +39130,11 @@ if __name__ == "__main__":
           clearLoopRange();
         });
         bindScrubSurface($('playheadCap'), null, { refEl: $('tlRulerSlot'), stopProp: true });
-        bindScrubSurface($('txtTrackStage'), '.tl-txt-clip');
-        bindScrubSurface($('subTrackStage'), '.tl-sub-clip');
-        bindScrubSurface($('mediaTrackStage'), '.tl-media-clip');
-        bindScrubSurface($('textTrackStage'), '.tl-text-clip');
-        bindScrubSurface($('camTrackStage'), '.cam-dot');
+        bindEmptyLaneMarqueeOrSeek($('txtTrackStage'));
+        bindEmptyLaneMarqueeOrSeek($('subTrackStage'));
+        bindEmptyLaneMarqueeOrSeek($('mediaTrackStage'));
+        bindEmptyLaneMarqueeOrSeek($('textTrackStage'));
+        bindEmptyLaneMarqueeOrSeek($('camTrackStage'));
 
         // Clip Context Menu Actions (including Audio Clip Gain & Mute)
         $('ctxAudioGain')?.addEventListener('input', (e) => {
@@ -40233,7 +40705,7 @@ if __name__ == "__main__":
         // Middle-Mouse Drag OR Alt+Left-Drag (on empty track lane / ruler) Horizontal Pan
         tlShellEl?.addEventListener('pointerdown', (e) => {
           const isMiddle = e.button === 1;
-          const isAltEmpty = e.button === 0 && e.altKey && !e.target.closest('.tl-media-clip, .tl-audio-clip, .tl-fx-clip, .tl-txt-clip, .tl-sub-clip, .tl-text-clip, .tl-track-label, .tl-zoom-scroll-track, button, input, select');
+          const isAltEmpty = e.button === 0 && e.altKey && !e.target.closest('.tl-media-clip, .tl-audio-clip, .tl-fx-clip, .tl-txt-clip, .tl-sub-clip, .tl-text-clip, .cam-dot, .tl-track-label, .tl-zoom-scroll-track, button, input, select');
           if (!isMiddle && !isAltEmpty) return;
           e.preventDefault();
           e.stopPropagation();
@@ -40446,24 +40918,29 @@ if __name__ == "__main__":
           textClips.forEach((c) => selectedClipIds.add(`txt:${c.id}`));
           subtitleCues.forEach((c) => selectedClipIds.add(`sub:${c.id}`));
           lyricCues.forEach((c) => selectedClipIds.add(`text:${c.id}`));
+          (state.camDots || []).forEach((d) => selectedClipIds.add(`cam:${d.id}`));
           syncMultiSelectClasses();
           const n = selectedClipIds.size;
-          if (n > 0) showToast(`Selected all ${n} clip${n === 1 ? '' : 's'} · Press Del to remove`);
-          else showToast('No clips to select');
+          if (n > 0) showToast(`Selected all ${n} item${n === 1 ? '' : 's'} · Press Del to remove`);
+          else showToast('No clips or keyframes to select');
         }
 
         function deleteMultiSelectedClips(ripple = false) {
           if (selectedClipIds.size === 0) return false;
-          pushUndoSnapshot(`Delete ${selectedClipIds.size} clips`);
-          const delMedia = new Set(), delAudio = new Set(), delFx = new Set(), delText = new Set(), delTxt = new Set(), delSub = new Set();
+          pushUndoSnapshot(`Delete ${selectedClipIds.size} items`);
+          const delMedia = new Set(), delAudio = new Set(), delFx = new Set(), delText = new Set(), delTxt = new Set(), delSub = new Set(), delCam = new Set();
           selectedClipIds.forEach((token) => {
-            const [kind, id] = token.split(':');
+            const sep = token.indexOf(':');
+            if (sep < 0) return;
+            const kind = token.slice(0, sep);
+            const id = token.slice(sep + 1);
             if (kind === 'media') delMedia.add(id);
             else if (kind === 'audio') delAudio.add(id);
             else if (kind === 'fx') delFx.add(id);
             else if (kind === 'txt') delTxt.add(id);
             else if (kind === 'sub') delSub.add(id);
             else if (kind === 'text') delText.add(id);
+            else if (kind === 'cam') delCam.add(id);
           });
           let count = 0;
           if (delMedia.size) {
@@ -40490,6 +40967,10 @@ if __name__ == "__main__":
             lyricCues = lyricCues.filter((c) => { if (delText.has(String(c.id))) { count++; return false; } return true; });
             selectedCueIdx = -1;
           }
+          if (delCam.size && Array.isArray(state.camDots)) {
+            state.camDots = state.camDots.filter((d) => { if (delCam.has(d.id)) { count++; return false; } return true; });
+            if (selectedCamDotId && delCam.has(selectedCamDotId)) selectedCamDotId = null;
+          }
           clearMultiSelection(true);
           if (!mediaClips.length) state.useMediaShape = false;
           if (!audioClips.length && audioMode === 'file') {
@@ -40505,14 +40986,22 @@ if __name__ == "__main__":
           }
           syncSubTimelineVisibility();
           updateTimelineDuration();
+          renderTimelineMediaTrack();
+          renderTimelineAudioTrack();
+          renderTimelineFxTrack();
+          renderTimelineTxtTrack();
+          renderTimelineSubTrack();
           renderLyricCueList();
+          renderTimelineTextTrack();
+          if (typeof renderCamTrack === 'function') renderCamTrack();
           syncTxtInspectorUI();
           syncSubCueListUI();
           syncFxEditBannerUI();
           syncAllUI();
           syncVideoToTimeline(true);
           scheduleSaveTextClips();
-          showToast(`Deleted ${count} clip${count === 1 ? '' : 's'}`);
+          markCompDirty(0);
+          showToast(`Deleted ${count} item${count === 1 ? '' : 's'}`);
           return count > 0;
         }
 
@@ -40787,7 +41276,7 @@ if __name__ == "__main__":
             if (deleteSelectedSpeedGraphNode()) {
               return;
             }
-            if (selectedClipIds.size > 1) {
+            if (selectedClipIds.size >= 1) {
               deleteMultiSelectedClips(Boolean(e.shiftKey));
             } else {
               deleteSelectedOrActiveClipAtPlayhead(Boolean(e.shiftKey));
@@ -47733,9 +48222,10 @@ if __name__ == "__main__":
 
         dots.forEach((dot) => {
           const el = document.createElement('div');
-          el.className = `cam-dot${dot.id === selectedCamDotId ? ' selected' : ''}`;
+          el.className = `cam-dot${dot.id === selectedCamDotId ? ' selected' : ''}${selectedClipIds.has(`cam:${dot.id}`) ? ' multi-selected' : ''}`;
+          el.dataset.camDotId = dot.id;
           el.style.left = `${timeToViewPct(dot.time).toFixed(3)}%`;
-          el.title = `Cam Cut @ ${formatTime(dot.time)} — Click to preview · Drag to move · Double/Right-click to remove`;
+          el.title = `Cam Cut @ ${formatTime(dot.time)} — Click to preview · Shift/Ctrl+Click to multi-select · Drag to move · Double/Right-click to remove`;
 
           let dragging = false;
           let moved = false;
@@ -47743,10 +48233,20 @@ if __name__ == "__main__":
           el.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button === 2) return;
+            if (handleMultiSelectOrGroupDragPointerDown(e, 'cam', dot.id, track, () => {
+              selectedCamDotId = dot.id;
+              selectedClipType = 'cam';
+              lastTimelineSelection = 'cam';
+              applyCamState(dot.cam, state.camTransitionStyle === 'cut');
+              renderCamTrack();
+              seekTimeline(dot.time);
+            })) return;
             dragging = true;
             moved = false;
             beforeSnap = captureTimelineSnapshot();
             selectedCamDotId = dot.id;
+            selectedClipType = 'cam';
+            lastTimelineSelection = 'cam';
             el.setPointerCapture?.(e.pointerId);
           });
           el.addEventListener('pointermove', (e) => {
