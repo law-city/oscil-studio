@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oscil Studio</title>
-  <meta name="description" content="Browser-based audio-reactive 3D &amp; WebGL shader studio with GLB import, video/photo FX, timed lyric overlays, and 60s WebM export." />
+  <title>Oscil Studio v1.0</title>
+  <meta name="description" content="Browser-based audio-reactive 3D stage, WebGL FX &amp; Adjustment Layers, NLE timeline with Speed Graph, kinetic lyrics, and offline WebCodecs MP4/WebM + WAV export." />
   <meta name="theme-color" content="#06080d" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Oscil Studio" />
-  <meta property="og:description" content="Browser-based audio-reactive 3D &amp; WebGL shader studio with GLB import, video/photo FX, timed lyric overlays, and 60s WebM export." />
+  <meta property="og:title" content="Oscil Studio v1.0" />
+  <meta property="og:description" content="Browser-based audio-reactive 3D stage, WebGL FX &amp; Adjustment Layers, NLE timeline with Speed Graph, kinetic lyrics, and offline WebCodecs MP4/WebM + WAV export." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080d'/%3E%3Cpath d='M16 38l8-16 8 20 8-24 8 18' fill='none' stroke='%23e2e8f0' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -6226,7 +6226,7 @@
         <path class="cs-wave-track" d="M0 10 H120" />
         <path class="cs-wave-line" d="M0 10 Q 15 10, 24 10 T 42 4 T 60 16 T 78 5 T 96 10 T 120 10" />
       </svg>
-      <span id="csSplashVer" class="cs-ver">v0.1.0</span>
+      <span id="csSplashVer" class="cs-ver">v1.0.0</span>
     </div>
 
     <div class="cs-splash-center" id="csSplashLockup">
@@ -7876,7 +7876,7 @@
                 <div class="fx-head-left">
                   <span class="fx-caret"><svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                   <button class="fx-power" data-power="fxLyrics" title="Toggle Timed Lyrics"><svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2v4.3M4.8 4a4.8 4.8 0 1 0 6.4 0"/></svg></button>
-                  <span class="fx-name">9. Timed lyrics &amp; timing</span>
+                  <span class="fx-name">Timed lyrics &amp; timing</span>
                 </div>
                 <button class="fx-reset" data-reset="lyrics" title="Reset Lyrics Style"><svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5a5 5 0 1 1 1.4 3.5"/><path d="M2.5 3v3.5H6"/></svg></button>
               </div>
@@ -8966,7 +8966,7 @@
   <div class="modal-backdrop" id="helpModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
     <div class="modal-card help-modal-card" id="helpModal">
       <div class="modal-head">
-        <span class="modal-title" id="helpModalTitle">Oscil Studio — Help &amp; Reference</span>
+        <span class="modal-title" id="helpModalTitle">Oscil Studio v1.0 — Help &amp; Reference</span>
         <button type="button" class="modal-close" id="closeHelpModalBtn" aria-label="Close"><svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
       </div>
       <div class="help-tab-bar" id="helpTabSwitcher" role="tablist" aria-label="Help Sections">
@@ -8979,6 +8979,7 @@
           <div class="help-sec-box">
             <div class="help-sec-title">Playback &amp; Viewport</div>
             <div class="help-shortcut-row"><span>Play / Pause</span><span class="help-kbd">Space</span></div>
+            <div class="help-shortcut-row"><span>Cinema Fullscreen</span><span class="help-kbd">F</span></div>
             <div class="help-shortcut-row"><span>Step 1 Frame</span><span class="help-kbd">← / →</span></div>
             <div class="help-shortcut-row"><span>Jump 10 Frames</span><span class="help-kbd">Shift + ← / →</span></div>
             <div class="help-shortcut-row"><span>Jump Start / Loop</span><span class="help-kbd">Home</span></div>
@@ -8989,8 +8990,9 @@
             <div class="help-shortcut-row"><span>Undo / Redo</span><span class="help-kbd">Ctrl+Z / Ctrl+Shift+Z</span></div>
             <div class="help-shortcut-row"><span>Split at Playhead</span><span class="help-kbd">S</span></div>
             <div class="help-shortcut-row"><span>Trim Start / End</span><span class="help-kbd">Q / W</span></div>
-            <div class="help-shortcut-row"><span>Select All Clips</span><span class="help-kbd">Ctrl+A</span></div>
-            <div class="help-shortcut-row"><span>Delete / Ripple</span><span class="help-kbd">Del / Shift+Del</span></div>
+            <div class="help-shortcut-row"><span>Marquee / Multi-Select</span><span class="help-kbd">Drag / Shift+Click</span></div>
+            <div class="help-shortcut-row"><span>Select All Items</span><span class="help-kbd">Ctrl+A</span></div>
+            <div class="help-shortcut-row"><span>Delete / Group Delete</span><span class="help-kbd">Del / Shift+Del</span></div>
           </div>
           <div class="help-sec-box">
             <div class="help-sec-title">Timeline &amp; Loop Ruler</div>
@@ -9017,7 +9019,7 @@
             <div class="help-sec-title">2. GPU Transitions &amp; Post-FX</div>
             <ul class="help-guide-list">
               <li><strong>Cut Seam Transitions:</strong> Click any <code>⋈</code> badge between adjacent clips on <code>V1–V3</code> to pick from 10 GPU transitions, tune duration, or apply to all cuts.</li>
-              <li><strong>Adjustment Layers &amp; Auto-Vibe:</strong> Click <code>+</code> on any FX card (including <em>10. Optics</em> &amp; <em>11. Liquid Melt &amp; Freeze</em>) or roll the <strong>16-Archetype Visual Director</strong> for timed looks with smooth fade handles.</li>
+              <li><strong>Adjustment Layers &amp; Auto-Vibe:</strong> Click <code>+</code> on any FX card (including <em>11. Optics, crunch &amp; shake</em> &amp; <em>12. Liquid melt &amp; freeze</em>) or roll the <strong>16-Archetype Visual Director</strong> for timed looks with smooth fade handles.</li>
             </ul>
           </div>
           <div class="help-sec-box">
@@ -9213,7 +9215,7 @@
   <script>
     (() => {
       'use strict';
-      const APP_VERSION = '0.1.0';
+      const APP_VERSION = '1.0.0';
 
       const $ = (id) => document.getElementById(id);
 
@@ -11811,8 +11813,13 @@
         };
       }
 
+      let isFlushingDebouncedUndo = false;
+
       function pushUndoSnapshot(label = 'Edit', explicitSnap = null) {
         if (isRestoringHistory) return;
+        if (!isFlushingDebouncedUndo && pendingDebouncedUndo) {
+          flushDebouncedUndoSnapshot();
+        }
         const snap = explicitSnap || captureTimelineSnapshot();
         const sig = JSON.stringify({
           m: snap.mediaClips,
@@ -11842,9 +11849,15 @@
           clearTimeout(debouncedUndoTimer);
           debouncedUndoTimer = null;
         }
-        if (pendingDebouncedUndo) {
-          pushUndoSnapshot(pendingDebouncedUndo.label, pendingDebouncedUndo.snap);
+        if (pendingDebouncedUndo && !isFlushingDebouncedUndo) {
+          const entry = pendingDebouncedUndo;
           pendingDebouncedUndo = null;
+          isFlushingDebouncedUndo = true;
+          try {
+            pushUndoSnapshot(entry.label, entry.snap);
+          } finally {
+            isFlushingDebouncedUndo = false;
+          }
         }
       }
 
@@ -38657,6 +38670,7 @@ if __name__ == "__main__":
               } else if (mediaClips.length === 0 && state.sourceMode === 'demo') {
                 state.sourceMode = 'upload';
               }
+              if (typeof syncThreeNoticeBannerVisibility === 'function') syncThreeNoticeBannerVisibility(false);
             }
             syncAllUI();
           });
@@ -47481,11 +47495,25 @@ if __name__ == "__main__":
         });
       }
 
+      let threeBannerDismissed = false;
+      function syncThreeNoticeBannerVisibility(forceShow = false) {
+        const banner = $('threeNoticeBanner');
+        if (!banner) return;
+        if (window.__OSCIL_THREE_STATUS !== 'failed' || window.THREE) {
+          banner.style.display = 'none';
+          return;
+        }
+        const wantsThree = Boolean(forceShow || state.enable3d || state.scene3dSource === 'glb');
+        banner.style.display = (wantsThree && !threeBannerDismissed) ? 'flex' : 'none';
+      }
+
       function importGlbFile(file) {
         if (!file) return;
         const THREE = window.THREE;
         const GLTFLoader = window.THREE_GLTFLoader;
         if (!THREE || !GLTFLoader) {
+          window.__OSCIL_THREE_STATUS = 'failed';
+          syncThreeNoticeBannerVisibility(true);
           showToast('Three.js GLTFLoader not available (check internet connection).');
           return;
         }
@@ -48535,6 +48563,7 @@ if __name__ == "__main__":
                 applyStageEnvironment();
               }
             }
+            syncThreeNoticeBannerVisibility(tab === 'glb');
             syncAllUI();
           });
         });
@@ -48548,6 +48577,7 @@ if __name__ == "__main__":
           } else if (mediaClips.length === 0 && state.sourceMode === 'demo') {
             state.sourceMode = 'upload';
           }
+          syncThreeNoticeBannerVisibility(false);
           syncAllUI();
         });
 
@@ -48618,6 +48648,7 @@ if __name__ == "__main__":
             applyWorldChangeToTarget3dClip(picked, { freshSeed: false, undoLabel: 'Auto-vibe 3D world' });
           }
           autoVibeCameraAngle();
+          syncThreeNoticeBannerVisibility(false);
           syncAllUI();
         });
 
@@ -48638,6 +48669,7 @@ if __name__ == "__main__":
               applyStageEnvironment();
             }
           }
+          syncThreeNoticeBannerVisibility(state.scene3dSource === 'glb');
           syncAllUI();
         });
 
@@ -48700,13 +48732,9 @@ if __name__ == "__main__":
           addCamDotAtTime(clientXToTimelineSec(e.clientX, e.currentTarget.getBoundingClientRect()));
         });
 
-        let threeBannerDismissed = false;
         function handleThreeUnavailable() {
           window.__OSCIL_THREE_STATUS = 'failed';
-          const banner = $('threeNoticeBanner');
-          if (banner && !threeBannerDismissed) {
-            banner.style.display = 'flex';
-          }
+          syncThreeNoticeBannerVisibility(false);
           if (state.scene3dSource === 'glb' || state.demoScene === 'ashen_canopy') {
             state.scene3dSource = 'preset';
             setDemoScene('hollow_monoliths', false, false);
@@ -48896,7 +48924,7 @@ if __name__ == "__main__":
 
         const verEl = $('csSplashVer');
         if (verEl) {
-          verEl.textContent = 'v' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '0.1.0');
+          verEl.textContent = 'v' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.0.0');
         }
         setSplashStatus('Initializing engine...');
         // Hard safety ceiling so splash never traps user if GPU context fails
