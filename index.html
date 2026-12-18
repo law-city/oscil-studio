@@ -6935,8 +6935,8 @@
               </div>
               <div class="param-row">
                 <span class="param-label">Threshold</span>
-                <input type="range" class="ae-slider" id="echoThresh" min="0" max="95" step="1" value="42" />
-                <span class="scrub-num" data-param="echoThresh" data-suffix="%" data-decimals="0" data-step="1">42%</span>
+                <input type="range" class="ae-slider" id="echoThresh" min="0" max="95" step="1" value="50" />
+                <span class="scrub-num" data-param="echoThresh" data-suffix="%" data-decimals="0" data-step="1">50%</span>
               </div>
               <div class="param-row">
                 <span class="param-label">Audio drive</span>
@@ -7368,8 +7368,8 @@
               </div>
               <div class="param-row">
                 <span class="param-label">Outer dim</span>
-                <input type="range" class="ae-slider" id="layoutOuterDim" min="0" max="90" step="1" value="40" />
-                <span class="scrub-num" data-param="layoutOuterDim" data-suffix="%" data-decimals="0" data-step="1">40%</span>
+                <input type="range" class="ae-slider" id="layoutOuterDim" min="0" max="90" step="1" value="50" />
+                <span class="scrub-num" data-param="layoutOuterDim" data-suffix="%" data-decimals="0" data-step="1">50%</span>
               </div>
               <div class="param-row">
                 <span class="param-label">Border width</span>
@@ -9318,7 +9318,7 @@
         },
         echo: {
           echoMode: 0, echoAmount: 48, echoSteps: 14, echoSpread: 42,
-          echoThresh: 48, echoAudio: 45, bleedOverBars: true
+          echoThresh: 50, echoAudio: 45, bleedOverBars: true
         },
         edge: {
           edgeAmount: 14, edgeThresh: 38, edgeWidth: 1.3,
@@ -9346,7 +9346,7 @@
         },
         layout: {
           layoutMode: 0, layoutSplitStyle: 0, layoutBoxRatio: 0, layoutBoxScale: 56,
-          layoutBoxX: 0, layoutBoxY: 0, layoutOuterBlur: 55, layoutOuterDim: 40,
+          layoutBoxX: 0, layoutBoxY: 0, layoutOuterBlur: 55, layoutOuterDim: 50,
           layoutBorderWidth: 2, layoutBorderColor: '#f4f6fb', layoutAudioPulse: 35, layoutGridSize: 2
         },
         optics: {
@@ -24843,8 +24843,53 @@
           return top; // Normal
         }
 
+        // 2-octave domain-warped Voronoi ridge caustic web (used exclusively by Optical Glass Caustics)
+        float causticVoronoiEdge(vec2 x, float t) {
+          vec2 n = floor(x);
+          vec2 f = fract(x);
+          float d1 = 8.0;
+          float d2 = 8.0;
+          for (int j = -1; j <= 1; j++) {
+            for (int i = -1; i <= 1; i++) {
+              vec2 g = vec2(float(i), float(j));
+              vec2 cell = n + g;
+              vec2 rnd = vec2(hash21(cell), hash21(cell + vec2(37.2, 17.9)));
+              vec2 o = 0.5 + 0.42 * sin(t * 0.85 + 6.28318 * rnd);
+              vec2 r = g + o - f;
+              float d = dot(r, r);
+              if (d < d1) {
+                d2 = d1;
+                d1 = d;
+              } else if (d < d2) {
+                d2 = d;
+              }
+            }
+          }
+          return sqrt(d2) - sqrt(d1);
+        }
+
+        float evalOpticalCausticScalar(vec2 p, float t) {
+          // Layered fluid curl warp so Voronoi ridges bend into organic flowing water/glass filaments
+          vec2 w1 = vec2(
+            sin(p.y * 2.3 + t * 0.62) + 0.55 * cos(p.x * 1.9 - t * 0.45),
+            cos(p.x * 2.2 - t * 0.54) + 0.55 * sin(p.y * 1.8 + t * 0.49)
+          ) * 0.46;
+          vec2 pw = p + w1;
+          vec2 w2 = vec2(
+            sin(pw.y * 3.7 - t * 0.78 + pw.x * 1.4),
+            cos(pw.x * 3.5 + t * 0.71 - pw.y * 1.3)
+          ) * 0.20;
+          float e1 = causticVoronoiEdge((pw + w2) * 2.15, t * 0.92);
+          float e2 = causticVoronoiEdge((pw - w2 * 0.8) * 3.85 + vec2(3.1, -2.4), -t * 1.15);
+          // Razor-thin shimmering filaments (sharp pow 8.0–10.0) + bright pinched intersection hot-spots
+          float f1 = pow(clamp(1.0 - e1 * 2.35, 0.0, 1.0), 8.0) * 0.78;
+          float f2 = pow(clamp(1.0 - e2 * 2.55, 0.0, 1.0), 9.0) * 0.48;
+          float pinch = pow(clamp(1.0 - max(e1, e2) * 1.65, 0.0, 1.0), 10.0) * 0.75 + f1 * f2 * 3.2;
+          return clamp(f1 + f2 + pinch, 0.0, 1.35);
+        }
+
         // 8 Upgraded Optical & Analog Film Overlays
-        vec3 evalPattern(vec2 uv, float t, float audioBoost) {
+        vec3 evalPattern(vec2 uv, float t, float audioBoost, float baseLum) {
           float asp = u_res.x / max(1.0, u_res.y);
           vec2 p = (uv - 0.5) * vec2(asp, 1.0) * u_patScale;
 
@@ -24888,14 +24933,19 @@
           }
 
           if (u_patternType == 3) {
-            // Optical Glass Caustics (silver/pearl water-glass shimmer)
-            vec2 q = p * 3.4;
-            float v = 0.0;
-            v += sin(q.x * 2.1 + t * 0.9 + sin(q.y * 1.9 - t * 0.6));
-            v += sin(q.y * 2.4 - t * 0.8 + cos(q.x * 2.2 + t * 0.7));
-            v += sin((q.x + q.y) * 1.7 + t * 0.5);
-            float caustic = pow(1.0 - min(1.0, abs(v) * 0.45), 3.6);
-            return vec3(0.84, 0.92, 1.0) * caustic * (0.75 + audioBoost * 0.6);
+            // Optical Glass Caustics (2-octave warped Voronoi filament web + pinched hot-spots + subtle prismatic RGB dispersion)
+            float c0 = evalOpticalCausticScalar(p, t);
+            float eps = 0.012;
+            float cx = evalOpticalCausticScalar(p + vec2(eps, 0.0), t);
+            float cy = evalOpticalCausticScalar(p + vec2(0.0, eps), t);
+            vec2 gDir = vec2(cx - c0, cy - c0);
+            float gLen = length(gDir);
+            vec2 disp = (gLen > 1e-4 ? (gDir / gLen) : vec2(0.707, 0.707)) * (0.0085 + 0.007 * audioBoost);
+            float cR = evalOpticalCausticScalar(p + disp, t);
+            float cB = evalOpticalCausticScalar(p - disp, t);
+            vec3 prism = mix(vec3(c0), vec3(cR, c0, cB), 0.68) * vec3(0.95, 0.99, 1.04);
+            float core = pow(clamp(c0, 0.0, 1.2), 3.0) * 0.35;
+            return (prism + vec3(core)) * (0.90 + audioBoost * 0.65);
           }
 
           if (u_patternType == 4) {
@@ -24929,14 +24979,23 @@
           }
 
           if (u_patternType == 6) {
-            // Editorial Halftone Stipple
-            float cellSz = max(3.5, 9.0 / max(0.35, u_patScale));
-            vec2 g = (uv * u_res) / cellSz;
+            // Film Halftone Grain (anti-aliased 15-deg circular halftone screening driven by local luma + organic film grain)
+            float cellSz = max(3.2, 8.6 / max(0.35, u_patScale));
+            vec2 pxPos = uv * u_res;
+            mat2 rot15 = mat2(0.965926, -0.258819, 0.258819, 0.965926);
+            vec2 rotPx = rot15 * (pxPos - 0.5 * u_res);
+            vec2 g = rotPx / cellSz;
             vec2 gf = fract(g) - 0.5;
-            float n = noise2(floor(g) * 0.18 + t * 0.12);
-            float dotR = 0.16 + n * 0.24 + audioBoost * 0.08;
-            float dot = smoothstep(dotR + 0.06, dotR - 0.06, length(gf));
-            return vec3(dot * 0.72);
+            float f24 = floor(t * 24.0);
+            float microJitter = (hash21(floor(g) + f24 * 0.13) - 0.5) * 0.035;
+            float lumDrive = clamp(baseLum * 0.88 + 0.08 + audioBoost * 0.16 + microJitter, 0.0, 1.0);
+            float dotR = mix(0.06, 0.47, sqrt(lumDrive));
+            float aa = 1.15 / cellSz;
+            float circ = smoothstep(dotR + aa, dotR - aa, length(gf));
+            float fineGrain = (hash21(floor(pxPos) + f24 * 17.31) - 0.5) * 0.22;
+            float medGrain = (noise2(pxPos * 0.28 + vec2(f24 * 3.7, -f24 * 2.1)) - 0.5) * 0.12;
+            float paperLuma = clamp(circ * 0.86 + lumDrive * 0.12 + fineGrain + medGrain, 0.0, 1.0);
+            return vec3(paperLuma);
           }
 
           // 7: Precision Viewfinder Reticle (camera optical grid + rule-of-thirds + corner brackets + center reticle)
@@ -25114,6 +25173,27 @@
             wuv = mix(wuv, quantUv, smoothstep(0.15, 0.85, u_codecCrunch) * 0.65);
           }
 
+          // Gentle optical refractive UV bend for Optical Glass Caustics (u_patternType == 3 ONLY)
+          if (u_fxPattern > 0.5 && u_patternType == 3 && u_patOpacity > 0.001) {
+            float cAud = (u_sub * 0.65 + u_kick * 0.9 + u_high * 0.35) * u_patAudio;
+            float ct = t * u_patSpeed;
+            vec2 cp = (uv - 0.5) * vec2(p1Asp, 1.0) * u_patScale;
+            vec2 cw = vec2(
+              sin(cp.y * 2.3 + ct * 0.62) + 0.55 * cos(cp.x * 1.9 - ct * 0.45),
+              cos(cp.x * 2.2 - ct * 0.54) + 0.55 * sin(cp.y * 1.8 + ct * 0.49)
+            ) * 0.46;
+            vec2 cpw = cp + cw;
+            float rEps = 0.022;
+            float h0 = causticVoronoiEdge(cpw * 2.15, ct * 0.92);
+            float hx = causticVoronoiEdge((cpw + vec2(rEps, 0.0)) * 2.15, ct * 0.92);
+            float hy = causticVoronoiEdge((cpw + vec2(0.0, rEps)) * 2.15, ct * 0.92);
+            vec2 refr = clamp(vec2(hx - h0, hy - h0) / rEps, vec2(-2.0), vec2(2.0));
+            float edgeFade = smoothstep(0.0, 0.045, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
+            float refrAmp = 0.0042 * u_patOpacity * (1.0 + cAud * 0.85) * edgeFade;
+            wuv = clamp(wuv + refr * refrAmp, 0.001, 0.999);
+            extraSplit += min(1.2, length(refr)) * 0.0020 * u_patOpacity * (1.0 + cAud * 0.45) * edgeFade;
+          }
+
           // Sample source with radial lens chromatic aberration (sharp center, multi-tap spectral fringing toward edges)
           float rawSplit = (u_fxDistort > 0.5 ? (u_rgbSplit * 0.022 * (1.0 + u_subKick * 0.5 * u_distortAudio)) : 0.0);
           bool isTapeMode = (u_fxDistort > 0.5 && (u_distortType == 3 || u_distortType == 5));
@@ -25179,7 +25259,8 @@
           // Apply Pattern / Optical Overlay
           if (u_fxPattern > 0.5 && u_patOpacity > 0.001) {
             float pAud = (u_sub * 0.65 + u_kick * 0.9 + u_high * 0.35) * u_patAudio;
-            vec3 pat = evalPattern(uv, t * u_patSpeed, pAud);
+            float patBaseLum = dot(col, vec3(0.299, 0.587, 0.114));
+            vec3 pat = evalPattern(uv, t * u_patSpeed, pAud, patBaseLum);
             vec3 blended = applyBlend(col, pat, u_blendMode);
             col = mix(col, blended, u_patOpacity);
           }
@@ -28419,6 +28500,7 @@
         const fontPx = Math.max(9, Math.round(10.5 * scaleF));
         hudCtx.font = `600 ${fontPx}px "JetBrains Mono", monospace`;
 
+        const placedLabelRects = [];
         trackedBlobs.forEach((b) => {
           const hw = b.w * 0.5;
           const hh = b.h * 0.5;
@@ -28472,11 +28554,46 @@
             const tw = hudCtx.measureText(label).width;
             const padX = Math.max(3, 3.5 * scaleF);
             const padY = Math.max(2, 2.5 * scaleF);
-            const ty = Math.max(fontPx + padY + 2, y0 - 4 * scaleF);
+            const pillW = tw + padX;
+            const pillH = fontPx + padY * 1.1;
+            const pillGap = Math.max(2, 2.5 * scaleF);
+            const pillX = Math.max(2, Math.min(W - pillW - 2, x0 - padX * 0.5));
+            let pillTop = Math.max(2, Math.min(H - pillH - 2, y0 - 4 * scaleF - fontPx - padY * 0.4));
+            let nudgeDir = -1;
+            for (let pass = 0; pass < 14; pass++) {
+              let hit = null;
+              for (let rIdx = 0; rIdx < placedLabelRects.length; rIdx++) {
+                const pr = placedLabelRects[rIdx];
+                if (pillX < pr.right + pillGap && (pillX + pillW) > pr.left - pillGap &&
+                    pillTop < pr.bottom + pillGap && (pillTop + pillH) > pr.top - pillGap) {
+                  hit = pr;
+                  break;
+                }
+              }
+              if (!hit) break;
+              if (nudgeDir < 0) {
+                const upTop = hit.top - pillH - pillGap;
+                if (upTop >= 2) {
+                  pillTop = upTop;
+                } else {
+                  nudgeDir = 1;
+                  pillTop = Math.min(H - pillH - 2, hit.bottom + pillGap);
+                }
+              } else {
+                const dnTop = hit.bottom + pillGap;
+                if (dnTop <= H - pillH - 2) {
+                  pillTop = dnTop;
+                } else {
+                  break;
+                }
+              }
+            }
+            placedLabelRects.push({ left: pillX, right: pillX + pillW, top: pillTop, bottom: pillTop + pillH });
+            const ty = pillTop + fontPx + padY * 0.4;
             hudCtx.fillStyle = 'rgba(5, 8, 15, 0.72)';
-            hudCtx.fillRect(x0 - padX * 0.5, ty - fontPx - padY * 0.4, tw + padX, fontPx + padY * 1.1);
+            hudCtx.fillRect(pillX, pillTop, pillW, pillH);
             hudCtx.fillStyle = hexToRgba(pal.primary, 0.94);
-            hudCtx.fillText(label, x0, ty);
+            hudCtx.fillText(label, pillX + padX * 0.5, ty);
           }
         });
 
