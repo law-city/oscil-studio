@@ -1,4 +1,4 @@
-# Oscil Studio
+# Oscil Studio v1.1
 
 A single-file, browser-based audio-reactive 3D stage, WebGL FX compositor, and NLE video studio built for music visuals and reels. Layer procedural 3D worlds, 12 GPU post-FX modules, multi-track Adjustment Layers, rotatable clip speed curves, and kinetic lyrics—then export frame-accurate MP4, WebM, or WAV directly in your browser.
 
@@ -8,13 +8,13 @@ A single-file, browser-based audio-reactive 3D stage, WebGL FX compositor, and N
 
 ## Features
 
-- **3D Stages & `.GLB` Import (`Stage` tab):** 6 built-in procedural 3D/shader worlds (*The Ashen Canopy*, *Hollow Monoliths*, *Prism Crystal*, *Aurora Veil*, *Event Horizon*, *The Infinite Spans*) plus `.GLB`/`.GLTF` model import with material overrides (`Original`, `Wireframe`, `PS1 Flat-Shaded`, `Liquid Chrome`), floor styles, weather/atmosphere presets, **Auto-vibe**, **Auto-sync beat drops**, and beat-synced **Camera Dots** (`C`).
+- **3D Stages & `.GLB` Import (`Stage` tab):** 7 built-in procedural 3D/shader worlds (*The Ashen Canopy*, *Hollow Monoliths*, *Prism Crystal*, *Aurora Veil*, *Event Horizon*, *The Infinite Spans*, and *Cymatic Beads* — a GPGPU audio-reactive 3D sphere-impostor simulation with **Plate Mandalas** and **Macro Swarm** modes, smart **Bead Density** up to `262K`, **Bead Finish**, optical **Macro Bokeh (DOF)**, and 8 curated palettes) plus `.GLB`/`.GLTF` model import with material overrides (`Original`, `Wireframe`, `PS1 Flat-Shaded`, `Liquid Chrome`), floor styles, weather/atmosphere presets, **Auto-vibe**, **Auto-sync beat drops**, and beat-synced **Camera Dots** (`C`) with per-dot **Hard Cut** (`◆`) / **Smooth** (`●`) transitions (`Alt+Click` to toggle).
 - **Video FX, Saved Presets & GPU Adjustment Layers (`FX` tab):**
   - 12 modular WebGL FX cards (*Source & transform*, *Basic color & blur*, *Echo & light rays*, *Edge glow & halation*, *CRT & analog TV* with `Sony PVM Aperture` / `Phosphor RGB Grille` / `Arcade Shadow Mask`, *Patterns & frequencies*, *Distortion & warp*, *Blob tracking HUD*, *Lumetri color & stylize*, *Frames & layouts*, *Optics, crunch & shake*, *Liquid melt & freeze*).
   - **GPU-Composited Adjustment Layers (`ADJ 1–3`):** Multi-pass FBO compositing with 12 blend modes (`Normal`, `Screen`, `Add`, `Multiply`, `Overlay`, `Soft Light`, `Hard Light`, `Difference`, `Exclusion`, `Color Dodge`, `Lighten`, `Darken`), opacity, **Audio Op** beat-reactive opacity, and `Stacked` vs `Clean Input` routing.
   - **Saved Presets & Context-Aware Auto-vibe:** Pinned `Clean Raw` reset tile, `+ Save` live thumbnail snapshots persisted in `localStorage` with inline rename/delete, plus a single context-aware **Auto-vibe** / **Auto-vibe Layer** generator with real-time **Intensity** rescaling.
 - **Multi-Track NLE Timeline & Rotatable Speed Graph:**
-  - Top-down compositing across `TXT`, `SUB`, `ADJ 1–3`, `V1–V3`, and `A1–A3`, 11 GPU transitions (*Cross Dissolve*, *Dip to Black/White*, *Blur Dissolve*, *Slide*, *Wipe*, *Whip Zoom In*, *RGB Glitch Cut*), overhanging `16px` trim handles with magnetic snapping, loop/export range ruler, and full Undo/Redo.
+  - Top-down compositing across `TXT`, `SUB`, `ADJ 1–3`, `V1–V3`, and `A1–A3`, whole-timeline drag-and-drop auto-routing (drops route audio to `A1–A3` and video/image to `V1–V3` with overlap stacking), 11 GPU transitions (*Cross Dissolve*, *Dip to Black/White*, *Blur Dissolve*, *Slide*, *Wipe*, *Whip Zoom In*, *RGB Glitch Cut*), overhanging `16px` trim handles with magnetic snapping, loop/export range ruler, and full Undo/Redo.
   - **Premiere-Style Clip Speed & Speed Graph:** Right-click any video clip for one-click speed presets (`0.25×`–`4×`) with automatic same-track ripple-push, or open **Edit Speed Graph...** for an inline logarithmic speed curve aligned directly over the `A1` audio waveform—featuring flat horizontal segment dragging (`0.15×–8.0×`), source-anchored proportional clip expand/contract, per-divider **rotatable emerald ramp sticks**, GPU **Frame Blend** shutter drag, and real audio-driven **Beat Curve** sync.
 - **Text, Subtitles & Kinetic Lyrics (`Text` tab):**
   - Three dedicated modes: standalone **Text** clips, **Subtitles** (with in-browser **✦ Auto-Generate Subtitles** via Whisper plus `.SRT`/`.VTT` import and `.SRT` export), and timed **Lyrics** (**Load & slice**, **Beat-slice**, **Tap-sync** `[T]`, `.TXT`/`.LRC`/`.SRT` import, or **AI sync lyrics**).
@@ -30,7 +30,7 @@ A single-file, browser-based audio-reactive 3D stage, WebGL FX compositor, and N
 
 ## Quick Start Guide
 
-1. **Load Audio & Visuals:** Click **Upload** on the `A1` timeline lane to load a music track. In the **FX** tab, click **Add video / photo clips** to import media—or switch to the **Stage** tab, toggle **3D stage**, and pick one of the 6 built-in scenes or **Import .GLB / .GLTF**.
+1. **Load Audio & Visuals:** Click **Upload** on the `A1` timeline lane (or drop audio/video/image files anywhere on the timeline to auto-route and stack) to load media. In the **Stage** tab, toggle **3D stage**, and pick one of the 7 built-in scenes (including **Cymatic Beads**) or **Import .GLB / .GLTF**.
 2. **Style Your Look (`FX` tab):** Toggle any of the 12 FX modules, roll a look with **Auto-vibe** + **Intensity**, save favorites using the **`+ Save`** tile in **Saved Presets**, or click **`+ Add`** on the timeline to layer GPU-blended **Adjustment Layers** (`ADJ 1–3`).
 3. **Edit Timing & Speed (Timeline):** Trim clip edges with the `16px` handles, split with `S`, or right-click any video clip for quick speed presets (`0.25×`–`4×`) and **Edit Speed Graph...** (drag horizontal bars up/down for speed, slide diamonds left/right, rotate stick tips for smooth S-ramps, or click **Beat Curve** to sync to `A1`).
 4. **Add Text, Subtitles, or Lyrics (`Text` tab):**
@@ -54,7 +54,7 @@ A single-file, browser-based audio-reactive 3D stage, WebGL FX compositor, and N
 | `S` | Split clip at playhead |
 | `Q` / `W` | Trim selected clip start / end to playhead (`Alt` to ripple) |
 | `T` | Tap-sync next lyric clip |
-| `C` | Drop camera dot at playhead |
+| `C` | Drop camera dot at playhead (`Alt+Click` dot to toggle `Hard Cut` / `Smooth`) |
 | `X` | Activate **Add text** placement tool |
 | `Shift` + `Z` | Fit timeline to content |
 | `Ctrl+Z` / `Cmd+Z` | Undo |
@@ -97,4 +97,4 @@ For vocal-isolated forced lyric alignment (**Demucs `htdemucs`** + wordless harm
 - **100% Client-Side & Private:** Audio, video, photos, `.GLB`/`.GLTF` models, and `.json` projects stay completely on your machine—nothing is uploaded to a remote server. Saved Presets, HUD theme, and layout sizes are stored locally in `localStorage`.
 - **Recommended Browsers & Hardware Acceleration:** Desktop **Google Chrome** or **Microsoft Edge** with **Hardware Acceleration** enabled deliver the best WebGL2 performance and full offline GPU **WebCodecs** (`MP4` / `WebM`) export. If software rendering (`SwiftShader` / `llvmpipe`) is detected, **Engine Monitor** flags it and offers one-click **Safe Preview** (preview scaling only; exports always render at full quality).
 - **Export Engine & Memory Limits:** Primary video export uses offline **WebCodecs** (`mp4-muxer@5.1.3` / `webm-muxer@5.1.3` loaded from jsDelivr with `esm.sh` and `unpkg.com` fallbacks). On browsers without WebCodecs support, Oscil automatically falls back to silent in-browser `MediaRecorder` export. Because exports are muxed in memory (`ArrayBufferTarget`), practical max export length depends on available browser RAM rather than a fixed timer cap.
-- **CDN Dependencies & Offline Fallbacks:** Three.js `0.187.0` (`cdn.jsdelivr.net`) and Google Fonts load from public CDNs; in-browser Whisper (`@xenova/transformers@2.17.2` / `@huggingface/transformers@3`) downloads only on demand if you run **✦ Auto-Generate Subtitles**. If the Three.js CDN is unavailable offline, *The Ashen Canopy* and `.GLB`/`.GLTF` import automatically fall back to built-in WebGL shader scenes.
+- **CDN Dependencies & Offline Fallbacks:** Three.js `0.187.0` (`cdn.jsdelivr.net`) and Google Fonts load from public CDNs; in-browser Whisper (`@xenova/transformers@2.17.2` / `@huggingface/transformers@3`) downloads only on demand if you run **✦ Auto-Generate Subtitles**. If the Three.js CDN is unavailable offline, *The Ashen Canopy* and `.GLB`/`.GLTF` import automatically fall back to built-in WebGL shader scenes (and *Cymatic Beads* seamlessly uses its built-in WebGL1 GPGPU renderer).

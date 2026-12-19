@@ -2978,6 +2978,66 @@
       flex: 1 0 auto;
       min-height: 100%;
     }
+    .tl-global-drop-guide {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      margin-left: -1px;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent-glow);
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+    }
+    .tl-global-drop-guide.is-audio {
+      background: #38bdf8;
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.65);
+    }
+    .tl-global-drop-guide.is-both {
+      background: linear-gradient(180deg, var(--accent) 0%, #38bdf8 100%);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.50);
+    }
+    .tl-global-drop-badge {
+      position: absolute;
+      top: 2px;
+      left: 6px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      color: #050b0e;
+      background: var(--accent);
+      pointer-events: none;
+    }
+    .tl-global-drop-guide.is-audio .tl-global-drop-badge {
+      background: #38bdf8;
+    }
+    .tl-global-drop-guide.is-both .tl-global-drop-badge {
+      color: #e2f1ff;
+      background: rgba(15, 23, 34, 0.92);
+      border: 1px solid #38bdf8;
+    }
+    #bottomTimeline.tl-route-audio .tl-audio-row .wave-stage {
+      background-color: rgba(56, 189, 248, 0.10);
+      outline: 1.5px solid #38bdf8;
+      outline-offset: -1.5px;
+    }
+    #bottomTimeline.tl-route-audio .tl-audio-row .tl-track-label {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+    }
+    #bottomTimeline.tl-route-video .tl-video-row .media-track-stage {
+      background-color: rgba(16, 185, 129, 0.10);
+      outline: 1.5px solid var(--accent);
+      outline-offset: -1.5px;
+    }
+    #bottomTimeline.tl-route-video .tl-video-row .tl-track-label {
+      color: var(--accent-bright);
+      background: rgba(16, 185, 129, 0.12);
+    }
     .tl-track-row {
       display: grid;
       grid-template-columns: var(--tl-label-w) minmax(0, 1fr);
@@ -3677,6 +3737,16 @@
       padding-left: 10px;
       pointer-events: none;
     }
+    .cam-glide-line {
+      position: absolute;
+      top: 50%;
+      height: 2px;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(34, 211, 238, 0.58));
+      border-radius: 999px;
+      pointer-events: none;
+      z-index: 2;
+    }
     .cam-dot {
       position: absolute;
       top: 50%;
@@ -3684,27 +3754,45 @@
       height: 9px;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      background: #c084fc;
-      border: 1.5px solid #090710;
-      box-shadow: 0 0 6px rgba(168, 85, 247, 0.50);
+      background: #22d3ee;
+      border: 1.5px solid #061318;
+      box-shadow: 0 0 6px rgba(34, 211, 238, 0.50);
       cursor: grab;
       z-index: 4;
     }
+    .cam-dot.is-hard {
+      width: 8px;
+      height: 8px;
+      border-radius: 1.5px;
+      transform: translate(-50%, -50%) rotate(45deg);
+      background: #f59e0b;
+      border: 1.5px solid #1c1204;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.55);
+    }
     .cam-dot:hover {
-      background: #d8b4fe;
+      background: #67e8f9;
+    }
+    .cam-dot.is-hard:hover {
+      background: #fbbf24;
     }
     .cam-dot.selected {
-      background: #f59e0b;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(34, 211, 238, 0.72);
       transform: translate(-50%, -50%) scale(1.22);
       z-index: 6;
     }
+    .cam-dot.is-hard.selected {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 10px rgba(245, 158, 11, 0.75);
+      transform: translate(-50%, -50%) rotate(45deg) scale(1.22);
+      z-index: 6;
+    }
     .cam-dot.multi-selected {
-      background: var(--accent-bright);
       border: 1.5px solid #ffffff;
       box-shadow: 0 0 0 2px var(--accent), 0 0 10px var(--accent-glow);
-      transform: translate(-50%, -50%) scale(1.32);
+      transform: translate(-50%, -50%) scale(1.30);
       z-index: 12;
+    }
+    .cam-dot.is-hard.multi-selected {
+      transform: translate(-50%, -50%) rotate(45deg) scale(1.30);
     }
 
     .media-track-stage {
@@ -6226,7 +6314,7 @@
         <path class="cs-wave-track" d="M0 10 H120" />
         <path class="cs-wave-line" d="M0 10 Q 15 10, 24 10 T 42 4 T 60 16 T 78 5 T 96 10 T 120 10" />
       </svg>
-      <span id="csSplashVer" class="cs-ver">v1.0.0</span>
+      <span id="csSplashVer" class="cs-ver">v1.1</span>
     </div>
 
     <div class="cs-splash-center" id="csSplashLockup">
@@ -7580,6 +7668,7 @@
                     <option value="aurora_veil">Aurora Veil</option>
                     <option value="event_horizon">Event Horizon</option>
                     <option value="bioluminescent_abyss">The Infinite Spans</option>
+                    <option value="cymatic_powder">Cymatic Beads</option>
                   </select>
                   <button class="mini-btn" id="shuffleSceneBtn" title="Shuffle built-in scene" style="flex:0 0 auto;">
                     <svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h3l5 6h3M11.5 3.5L13.5 5l-2 1.5M2.5 11h3l1.3-1.6M9.2 6.6L10.5 5h3M11.5 9.5L13.5 11l-2 1.5"/></svg>
@@ -7615,6 +7704,50 @@
               </div>
             </div>
             <div class="fx-body" id="sceneControlsBody"></div>
+            <div class="fx-body" id="cymaticPowderExtraControls" data-scene-control="cymatic_powder" style="display:none; padding-top:2px; border-top:1px solid rgba(255,255,255,0.06);">
+              <div class="param-row full" data-scene-control="cymatic_powder">
+                <span class="param-label">Mode</span>
+                <select class="ae-select" id="cymaticMode">
+                  <option value="mandala">Plate Mandalas</option>
+                  <option value="swarm">Macro Swarm</option>
+                </select>
+              </div>
+              <div class="param-row full" data-scene-control="cymatic_powder">
+                <span class="param-label">Bead Density</span>
+                <select class="ae-select" id="cymaticDensity" title="Auto uses 147K fine micro-beads for Plate Mandalas and 65K airy pearls for Macro Swarm">
+                  <option value="auto">Auto (Smart)</option>
+                  <option value="65k">Standard (65K)</option>
+                  <option value="147k">High (147K)</option>
+                  <option value="262k">Ultra (262K)</option>
+                </select>
+              </div>
+              <div class="param-row full" data-scene-control="cymatic_powder">
+                <span class="param-label">Bead Color</span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <input type="color" class="ae-color" id="cymaticPowderColor" value="#eaeef2" title="Microbead color" />
+                  <span class="param-label" style="flex:0 0 auto; opacity:0.75; margin-left:4px;">Plate / Space</span>
+                  <input type="color" class="ae-color" id="cymaticPlateTint" value="#14181e" title="Slate plate or atmospheric space tint" />
+                </div>
+              </div>
+              <div class="param-row full" data-scene-control="cymatic_powder">
+                <span class="param-label">Camera Angle</span>
+                <select class="ae-select" id="cymaticCamAngle">
+                  <option value="auto">Auto (Macro Glide)</option>
+                  <option value="cym_zenith">Zenith Mandala</option>
+                  <option value="cym_closeup">Macro Edge Close-Up</option>
+                  <option value="cym_low_side">Low Side Skim</option>
+                  <option value="cym_dutch_side">Dutch Macro Sweep</option>
+                  <option value="cym_orbit_34">3/4 Studio Orbit</option>
+                  <option value="cym_swarm_fly">Swarm Fly-Through</option>
+                </select>
+              </div>
+              <div class="btn-row" data-scene-control="cymatic_powder" style="margin-top:2px;">
+                <button class="ae-btn accent" id="cymaticShuffleLookBtn" title="Shuffle curated Cymatic Beads palette, finish, and bokeh">
+                  <svg class="ui-ico ui-ico-sm" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h3l5 6h3M11.5 3.5L13.5 5l-2 1.5M2.5 11h3l1.3-1.6M9.2 6.6L10.5 5h3M11.5 9.5L13.5 11l-2 1.5"/></svg>
+                  <span>Shuffle Look</span>
+                </button>
+              </div>
+            </div>
           </div>
 
           <!-- ATMOSPHERE -->
@@ -8621,7 +8754,8 @@
 
       <!-- Aligned Multi-Track Stack (Top-Down NLE Hierarchy: ADJ 3..1 -> V3..1 -> Camera / Audio / Text) -->
       <div class="tl-tracks-shell" id="tlTracksShell">
-        <div class="tl-tracks-rows">
+        <div class="tl-tracks-rows" id="tlTracksRows">
+          <div class="tl-global-drop-guide" id="tlGlobalDropGuide"><span class="tl-global-drop-badge" id="tlGlobalDropBadge">DROP</span></div>
           <!-- Interactive Time Ruler Strip -->
           <div class="tl-track-row tl-ruler-reserve">
             <div class="tl-track-label"><span class="tl-ruler-label">Time</span></div>
@@ -9447,6 +9581,26 @@
         monolithMoon: 100,
         monolithMist: 100,
         monolithBrush: 40,
+        cymaticMode: 'mandala',
+        cymaticDensity: 'auto',
+        cymaticPowderColor: '#eaeef2',
+        cymaticPlateTint: '#14181e',
+        cymaticBeadFinish: 28,
+        cymaticBokeh: 55,
+        cymaticGlow: 10,
+        cymaticLightAngle: 42,
+        cymaticLightRelief: 78,
+        cymaticSoftness: 46,
+        cymaticFreqDrive: 82,
+        cymaticAtmosphere: 55,
+        cymaticCamAngle: 'auto',
+        cymaticPaletteIdx: 0,
+        spectralCentroid: 0.35,
+        cymaticSub: 0,
+        cymaticLowMid: 0,
+        cymaticMid: 0,
+        cymaticHighMid: 0,
+        cymaticHigh: 0,
 
         // Flatten defaults
         ...SEG_DEFAULTS.source,
@@ -11761,7 +11915,7 @@
 
       function captureTimelineSnapshot() {
         const stateSlice = {};
-        const transient = new Set(['sub', 'mid', 'high', 'kick', 'subKick', 'snarePunch', 'bassExpansion', 'kickWaveAge']);
+        const transient = new Set(['sub', 'mid', 'high', 'kick', 'subKick', 'snarePunch', 'bassExpansion', 'kickWaveAge', 'spectralCentroid', 'cymaticSub', 'cymaticMid', 'cymaticHigh']);
         Object.keys(state).forEach((k) => {
           if (transient.has(k)) return;
           if (k === 'camDots') {
@@ -11980,6 +12134,7 @@
           syncVideoToTimeline(true);
           if (typeof resetMeltBuffers === 'function') resetMeltBuffers(true);
           if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
           if (typeof resetBlobTracker === 'function') resetBlobTracker();
           srcTexDirty = true;
           rescheduleAudioIfPlaying();
@@ -12592,6 +12747,7 @@
             lastStepHoldBucket = -1;
             if (typeof resetMeltBuffers === 'function') resetMeltBuffers(true);
             if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
             lastActiveMediaClipId = topClip.id;
             lastActiveMediaAssetId = topAsset.id;
             media.type = topAsset.type;
@@ -12804,6 +12960,7 @@
         prevLayoutPulse = 0;
         if (typeof resetMeltBuffers === 'function') resetMeltBuffers(true);
         if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
         if (typeof resetBlobTracker === 'function') resetBlobTracker();
         if (typeof syncCameraToTimelineTime === 'function') syncCameraToTimelineTime(clamped, true);
         if (typeof markCompDirty === 'function') markCompDirty(0);
@@ -13006,6 +13163,16 @@
           }
           showToast('808 Synth Beat: On (134 BPM)');
         }
+      }
+
+      function findFirstFreeTrackForRange(clips, maxTracks, startTime, endTime) {
+        const s = Math.max(0, Number(startTime) || 0);
+        const e = Math.max(s + 0.02, Number(endTime) || (s + 0.02));
+        for (let ti = 0; ti < maxTracks; ti++) {
+          const overlaps = clips.some((c) => (c.trackIndex || 0) === ti && c.startTime < e - 0.01 && c.endTime > s + 0.01);
+          if (!overlaps) return { trackIndex: ti, foundFree: true };
+        }
+        return { trackIndex: Math.max(0, maxTracks - 1), foundFree: false };
       }
 
       function resolveAudioDropInsertTime(rawT, trackIndex = 0) {
@@ -13411,13 +13578,25 @@
         }
 
         if (newItems.length) {
-          const targetTrack = Math.max(0, Math.min(MAX_AUDIO_TRACKS - 1, Math.round(Number(opts?.trackIndex || 0))));
-          if (targetTrack + 1 > audioTrackCount) audioTrackCount = targetTrack + 1;
           const totalBatchDur = newItems.reduce((sum, item) => sum + item.duration, 0);
+          let targetTrack = Math.max(0, Math.min(MAX_AUDIO_TRACKS - 1, Math.round(Number(opts?.trackIndex || 0))));
+          let routedFree = false;
+          if (opts && opts.autoRouteStack && hasExplicitInsert) {
+            const dropStart = Math.max(0, Number(opts.insertAtSec) || 0);
+            const lanePick = findFirstFreeTrackForRange(audioClips, MAX_AUDIO_TRACKS, dropStart, dropStart + totalBatchDur);
+            targetTrack = lanePick.trackIndex;
+            routedFree = lanePick.foundFree;
+          }
+          if (targetTrack + 1 > audioTrackCount) {
+            audioTrackCount = targetTrack + 1;
+            renderedAudioTrackCount = -1;
+          }
           const laneClips = audioClips.filter((c) => (c.trackIndex || 0) === targetTrack);
           let cursor = 0;
           if (hasExplicitInsert) {
-            cursor = resolveAudioDropInsertTime(opts.insertAtSec, targetTrack);
+            cursor = routedFree
+              ? Number(Math.max(0, Number(opts.insertAtSec) || 0).toFixed(3))
+              : resolveAudioDropInsertTime(opts.insertAtSec, targetTrack);
             const firstLater = laneClips.find((c) => c.startTime >= cursor - 1e-4);
             if (firstLater && cursor + totalBatchDur > firstLater.startTime) {
               const pushDelta = cursor + totalBatchDur - firstLater.startTime;
@@ -16579,6 +16758,7 @@
         }
 
         if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
 
         if (!opts.liveDrag) {
           if (!opts.tiltOnly) {
@@ -17626,6 +17806,12 @@
           state.kick = state.subKick;
           state.bassExpansion *= idleSubDecay;
           state.kickWaveAge = Math.min(9.0, state.kickWaveAge + dtMs / 1000);
+          state.cymaticSub *= idleSubDecay;
+          state.cymaticLowMid *= idleSubDecay;
+          state.cymaticMid *= idleSubDecay;
+          state.cymaticHighMid *= idleSnareDecay;
+          state.cymaticHigh *= idleSnareDecay;
+          state.spectralCentroid += (0.35 - state.spectralCentroid) * (1 - Math.exp(-dtMs / 420));
           updateAudioMetersUI();
           return;
         }
@@ -17683,6 +17869,40 @@
         const hiAlpha = 1 - Math.exp(-dtMs / 36);
         state.hiHat += (targetHi - state.hiHat) * hiAlpha;
         state.high = state.hiHat;
+
+        // Multi-band + spectral centroid features for Cymatic Beads (20-250 / 250-900 / 900-3000 / 3000-12000 Hz)
+        const cSubEnd = Math.min(len, Math.max(subStart + 1, Math.ceil(250 / binHz)));
+        const cLowMidEnd = Math.min(len, Math.max(cSubEnd + 1, Math.ceil(900 / binHz)));
+        const cHighMidEnd = Math.min(len, Math.max(cLowMidEnd + 1, Math.ceil(3000 / binHz)));
+        const cHiEnd = Math.min(len, Math.max(cHighMidEnd + 1, Math.ceil(12000 / binHz)));
+        let cSubSum = 0, cLowMidSum = 0, cHighMidSum = 0, cHiSum = 0, cCentNum = 0, cCentDen = 0;
+        for (let i = subStart; i < cHiEnd; i++) {
+          const v = freqData[i] / 255;
+          const hz = i * binHz;
+          if (i < cSubEnd) cSubSum += v;
+          else if (i < cLowMidEnd) cLowMidSum += v;
+          else if (i < cHighMidEnd) cHighMidSum += v;
+          else cHiSum += v;
+          const logNorm = Math.max(0, Math.min(1, Math.log2(Math.max(20, hz) / 20) / Math.log2(12000 / 20)));
+          const w = v * v;
+          cCentNum += logNorm * w;
+          cCentDen += w;
+        }
+        const cSubRaw = Math.min(1, (cSubSum / Math.max(1, cSubEnd - subStart)) * 1.45 * gainMult);
+        const cLowMidRaw = Math.min(1, (cLowMidSum / Math.max(1, cLowMidEnd - cSubEnd)) * 1.55 * gainMult);
+        const cHighMidRaw = Math.min(1, (cHighMidSum / Math.max(1, cHighMidEnd - cLowMidEnd)) * 1.75 * gainMult);
+        const cMidRaw = Math.min(1, cLowMidRaw * 0.52 + cHighMidRaw * 0.48);
+        const cHiRaw = Math.min(1, (cHiSum / Math.max(1, cHiEnd - cHighMidEnd)) * 2.15 * gainMult);
+        const cSmoothA = 1 - Math.exp(-dtMs / 85);
+        state.cymaticSub += (cSubRaw - state.cymaticSub) * cSmoothA;
+        state.cymaticLowMid += (cLowMidRaw - state.cymaticLowMid) * cSmoothA;
+        state.cymaticMid += (cMidRaw - state.cymaticMid) * cSmoothA;
+        state.cymaticHighMid += (cHighMidRaw - state.cymaticHighMid) * cSmoothA;
+        state.cymaticHigh += (cHiRaw - state.cymaticHigh) * (1 - Math.exp(-dtMs / 70));
+        if (cCentDen > 1e-4) {
+          const rawCent = Math.max(0, Math.min(1, cCentNum / cCentDen));
+          state.spectralCentroid += (rawCent - state.spectralCentroid) * (1 - Math.exp(-dtMs / 140));
+        }
 
         // Positive spectral flux detectors on stabilized band body
         const subFlux = Math.max(0, subBody - prevSubEnergy);
@@ -18042,7 +18262,9 @@
         'cryRefractStrength', 'cryChromaTint',
         'ehLensStrength', 'ehChromaTint', 'ehArmTwist',
         'auroraWaveSpeed', 'auroraGlowIntensity',
-        'abyssVeilCount', 'abyssMurk'
+        'abyssVeilCount', 'abyssMurk',
+        'cymaticMode', 'cymaticDensity', 'cymaticPowderColor', 'cymaticPlateTint', 'cymaticBeadFinish', 'cymaticBokeh', 'cymaticGlow',
+        'cymaticLightAngle', 'cymaticLightRelief', 'cymaticFreqDrive', 'cymaticSoftness', 'cymaticAtmosphere', 'cymaticCamAngle', 'cymaticPaletteIdx'
       ];
       const STAGE3D_MOTION_PARAM_KEYS = [
         'threeScale', 'threeSpeed', 'threeAudioReact',
@@ -18081,7 +18303,8 @@
           crystal_bicone: 'Prism Crystal',
           aurora_veil: 'Aurora Veil',
           event_horizon: 'Event Horizon',
-          bioluminescent_abyss: 'The Infinite Spans'
+          bioluminescent_abyss: 'The Infinite Spans',
+          cymatic_powder: 'Cymatic Beads'
         };
         return fallbackMap[worldId] || 'The Ashen Canopy';
       }
@@ -18154,8 +18377,21 @@
         return sanitizeCamSnapshotForWorld(sourceMode, worldId, shotIdx, fallbackSnap);
       }
 
-      function sanitizeCamDots(rawDots) {
+      function getDefaultCamDotTransition() {
+        return state.camTransitionStyle === 'cut' ? 'hard' : 'smooth';
+      }
+
+      function normalizeCamDotTransition(val, fallback = null) {
+        if (val === 'hard' || val === 'cut') return 'hard';
+        if (val === 'smooth' || val === 'glide') return 'smooth';
+        if (fallback === 'hard' || fallback === 'cut') return 'hard';
+        if (fallback === 'smooth' || fallback === 'glide') return 'smooth';
+        return getDefaultCamDotTransition();
+      }
+
+      function sanitizeCamDots(rawDots, fallbackTransition = null) {
         if (!Array.isArray(rawDots)) return [];
+        const fallbackTr = normalizeCamDotTransition(fallbackTransition, getDefaultCamDotTransition());
         const out = [];
         for (let i = 0; i < rawDots.length; i++) {
           const d = rawDots[i];
@@ -18172,6 +18408,7 @@
           out.push({
             id: String(d.id || `cam_${Date.now()}_${i}`),
             time: Number(t.toFixed(2)),
+            transition: normalizeCamDotTransition(d.transition, fallbackTr),
             ...(Number.isFinite(rawShotIdx) ? { shotIdx: Math.max(0, Math.round(rawShotIdx)) } : {}),
             cam: {
               ...base,
@@ -18196,7 +18433,7 @@
       function normalizeStage3dData(raw) {
         const src = (raw && typeof raw === 'object') ? raw : {};
         const sourceMode = src.sourceMode === 'glb' ? 'glb' : 'builtin';
-        const validWorlds = ['ashen_canopy', 'hollow_monoliths', 'crystal_bicone', 'aurora_veil', 'event_horizon', 'bioluminescent_abyss'];
+        const validWorlds = ['ashen_canopy', 'hollow_monoliths', 'crystal_bicone', 'aurora_veil', 'event_horizon', 'bioluminescent_abyss', 'cymatic_powder'];
         const worldId = validWorlds.includes(src.worldId) ? src.worldId : (validWorlds.includes(state.demoScene) ? state.demoScene : 'ashen_canopy');
         const bank = getWorldShotBank(sourceMode, worldId);
         const maxIdx = Math.max(0, bank.length - 1);
@@ -21070,13 +21307,509 @@
         }
       }
 
+      const cymaticGlState = {
+        lastMs: null,
+        lastEvalTime: null,
+        simClock: 0,
+        swarmFlowClock: 0,
+        lastSeed: -1,
+        lastMode: null,
+        stepCounter: 0,
+        autoPhaseOffset: 0
+      };
+
+      function resolveCymaticBeadGridSize() {
+        const d = String(state.cymaticDensity || 'auto');
+        if (d === '65k') return 256;
+        if (d === '147k') return 384;
+        if (d === '262k') return 512;
+        return state.cymaticMode === 'swarm' ? 256 : 384;
+      }
+
+      function initCymaticPowder(freshSeed = false) {
+        ensureDemoSceneSeed(Boolean(freshSeed));
+        cymaticGlState.lastMs = null;
+        cymaticGlState.lastEvalTime = null;
+        cymaticGlState.lastSeed = -1;
+        cymaticGlState.stepCounter = 0;
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
+        if (typeof SCENE_AUTO_VIBE_SHOTS !== 'undefined' && Array.isArray(SCENE_AUTO_VIBE_SHOTS.cymatic_powder) && !(Array.isArray(state.camDots) && state.camDots.length > 0)) {
+          const bank = SCENE_AUTO_VIBE_SHOTS.cymatic_powder;
+          const wantedId = (state.cymaticCamAngle && state.cymaticCamAngle !== 'auto') ? state.cymaticCamAngle : 'cym_zenith';
+          const pick = bank.find((s) => s.id === wantedId) || bank[0];
+          if (pick && pick.rig && typeof applyCamState === 'function') {
+            applyCamState(pick.rig, true, 0.8);
+          }
+        }
+        if (window.THREE && typeof buildCymaticPowderScene === 'function' && state.scene3dSource === 'preset' && state.demoScene === 'cymatic_powder') {
+          buildCymaticPowderScene();
+        }
+      }
+
+      // Unified 3D camera basis for Cymatic Powder (live continuous Auto glide + strict above-plate clamping)
+      function computeCymaticCameraBasis(evalTime, orbitMul, isThreeCam = false) {
+        const hasDots = Array.isArray(state.camDots) && state.camDots.length > 0;
+        const framingMul = Math.max(0.65, Math.min(1.45, Number(state.camFraming ?? 100) / 100));
+        const lockedPreset = String(state.cymaticCamAngle || 'auto');
+        const bank = (typeof SCENE_AUTO_VIBE_SHOTS !== 'undefined' && Array.isArray(SCENE_AUTO_VIBE_SHOTS.cymatic_powder))
+          ? SCENE_AUTO_VIBE_SHOTS.cymatic_powder
+          : null;
+        const shakeAmt = hasDots ? 0 : Math.max(0, Math.min(1, Number(state.camBeatShake || 0) / 100));
+
+        let rig = currentCamRig || defaultCamRig();
+        let az, rawEl, rawDist, roll, tx, ty, tz;
+
+        if (!hasDots && lockedPreset === 'auto' && bank && bank.length >= 2) {
+          // Live smooth continuous glide through all 6 curated macro angles (even when Stage Auto-vibe is OFF)
+          const cycleSec = 5.5 / Math.max(0.25, orbitMul || 1.0);
+          const uTotal = Math.max(0, evalTime) / cycleSec + (cymaticGlState.autoPhaseOffset || 0);
+          const i0 = Math.floor(uTotal) % bank.length;
+          const i1 = (i0 + 1) % bank.length;
+          const frac = uTotal - Math.floor(uTotal);
+          // Smooth hold-then-glide quintic ease so each macro angle breathes before gliding smoothly to the next
+          const glideU = Math.max(0, Math.min(1, (frac - 0.16) / 0.84));
+          const ease = glideU * glideU * glideU * (glideU * (glideU * 6 - 15) + 10);
+          const r0 = bank[i0].rig;
+          const r1 = bank[i1].rig;
+          const lerp = (a, b) => a + (b - a) * ease;
+          // Shortest angular interpolation for azimuth
+          let dAz = ((r1.azimuth - r0.azimuth + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+          const breatheAz = Math.sin(evalTime * 0.34) * 0.12 * (orbitMul || 1.0);
+          const breatheEl = Math.cos(evalTime * 0.27) * 0.035;
+          const breatheDist = Math.sin(evalTime * 0.22 + 0.9) * 0.08;
+          az = r0.azimuth + dAz * ease + breatheAz + (camShakeYaw || 0) * 0.35 * shakeAmt;
+          rawEl = lerp(r0.elevation, r1.elevation) + breatheEl;
+          rawDist = lerp(r0.distance, r1.distance) + breatheDist;
+          roll = lerp(r0.roll || 0, r1.roll || 0);
+          tx = lerp(r0.targetX || 0, r1.targetX || 0);
+          ty = lerp(r0.targetY || 0, r1.targetY || 0);
+          tz = lerp(r0.targetZ || 0, r1.targetZ || 0);
+        } else {
+          const orbitAllowed = Boolean(state.threeAutoOrbit && !hasDots && lockedPreset === 'auto');
+          const orbitOffset = orbitAllowed ? (evalTime * 0.14 * orbitMul) : 0;
+          az = Number(rig.azimuth || 0) + orbitOffset + (camShakeYaw || 0) * 0.35 * shakeAmt;
+          rawEl = Number(rig.elevation);
+          if (!Number.isFinite(rawEl) || rawEl < 0.16) {
+            rawEl = Math.max(0.22, Number.isFinite(rawEl) ? Math.abs(rawEl) + 0.35 : 1.02);
+          }
+          rawDist = Number(rig.distance || 2.25);
+          if (rawDist > 3.6) rawDist = 2.25;
+          roll = Number(rig.roll || 0);
+          tx = Number(rig.targetX || 0) * 0.45;
+          ty = Math.max(0, Number(rig.targetY || 0)) * 0.45;
+          tz = Number(rig.targetZ || 0) * 0.45;
+        }
+
+        const el = Math.max(0.20, Math.min(1.55, rawEl + (camShakePitch || 0) * 0.22 * shakeAmt));
+        const baseDist = Math.max(1.15, Math.min(3.8, rawDist / framingMul));
+        const bassPush = Math.min(0.08, (state.cymaticSub || state.sub || 0) * 0.045 * (Number(state.threeAudioReact ?? 100) / 100));
+        const dist = Math.max(1.12, baseDist - bassPush);
+        roll = Math.max(-0.38, Math.min(0.38, roll));
+
+        tx = Math.max(-0.55, Math.min(0.55, tx));
+        ty = Math.max(0.02, Math.min(0.35, ty + 0.03));
+        tz = Math.max(-0.55, Math.min(0.55, tz));
+
+        const cx = tx + dist * Math.cos(el) * Math.sin(az);
+        // Strictly clamp camera height above bead bank relief so macro close-ups never clip into beads
+        const cy = Math.max(0.28, ty + dist * Math.sin(el));
+        const cz = tz + dist * Math.cos(el) * Math.cos(az);
+
+        const fx = tx - cx, fy = ty - cy, fz = tz - cz;
+        const fLen = Math.max(1e-5, Math.hypot(fx, fy, fz));
+        const fwd = [fx / fLen, fy / fLen, fz / fLen];
+
+        const rHyp = Math.hypot(-fwd[2], fwd[0]);
+        const r0 = rHyp > 1e-3 ? [-fwd[2] / rHyp, 0, fwd[0] / rHyp] : [Math.cos(az), 0, -Math.sin(az)];
+        const u0 = [
+          r0[1] * fwd[2] - r0[2] * fwd[1],
+          r0[2] * fwd[0] - r0[0] * fwd[2],
+          r0[0] * fwd[1] - r0[1] * fwd[0]
+        ];
+        const cr = Math.cos(roll), sr = Math.sin(roll);
+        const right = [
+          r0[0] * cr + u0[0] * sr,
+          r0[1] * cr + u0[1] * sr,
+          r0[2] * cr + u0[2] * sr
+        ];
+        const up = [
+          -r0[0] * sr + u0[0] * cr,
+          -r0[1] * sr + u0[1] * cr,
+          -r0[2] * sr + u0[2] * cr
+        ];
+        return {
+          pos: [cx, cy, cz],
+          target: [tx, ty, tz],
+          fwd, right, up,
+          roll, el, az, dist,
+          fovDeg: 38,
+          tanHalfFov: Math.tan((38 * Math.PI) / 360),
+          focusDist: Math.hypot(tx - cx, ty - cy, tz - cz)
+        };
+      }
+
+      const cymaticEnvState = {
+        subFast: 0,
+        lowMidFast: 0,
+        midFast: 0,
+        highMidFast: 0,
+        hiFast: 0,
+        hiFluxFast: 0,
+        prevSub: 0,
+        prevHi: 0,
+        kickPunch: 0,
+        shockAge: 9.0
+      };
+
+      function resetCymaticFastEnvelopes(seedFromCurrent = false) {
+        if (seedFromCurrent) {
+          const reactMul = Math.max(0, Math.min(2, Number(state.threeAudioReact ?? 100) / 100));
+          const rawSub     = Math.min(1.5, Math.max(Number(state.cymaticSub || 0), Number(state.sub || 0) * 0.90) * reactMul);
+          const rawMid     = Math.min(1.5, Math.max(Number(state.cymaticMid || 0), Number(state.mid || 0) * 0.90) * reactMul);
+          const rawLowMid  = Math.min(1.5, Math.max(Number(state.cymaticLowMid || 0), rawMid * 0.78) * reactMul);
+          const rawHighMid = Math.min(1.5, Math.max(Number(state.cymaticHighMid || 0), rawMid * 0.72) * reactMul);
+          const rawHi      = Math.min(1.5, Math.max(Number(state.cymaticHigh || 0), Number(state.high || state.hiHat || 0) * 0.92) * reactMul);
+          cymaticEnvState.subFast = rawSub;
+          cymaticEnvState.lowMidFast = rawLowMid;
+          cymaticEnvState.midFast = rawMid;
+          cymaticEnvState.highMidFast = rawHighMid;
+          cymaticEnvState.hiFast = rawHi;
+          cymaticEnvState.hiFluxFast = 0;
+          cymaticEnvState.prevSub = rawSub;
+          cymaticEnvState.prevHi = rawHi;
+          cymaticEnvState.kickPunch = Math.min(1.5, Math.max(Number(state.subKick || 0), Number(state.kick || 0)) * reactMul);
+          cymaticEnvState.shockAge = Number.isFinite(Number(state.kickWaveAge)) ? Number(state.kickWaveAge) : 9.0;
+          return;
+        }
+        cymaticEnvState.subFast = 0;
+        cymaticEnvState.lowMidFast = 0;
+        cymaticEnvState.midFast = 0;
+        cymaticEnvState.highMidFast = 0;
+        cymaticEnvState.hiFast = 0;
+        cymaticEnvState.hiFluxFast = 0;
+        cymaticEnvState.prevSub = 0;
+        cymaticEnvState.prevHi = 0;
+        cymaticEnvState.kickPunch = 0;
+        cymaticEnvState.shockAge = 9.0;
+      }
+
+      function getCymaticEffectiveBands(advanceEnvelopes = false, dtSec = 1 / 60) {
+        const reactMul = Math.max(0, Math.min(2, Number(state.threeAudioReact ?? 100) / 100));
+        const rawSub     = Math.min(1.5, Math.max(Number(state.cymaticSub || 0), Number(state.sub || 0) * 0.90) * reactMul);
+        const rawMid     = Math.min(1.5, Math.max(Number(state.cymaticMid || 0), Number(state.mid || 0) * 0.90) * reactMul);
+        const rawLowMid  = Math.min(1.5, Math.max(Number(state.cymaticLowMid || 0), rawMid * 0.78) * reactMul);
+        const rawHighMid = Math.min(1.5, Math.max(Number(state.cymaticHighMid || 0), rawMid * 0.72) * reactMul);
+        const rawHi      = Math.min(1.5, Math.max(Number(state.cymaticHigh || 0), Number(state.high || state.hiHat || 0) * 0.92) * reactMul);
+        const centroid   = Math.max(0, Math.min(1, Number(state.spectralCentroid ?? 0.35)));
+        const extKick    = Math.min(1.5, Math.max(Number(state.subKick || 0), Number(state.kick || 0)) * reactMul);
+        const extWaveAge = Number.isFinite(Number(state.kickWaveAge)) ? Number(state.kickWaveAge) : 9.0;
+
+        if (advanceEnvelopes) {
+          const stepEnv = (cur, target, atk, rel) => cur + (target - cur) * (target > cur ? atk : rel);
+          cymaticEnvState.subFast     = stepEnv(cymaticEnvState.subFast,     rawSub,     0.54, 0.14);
+          cymaticEnvState.lowMidFast  = stepEnv(cymaticEnvState.lowMidFast,  rawLowMid,  0.48, 0.12);
+          cymaticEnvState.midFast     = stepEnv(cymaticEnvState.midFast,     rawMid,     0.46, 0.12);
+          cymaticEnvState.highMidFast = stepEnv(cymaticEnvState.highMidFast, rawHighMid, 0.52, 0.13);
+          cymaticEnvState.hiFast      = stepEnv(cymaticEnvState.hiFast,      rawHi,      0.62, 0.16);
+
+          const subFlux = Math.max(0, rawSub - cymaticEnvState.prevSub);
+          const hiFlux  = Math.max(0, rawHi  - cymaticEnvState.prevHi);
+          cymaticEnvState.prevSub = rawSub;
+          cymaticEnvState.prevHi  = rawHi;
+
+          const kickTrig = Math.max(extKick, Math.min(1.4, subFlux * 2.4 + (rawSub > 0.55 ? (rawSub - 0.35) * 0.9 : 0)));
+          if (subFlux > 0.16 || extWaveAge < 0.04) {
+            cymaticEnvState.shockAge = 0.0;
+          } else {
+            cymaticEnvState.shockAge = Math.min(9.0, cymaticEnvState.shockAge + Math.max(0.008, Math.min(0.05, dtSec)));
+          }
+          const targetPunch = Math.min(1.5, Math.max(kickTrig, hiFlux * 0.75));
+          cymaticEnvState.kickPunch = stepEnv(cymaticEnvState.kickPunch, targetPunch, 0.65, 0.14);
+          cymaticEnvState.hiFluxFast = stepEnv(cymaticEnvState.hiFluxFast, Math.min(1.5, hiFlux * 2.8 + rawHi * 0.35), 0.72, 0.18);
+        }
+
+        const effShockAge = Math.min(extWaveAge, cymaticEnvState.shockAge);
+        return {
+          sub: Math.max(rawSub * 0.65, cymaticEnvState.subFast),
+          lowMid: Math.max(rawLowMid * 0.65, cymaticEnvState.lowMidFast),
+          mid: Math.max(rawMid * 0.65, cymaticEnvState.midFast),
+          highMid: Math.max(rawHighMid * 0.65, cymaticEnvState.highMidFast),
+          high: Math.max(rawHi * 0.75, cymaticEnvState.hiFast),
+          hiFast: Math.min(1.5, Math.max(rawHi, cymaticEnvState.hiFast)),
+          hiFlux: Math.min(1.5, cymaticEnvState.hiFluxFast),
+          kickPunch: Math.min(1.5, Math.max(extKick, cymaticEnvState.kickPunch)),
+          shockAge: effShockAge,
+          centroid
+        };
+      }
+
+      function renderCymaticPowderGlPass(nowMs, evalTime, speedMul, orbitMul, isOfflineStep = false) {
+        if (!gl || !progCymaticVel || !progCymaticSim || !progSceneCymaticPowder || !progSceneCymaticPts) return false;
+        const targetN = resolveCymaticBeadGridSize();
+        if (!ensureCymaticGlSimFbos(targetN)) return false;
+        if (!ensureCymaticGlSceneFbo(sceneW, sceneH)) return false;
+
+        const seedNorm = ((state.demoSceneSeed || 1) % 997) / 997;
+        const modeVal = state.cymaticMode === 'swarm' ? 1.0 : 0.0;
+        const freqDrive = Math.max(0, Math.min(1, Number(state.cymaticFreqDrive ?? 82) / 100));
+        const finish = Math.max(0, Math.min(1, Number(state.cymaticBeadFinish ?? 28) / 100));
+        const bokeh = Math.max(0, Math.min(1, Number(state.cymaticBokeh ?? (modeVal > 0.5 ? 76 : 55)) / 100));
+        const glow = Math.max(0, Math.min(1, Number(state.cymaticGlow ?? 10) / 100));
+        const lightAngleRad = ((Number(state.cymaticLightAngle ?? 42) || 0) * Math.PI) / 180;
+        const lightRelief = Math.max(0, Math.min(1, Number(state.cymaticLightRelief ?? 78) / 100));
+        const packedFlag = cymSimPacked8 ? 1.0 : 0.0;
+
+        const fixedDt = 1 / 60;
+        const jumped = (cymaticGlState.lastEvalTime !== null && Math.abs(evalTime - cymaticGlState.lastEvalTime) > 0.35);
+        const seedChanged = (cymaticGlState.lastSeed !== state.demoSceneSeed);
+        const modeChanged = (cymaticGlState.lastMode !== state.cymaticMode);
+        const needWarmup = (!cymSimWarmed || jumped || seedChanged || modeChanged || (isOfflineStep && evalTime <= 0.001));
+        cymaticGlState.lastSeed = state.demoSceneSeed;
+        cymaticGlState.lastMode = state.cymaticMode;
+        cymaticGlState.lastEvalTime = evalTime;
+        cymaticGlState.lastMs = nowMs;
+        cymaticGlState.simClock = evalTime * Math.max(0.15, speedMul);
+
+        if (needWarmup) {
+          resetCymaticFastEnvelopes(true);
+          cymaticGlState.swarmFlowClock = evalTime * 0.15 * Math.max(0.15, speedMul);
+        }
+        const bands = getCymaticEffectiveBands(true, fixedDt);
+        const energyNorm = Math.min(1.2, bands.sub * 0.45 + bands.mid * 0.40 + bands.high * 0.35 + bands.kickPunch * 0.45);
+        // Energy-gated flow speed: ~15% calm ambient hover when quiet, accelerating cleanly with music!
+        const flowRate = (0.15 + 0.95 * Math.min(1.0, energyNorm)) * Math.max(0.15, speedMul);
+
+        // 1. Step N x N (65K / 147K / 262K) Position + Velocity Ping-Pong GPGPU Bead Simulation
+        gl.disable(gl.BLEND);
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.viewport(0, 0, cymGridN, cymGridN);
+
+        const bindSimUniforms = (uMap, tStep, fClock, isReset) => {
+          gl.uniform1f(uMap.u_gridN, cymGridN);
+          gl.uniform1f(uMap.u_time, tStep);
+          if (uMap.u_dt) gl.uniform1f(uMap.u_dt, fixedDt);
+          gl.uniform1f(uMap.u_flowTime, fClock);
+          gl.uniform1f(uMap.u_seed, seedNorm);
+          gl.uniform1f(uMap.u_mode, modeVal);
+          gl.uniform1f(uMap.u_sub, bands.sub);
+          gl.uniform1f(uMap.u_lowMid, bands.lowMid);
+          gl.uniform1f(uMap.u_mid, bands.mid);
+          gl.uniform1f(uMap.u_highMid, bands.highMid);
+          gl.uniform1f(uMap.u_high, bands.high);
+          gl.uniform1f(uMap.u_hiFlux, bands.hiFlux);
+          gl.uniform1f(uMap.u_kickPunch, bands.kickPunch);
+          gl.uniform1f(uMap.u_shockAge, bands.shockAge);
+          gl.uniform1f(uMap.u_centroid, bands.centroid);
+          gl.uniform1f(uMap.u_freqDrive, freqDrive);
+          gl.uniform1f(uMap.u_reset, isReset ? 1.0 : 0.0);
+          gl.uniform1f(uMap.u_packed8, packedFlag);
+        };
+
+        const runSimStep = (tStep, fClock, isReset) => {
+          const readPosTex = cymSimReadIdx === 0 ? texCymSimA : texCymSimB;
+          const writePosFbo = cymSimReadIdx === 0 ? fboCymSimB : fboCymSimA;
+          const readVelTex = cymSimReadIdx === 0 ? texCymVelA : texCymVelB;
+          const writeVelFbo = cymSimReadIdx === 0 ? fboCymVelB : fboCymVelA;
+          const newVelTex = cymSimReadIdx === 0 ? texCymVelB : texCymVelA;
+
+          // Sub-Pass 1A: Update damped velocity texture
+          gl.useProgram(progCymaticVel);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, writeVelFbo);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, readPosTex);
+          gl.uniform1i(uLoc.cymVel.u_prevPosTex, 0);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, readVelTex);
+          gl.uniform1i(uLoc.cymVel.u_prevVelTex, 1);
+          bindSimUniforms(uLoc.cymVel, tStep, fClock, isReset);
+          drawQuad(progCymaticVel);
+
+          // Sub-Pass 1B: Integrate position from previous position + newly computed velocity
+          gl.useProgram(progCymaticSim);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, writePosFbo);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, readPosTex);
+          gl.uniform1i(uLoc.cymSim.u_prevPosTex, 0);
+          gl.activeTexture(gl.TEXTURE1);
+          gl.bindTexture(gl.TEXTURE_2D, newVelTex);
+          gl.uniform1i(uLoc.cymSim.u_velTex, 1);
+          bindSimUniforms(uLoc.cymSim, tStep, fClock, isReset);
+          drawQuad(progCymaticSim);
+
+          cymSimReadIdx = 1 - cymSimReadIdx;
+        };
+
+        if (needWarmup) {
+          const warmSteps = 46;
+          const baseFlow = cymaticGlState.swarmFlowClock;
+          runSimStep(Math.max(0, cymaticGlState.simClock - warmSteps * fixedDt), baseFlow, true);
+          for (let w = warmSteps - 1; w >= 0; w--) {
+            runSimStep(Math.max(0, cymaticGlState.simClock - w * fixedDt), baseFlow, false);
+          }
+          cymSimWarmed = true;
+        } else {
+          cymaticGlState.swarmFlowClock += fixedDt * flowRate;
+          runSimStep(cymaticGlState.simClock, cymaticGlState.swarmFlowClock, false);
+          runSimStep(cymaticGlState.simClock + 0.008, cymaticGlState.swarmFlowClock, false);
+        }
+
+        // 2. Render Studio Slate Plate / Atmospheric Space + Dual-Pass Depth-Tested 3D Bead Spheres into fboCymScene
+        const beadTex = cymSimReadIdx === 0 ? texCymSimA : texCymSimB;
+        const cam = computeCymaticCameraBasis(evalTime, orbitMul, false);
+        hexToRgb01Into(state.cymaticPowderColor || '#eaeef2', _tmpTintA);
+        hexToRgb01Into(state.cymaticPlateTint || '#14181e', _tmpTintB);
+
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboCymScene);
+        gl.viewport(0, 0, sceneW, sceneH);
+        gl.depthMask(true);
+        gl.clearColor(0, 0, 0, 1);
+        gl.clearDepth(1.0);
+        gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+        // Pass A: Full-bleed Studio Slate Plate (with raking sheen & vignette) or Atmospheric Space Backdrop
+        gl.disable(gl.DEPTH_TEST);
+        gl.depthMask(false);
+        gl.disable(gl.BLEND);
+        gl.useProgram(progSceneCymaticPowder);
+        gl.uniform2f(uLoc.cymBg.u_res, sceneW, sceneH);
+        gl.uniform1f(uLoc.cymBg.u_time, cymaticGlState.simClock);
+        gl.uniform1f(uLoc.cymBg.u_flowTime, cymaticGlState.swarmFlowClock);
+        gl.uniform1f(uLoc.cymBg.u_seed, seedNorm);
+        gl.uniform1f(uLoc.cymBg.u_mode, modeVal);
+        gl.uniform3f(uLoc.cymBg.u_camPos, cam.pos[0], cam.pos[1], cam.pos[2]);
+        gl.uniform3f(uLoc.cymBg.u_camRight, cam.right[0], cam.right[1], cam.right[2]);
+        gl.uniform3f(uLoc.cymBg.u_camUp, cam.up[0], cam.up[1], cam.up[2]);
+        gl.uniform3f(uLoc.cymBg.u_camFwd, cam.fwd[0], cam.fwd[1], cam.fwd[2]);
+        gl.uniform1f(uLoc.cymBg.u_tanHalfFov, cam.tanHalfFov);
+        gl.uniform3f(uLoc.cymBg.u_beadColor, _tmpTintA[0], _tmpTintA[1], _tmpTintA[2]);
+        gl.uniform3f(uLoc.cymBg.u_plateColor, _tmpTintB[0], _tmpTintB[1], _tmpTintB[2]);
+        gl.uniform1f(uLoc.cymBg.u_lightAngle, lightAngleRad);
+        gl.uniform1f(uLoc.cymBg.u_lightRelief, lightRelief);
+        gl.uniform1f(uLoc.cymBg.u_bokeh, bokeh);
+        gl.uniform1f(uLoc.cymBg.u_glow, glow);
+        gl.uniform1f(uLoc.cymBg.u_centroid, bands.centroid);
+        gl.uniform1f(uLoc.cymBg.u_sub, bands.sub);
+        gl.uniform1f(uLoc.cymBg.u_lowMid, bands.lowMid);
+        gl.uniform1f(uLoc.cymBg.u_highMid, bands.highMid);
+        gl.uniform1f(uLoc.cymBg.u_high, bands.high);
+        gl.uniform1f(uLoc.cymBg.u_freqDrive, freqDrive);
+        drawQuad(progSceneCymaticPowder);
+
+        // Pass B & C: N x N Analytical 3D Shaded Sphere Impostors (Solid Depth-Tested + Creamy Optical Macro Bokeh)
+        if (cymBeadBuf && uAttr.cymBeadUv >= 0) {
+          const beadCount = cymGridN * cymGridN;
+          gl.useProgram(progSceneCymaticPts);
+          gl.activeTexture(gl.TEXTURE0);
+          gl.bindTexture(gl.TEXTURE_2D, beadTex);
+          gl.uniform1i(uLoc.cymPts.u_beadTex, 0);
+          gl.uniform1f(uLoc.cymPts.u_gridN, cymGridN);
+          gl.uniform2f(uLoc.cymPts.u_res, sceneW, sceneH);
+          gl.uniform3f(uLoc.cymPts.u_camPos, cam.pos[0], cam.pos[1], cam.pos[2]);
+          gl.uniform3f(uLoc.cymPts.u_camRight, cam.right[0], cam.right[1], cam.right[2]);
+          gl.uniform3f(uLoc.cymPts.u_camUp, cam.up[0], cam.up[1], cam.up[2]);
+          gl.uniform3f(uLoc.cymPts.u_camFwd, cam.fwd[0], cam.fwd[1], cam.fwd[2]);
+          gl.uniform1f(uLoc.cymPts.u_tanHalfFov, cam.tanHalfFov);
+          gl.uniform1f(uLoc.cymPts.u_focusDist, cam.focusDist || cam.dist || 2.0);
+          gl.uniform1f(uLoc.cymPts.u_mode, modeVal);
+          gl.uniform1f(uLoc.cymPts.u_bokeh, bokeh);
+          gl.uniform1f(uLoc.cymPts.u_maxPointSize, cymMaxPointSize);
+          gl.uniform1f(uLoc.cymPts.u_packed8, packedFlag);
+          gl.uniform3f(uLoc.cymPts.u_beadColor, _tmpTintA[0], _tmpTintA[1], _tmpTintA[2]);
+          gl.uniform3f(uLoc.cymPts.u_plateColor, _tmpTintB[0], _tmpTintB[1], _tmpTintB[2]);
+          gl.uniform1f(uLoc.cymPts.u_finish, finish);
+          gl.uniform1f(uLoc.cymPts.u_glow, glow);
+          gl.uniform1f(uLoc.cymPts.u_lightAngle, lightAngleRad);
+          gl.uniform1f(uLoc.cymPts.u_lightRelief, lightRelief);
+          gl.uniform1f(uLoc.cymPts.u_hiFast, bands.hiFast);
+          gl.uniform1f(uLoc.cymPts.u_hiFlux, bands.hiFlux);
+          gl.uniform1f(uLoc.cymPts.u_kickPunch, bands.kickPunch);
+
+          gl.bindBuffer(gl.ARRAY_BUFFER, cymBeadBuf);
+          gl.enableVertexAttribArray(uAttr.cymBeadUv);
+          gl.vertexAttribPointer(uAttr.cymBeadUv, 2, gl.FLOAT, false, 0, 0);
+
+          // Pass B: Tack-Sharp Depth-Tested 3D Spheres (hero focal band)
+          gl.enable(gl.DEPTH_TEST);
+          gl.depthFunc(gl.LESS);
+          gl.depthMask(true);
+          gl.disable(gl.BLEND);
+          gl.uniform1f(uLoc.cymPts.u_renderPass, 0.0);
+          gl.drawArrays(gl.POINTS, 0, beadCount);
+
+          // Pass C: Creamy Optical Macro Bokeh Orbs (foreground + background DOF)
+          if (bokeh > 0.01) {
+            gl.depthMask(false);
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.uniform1f(uLoc.cymPts.u_renderPass, 1.0);
+            gl.drawArrays(gl.POINTS, 0, beadCount);
+          }
+
+          gl.disableVertexAttribArray(uAttr.cymBeadUv);
+          gl.disable(gl.DEPTH_TEST);
+          gl.depthMask(true);
+          gl.disable(gl.BLEND);
+        }
+
+        // 3. Blit depth-composited texCymScene into fboScene cleanly for the FX / Adjustment Layer pipeline
+        gl.disable(gl.BLEND);
+        gl.disable(gl.DEPTH_TEST);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fboScene);
+        gl.viewport(0, 0, sceneW, sceneH);
+        gl.useProgram(progBlit);
+        gl.activeTexture(gl.TEXTURE0);
+        gl.bindTexture(gl.TEXTURE_2D, texCymScene);
+        gl.uniform1i(uLoc.blit.u_tex, 0);
+        gl.uniform1f(uLoc.blit.u_flipY, 0.0);
+        drawQuad(progBlit);
+        return true;
+      }
+
+      const CYMATIC_PALETTES = [
+        { name: 'Porcelain White on Slate', mode: 'mandala', powder: '#eaeef2', plate: '#14181e', finish: 26, bokeh: 55, glow: 8, lightAngle: 42, relief: 78 },
+        { name: 'Emerald Abyss Pearl',      mode: 'swarm',   powder: '#cdebe2', plate: '#040d0a', finish: 86, bokeh: 76, glow: 18, lightAngle: 128, relief: 82 },
+        { name: 'Matcha Mineral',           mode: 'mandala', powder: '#8cc248', plate: '#0d110c', finish: 22, bokeh: 54, glow: 6, lightAngle: 56, relief: 84 },
+        { name: 'Glacier Ice Pearl',        mode: 'swarm',   powder: '#c4f0f5', plate: '#060c14', finish: 90, bokeh: 74, glow: 22, lightAngle: 158, relief: 80 },
+        { name: 'Molten Amber Gold',        mode: 'mandala', powder: '#e6b85c', plate: '#120e0a', finish: 74, bokeh: 56, glow: 16, lightAngle: 214, relief: 86 },
+        { name: 'Ultraviolet Quartz',       mode: 'swarm',   powder: '#d0b0ff', plate: '#0a0714', finish: 82, bokeh: 74, glow: 28, lightAngle: 306, relief: 78 },
+        { name: 'Crimson Coral',            mode: 'mandala', powder: '#e05848', plate: '#120a0a', finish: 24, bokeh: 52, glow: 8, lightAngle: 278, relief: 84 },
+        { name: 'Opal Hologram',            mode: 'swarm',   powder: '#e8e4f8', plate: '#080a12', finish: 92, bokeh: 78, glow: 24, lightAngle: 32, relief: 80 }
+      ];
+
+      function shuffleCymaticPowderLook(pushUndo = true) {
+        if (pushUndo && typeof pushUndoSnapshot === 'function') pushUndoSnapshot('Shuffle Cymatic Beads look');
+        const curIdx = Number.isFinite(Number(state.cymaticPaletteIdx)) ? Number(state.cymaticPaletteIdx) : 0;
+        const nextIdx = (curIdx + 1 + Math.floor(Math.random() * Math.max(1, CYMATIC_PALETTES.length - 1))) % CYMATIC_PALETTES.length;
+        const pal = CYMATIC_PALETTES[nextIdx] || CYMATIC_PALETTES[0];
+        state.cymaticPaletteIdx = nextIdx;
+        state.cymaticMode = pal.mode;
+        state.cymaticPowderColor = pal.powder;
+        state.cymaticPlateTint = pal.plate;
+        state.cymaticBeadFinish = Math.max(5, Math.min(98, pal.finish + Math.round((Math.random() - 0.5) * 14)));
+        state.cymaticBokeh = Math.max(0, Math.min(95, pal.bokeh + Math.round((Math.random() - 0.5) * 12)));
+        state.cymaticGlow = Math.max(0, Math.min(60, pal.glow + Math.round((Math.random() - 0.5) * 8)));
+        state.cymaticLightAngle = (pal.lightAngle + Math.round((Math.random() - 0.5) * 32) + 360) % 360;
+        state.cymaticLightRelief = Math.max(50, Math.min(95, pal.relief + Math.round((Math.random() - 0.5) * 12)));
+        state.cymaticFreqDrive = 70 + Math.round(Math.random() * 24);
+        state.demoSceneSeed = ((Math.floor(Math.random() * 900000) + 100000) | 0);
+        cymaticGlState.autoPhaseOffset = ((cymaticGlState.autoPhaseOffset || 0) + 1.0 + Math.random() * 2.0) % 6.0;
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
+        if (typeof syncLiveParamsIntoActiveStage3dClip === 'function') syncLiveParamsIntoActiveStage3dClip();
+        if (typeof syncAllUI === 'function') syncAllUI();
+        if (typeof markCompDirty === 'function') markCompDirty(250);
+        if (typeof showToast === 'function') showToast(`Cymatic Beads · ${pal.name}`);
+        return pal;
+      }
+
       const DEMO_SCENES = {
         ashen_canopy: { label: 'The Ashen Canopy', type: 'three', onSelect: initAshenCanopy },
         hollow_monoliths: { label: 'Hollow Monoliths', type: 'shader', onSelect: initHollowMonoliths },
         crystal_bicone: { label: 'Prism Crystal', type: 'shader', onSelect: initPrismCrystal, draw: drawCrystalBiconeScene },
         aurora_veil: { label: 'Aurora Veil', type: 'shader', onSelect: initAuroraVeil },
         event_horizon: { label: 'Event Horizon', type: 'shader', onSelect: initEventHorizon },
-        bioluminescent_abyss: { label: 'The Infinite Spans', type: 'shader', onSelect: initBioluminescentAbyss }
+        bioluminescent_abyss: { label: 'The Infinite Spans', type: 'shader', onSelect: initBioluminescentAbyss },
+        cymatic_powder: { label: 'Cymatic Beads', type: 'hybrid', onSelect: initCymaticPowder }
       };
 
       const SCENE_CONTROLS_CONFIG = {
@@ -21106,6 +21839,14 @@
         bioluminescent_abyss: [
           { id: 'abyssVeilCount', stateKey: 'abyssVeilCount', label: 'Light Veil Count', uniform: 'u_veilCount', min: 1, max: 4, step: 1, defaultVal: 2, suffix: '' },
           { id: 'abyssMurk', stateKey: 'abyssMurk', label: 'Murk / Overcast', uniform: 'u_murk', min: 0, max: 100, step: 1, defaultVal: 0, suffix: '%' }
+        ],
+        cymatic_powder: [
+          { id: 'cymaticBeadFinish', stateKey: 'cymaticBeadFinish', label: 'Bead Finish', uniform: 'u_finish', min: 0, max: 100, step: 1, defaultVal: 28, suffix: '%' },
+          { id: 'cymaticBokeh', stateKey: 'cymaticBokeh', label: 'Macro Bokeh (DOF)', uniform: 'u_bokeh', min: 0, max: 100, step: 1, defaultVal: 55, suffix: '%' },
+          { id: 'cymaticGlow', stateKey: 'cymaticGlow', label: 'Glow / Emissive', uniform: 'u_glow', min: 0, max: 100, step: 1, defaultVal: 10, suffix: '%' },
+          { id: 'cymaticLightAngle', stateKey: 'cymaticLightAngle', label: 'Light Angle', uniform: 'u_lightAngle', min: 0, max: 360, step: 1, defaultVal: 42, suffix: '°' },
+          { id: 'cymaticLightRelief', stateKey: 'cymaticLightRelief', label: 'Light Relief', uniform: 'u_lightRelief', min: 0, max: 100, step: 1, defaultVal: 78, suffix: '%' },
+          { id: 'cymaticFreqDrive', stateKey: 'cymaticFreqDrive', label: 'Frequency Drive', uniform: 'u_freqDrive', min: 0, max: 100, step: 1, defaultVal: 82, suffix: '%' }
         ]
       };
       const SCENE_CONTROL_KEYS = Object.values(SCENE_CONTROLS_CONFIG).flat().map((c) => c.stateKey);
@@ -21454,9 +22195,13 @@
           if (typeof disposeAshenCanopyScene === 'function' && typeof ashenCanopyState !== 'undefined' && ashenCanopyState.built) {
             disposeAshenCanopyScene();
           }
-          if (typeof threeGlbModel !== 'undefined' && threeGlbModel && typeof clearThreeRoot === 'function') {
+          if (safeKey !== 'cymatic_powder' && typeof threeGlbModel !== 'undefined' && threeGlbModel && typeof clearThreeRoot === 'function') {
             clearThreeRoot();
           }
+        }
+        if (safeKey !== 'cymatic_powder' && !hasStage3dClipsOnTimeline()) {
+          if (typeof disposeCymaticPowderScene === 'function') disposeCymaticPowderScene();
+          if (typeof disposeCymaticPowderGlResources === 'function') disposeCymaticPowderGlResources();
         }
         if (safeKey === 'hollow_monoliths') {
           initHollowMonoliths(Boolean(freshSeed));
@@ -21470,6 +22215,8 @@
           initBioluminescentAbyss(Boolean(freshSeed));
         } else if (safeKey === 'ashen_canopy') {
           initAshenCanopy(Boolean(freshSeed));
+        } else if (safeKey === 'cymatic_powder') {
+          initCymaticPowder(Boolean(freshSeed));
         } else {
           DEMO_SCENES[safeKey].onSelect?.();
         }
@@ -21481,7 +22228,7 @@
         if (typeof setAutoVibeShotStatus === 'function') {
           setAutoVibeShotStatus('');
         }
-        if (DEMO_SCENES[safeKey]?.type === 'shader' && typeof ensureSceneShaderReady === 'function' && gl) {
+        if ((DEMO_SCENES[safeKey]?.type === 'shader' || (safeKey === 'cymatic_powder' && !window.THREE)) && typeof ensureSceneShaderReady === 'function' && gl) {
           ensureSceneShaderReady(safeKey);
         }
         if (state.atmoFogSyncTheme && typeof stepMediaMoodSync === 'function') {
@@ -21695,11 +22442,7 @@
         pushUndoSnapshot('Add media clip');
         sortMediaClips();
         const hadNoClipsBefore = mediaClips.length === 0;
-        const targetTrack = Math.max(0, Math.min(MAX_VIDEO_TRACKS - 1, Math.round(Number(opts?.trackIndex ?? 0))));
-        if (targetTrack + 1 > videoTrackCount) {
-          videoTrackCount = targetTrack + 1;
-          renderedVideoTrackCount = -1;
-        }
+        let targetTrack = Math.max(0, Math.min(MAX_VIDEO_TRACKS - 1, Math.round(Number(opts?.trackIndex ?? 0))));
         const hasExplicitInsert = Boolean(opts && Number.isFinite(opts.insertAtSec));
         let firstNewClipId = null;
         let relinkedCount = 0;
@@ -21736,11 +22479,24 @@
         }
 
         if (newItems.length > 0) {
+          const totalNewDur = newItems.reduce((sum, item) => sum + Math.max(MIN_MEDIA_CLIP_DUR, item.type === 'image' ? DEFAULT_IMAGE_CLIP_DUR : item.duration), 0);
+          let routedFree = false;
+          if (opts && opts.autoRouteStack && hasExplicitInsert) {
+            const dropStart = Math.max(0, Number(opts.insertAtSec) || 0);
+            const lanePick = findFirstFreeTrackForRange(mediaClips, MAX_VIDEO_TRACKS, dropStart, dropStart + totalNewDur);
+            targetTrack = lanePick.trackIndex;
+            routedFree = lanePick.foundFree;
+          }
+          if (targetTrack + 1 > videoTrackCount) {
+            videoTrackCount = targetTrack + 1;
+            renderedVideoTrackCount = -1;
+          }
           const trackClips = mediaClips.filter((c) => (c.trackIndex || 0) === targetTrack);
           let cursor;
           if (hasExplicitInsert) {
-            cursor = resolveMediaDropInsertTime(opts.insertAtSec, targetTrack);
-            const totalNewDur = newItems.reduce((sum, item) => sum + Math.max(MIN_MEDIA_CLIP_DUR, item.type === 'image' ? DEFAULT_IMAGE_CLIP_DUR : item.duration), 0);
+            cursor = routedFree
+              ? Number(Math.max(0, Number(opts.insertAtSec) || 0).toFixed(3))
+              : resolveMediaDropInsertTime(opts.insertAtSec, targetTrack);
             let firstLaterIdx = -1;
             for (let i = 0; i < mediaClips.length; i++) {
               if ((mediaClips[i].trackIndex || 0) === targetTrack && mediaClips[i].startTime >= cursor - 1e-4) {
@@ -21873,6 +22629,23 @@
       let progSceneAbyssPts = null;
       let abyssParticleBuf = null;
       let abyssParticleCount = 0;
+      let progCymaticVel = null;
+      let progCymaticSim = null;
+      let progSceneCymaticPowder = null;
+      let progSceneCymaticPts = null;
+      let fboCymSimA = null, texCymSimA = null;
+      let fboCymSimB = null, texCymSimB = null;
+      let fboCymVelA = null, texCymVelA = null;
+      let fboCymVelB = null, texCymVelB = null;
+      let fboCymScene = null, texCymScene = null, rboCymDepth = null;
+      let cymSceneW = 0, cymSceneH = 0;
+      let cymBeadBuf = null;
+      let cymGridN = 0;
+      let cymMaxPointSize = 56.0;
+      let cymSimPacked8 = false;
+      let cymSimReadIdx = 0;
+      let cymSimWarmed = false;
+      let cymSimFloatTypeLabel = 'none';
 
       let srcTex = null;
       let srcTex1 = null;
@@ -26171,7 +26944,8 @@
         crystal_bicone: 'idle',
         aurora_veil: 'idle',
         event_horizon: 'idle',
-        bioluminescent_abyss: 'idle'
+        bioluminescent_abyss: 'idle',
+        cymatic_powder: 'idle'
       };
 
       function finalizeProgramLink(job) {
@@ -27338,6 +28112,935 @@
         }
       `;
 
+      // =======================================================================
+      // 7TH 3D STAGE: CYMATIC BEADS v2 — SMART DENSITY (65K / 147K / 262K),
+      // FLUID POSITION+VELOCITY PHYSICS, CHOREOGRAPHED SWARM & MACRO DOF
+      // =======================================================================
+      const CYMATIC_BEADS_SHARED_GLSL = `
+        const float CYM_PI = 3.14159265359;
+        const float CYM_TAU = 6.28318530718;
+
+        float cymHash(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        vec4 beadSeeds(vec2 uv, float gridN) {
+          vec2 id = floor(uv * gridN + 0.0001);
+          return vec4(
+            cymHash(id + vec2(11.3, 47.9)),
+            cymHash(id + vec2(83.1, 19.7)),
+            cymHash(id + vec2(37.7, 91.3)),
+            cymHash(id + vec2(61.9, 5.3))
+          );
+        }
+
+        float symOrderFromIdx(float idx) {
+          if (idx < 0.5) return 5.0;
+          if (idx < 1.5) return 6.0;
+          if (idx < 2.5) return 8.0;
+          if (idx < 3.5) return 9.0;
+          if (idx < 4.5) return 10.0;
+          return 12.0;
+        }
+
+        float radRingsFromIdx(float idx) {
+          return 2.0 + idx * 1.0;
+        }
+
+        float evalMandalaMode(vec2 p, float k, float n, float rotPh) {
+          float r = length(p);
+          float th = atan(p.y, p.x) + rotPh;
+          float rNorm = r / 1.12;
+          float polar = cos(k * th) * sin(n * CYM_PI * rNorm)
+                      + 0.42 * cos(k * th) * cos((n + 1.0) * CYM_PI * rNorm);
+          float sec = CYM_TAU / k;
+          float a1 = mod(th + sec * 0.5, sec) - sec * 0.5;
+          float a2 = mod(th + sec * 1.0, sec) - sec * 0.5;
+          float poly1 = rNorm * cos(a1);
+          float poly2 = rNorm * cos(a2);
+          float starWeb = sin(n * CYM_PI * poly1) * cos(n * 1.5707963 * poly2);
+          float coreMask = smoothstep(0.0, 0.13, rNorm);
+          float field = mix(polar * 0.68, starWeb * 1.12, 0.54) * coreMask;
+          float ringWave = sin((n + 0.5) * CYM_PI * rNorm);
+          field = mix(field, ringWave * 0.72, 0.22);
+          float rimBlend = smoothstep(0.86, 0.99, rNorm);
+          float rimNode = (rNorm - 0.96) * 2.85;
+          return mix(field, rimNode, rimBlend * 0.80);
+        }
+
+        float evalMandalaField(vec2 p, float pitchVal, float rotPh, float shockR, float shockEnv) {
+          float kPos = clamp(pitchVal, 0.0, 1.0) * 5.0;
+          float i0 = floor(kPos);
+          float i1 = min(5.0, i0 + 1.0);
+          float f = smoothstep(0.14, 0.86, fract(kPos));
+          float z0 = evalMandalaMode(p, symOrderFromIdx(i0), radRingsFromIdx(i0), rotPh);
+          float z1 = evalMandalaMode(p, symOrderFromIdx(i1), radRingsFromIdx(i1), rotPh * 1.15);
+          float z = mix(z0, z1, f);
+          if (shockEnv > 0.005) {
+            float r = length(p);
+            z += sin((r - shockR) * 18.0) * exp(-pow((r - shockR) / 0.18, 2.0)) * shockEnv * 0.30;
+          }
+          return z;
+        }
+
+        // 4 Sculptural Formations for Choreographed Macro Swarm (driven smoothly by Spectral Pitch / Centroid)
+        vec3 evalSwarmFormation(int fIdx, float uDisk, float vDisk, vec4 seeds, float flowT, float fd, float sub, float mid, float hi, float kickPunch, float shockR, float shockEnv, float hiFlux) {
+          float sheetIdx = floor(seeds.z * 3.0);
+          float isStray = step(0.945, seeds.w);
+          float radialKick = 1.0 + 0.24 * kickPunch + 0.12 * sub * fd;
+          float thBase = vDisk * CYM_TAU + sheetIdx * 1.05;
+          vec3 pt;
+
+          if (fIdx == 0) {
+            // Formation 0 (Deep Bass): Luminous Halo Ring / Braided 3D Torus Sheet with hollow obsidian center
+            float th = thBase + flowT * 0.32 * (mod(sheetIdx, 2.0) < 0.5 ? 1.0 : -1.0);
+            float tubeA = uDisk * CYM_TAU + th * 2.0 + sheetIdx * 2.094;
+            float majorR = (1.06 + 0.14 * sin(3.0 * th + flowT * 0.6) + (sheetIdx - 1.0) * 0.14) * radialKick;
+            float minorR = 0.22 + 0.07 * sin(4.0 * th - flowT * 0.9) + 0.05 * sub * fd;
+            float r = majorR + cos(tubeA) * minorR;
+            float y = 0.08 + sin(tubeA) * minorR * 1.25 + 0.16 * sin(2.0 * th + flowT * 0.45);
+            pt = vec3(cos(th) * r, sin(th) * r, y);
+          } else if (fIdx == 1) {
+            // Formation 1 (Warm Mid-Range Melodies): 3 Flowing Sculpted Wave Ribbons (signature pearl curtain!)
+            float ringBase = sheetIdx < 0.5 ? 0.54 : (sheetIdx < 1.5 ? 1.04 : 1.52);
+            float ribbonW = (uDisk - 0.5) * mix(0.24, 0.32, sheetIdx * 0.5);
+            float th = thBase + flowT * 0.28 * (mod(sheetIdx, 2.0) < 0.5 ? 1.0 : -1.0);
+            float rMod = (ringBase + ribbonW) * radialKick
+                       + 0.24 * sin(4.0 * th + flowT * 0.85 + sheetIdx * 1.7) * (0.65 + 0.40 * mid * fd);
+            float waveCrest = sin(2.0 * th + rMod * 2.8 - flowT * 0.95 + sheetIdx * 2.0);
+            float curlFold = cos(3.0 * th - rMod * 3.2 + flowT * 0.72);
+            float y = 0.08 + (sheetIdx - 1.0) * 0.26
+                    + waveCrest * (0.34 + 0.22 * sub * fd + 0.16 * kickPunch)
+                    + curlFold * (0.14 + 0.14 * mid * fd) + (seeds.x - 0.5) * 0.036;
+            vec2 xz = vec2(cos(th), sin(th)) * rMod + vec2(-sin(th), cos(th)) * (curlFold * 0.14 + (seeds.y - 0.5) * 0.030);
+            pt = vec3(xz.x, xz.y, y);
+          } else if (fIdx == 2) {
+            // Formation 2 (Rich Harmonic Mids): Concentric Acoustic Ripple Curtain
+            float rBase = mix(0.28, 1.62, sqrt(uDisk)) * radialKick;
+            float th = thBase + flowT * 0.22;
+            float ringRipple = sin(rBase * 10.5 - flowT * 1.85 + sheetIdx * 1.4);
+            float angHarm = cos(6.0 * th + flowT * 0.55) * 0.14 * (0.5 + 0.5 * mid * fd);
+            float r = rBase + angHarm;
+            float y = 0.06 + (sheetIdx - 1.0) * 0.18 + ringRipple * (0.28 + 0.18 * mid * fd + 0.14 * kickPunch) + (seeds.x - 0.5) * 0.032;
+            pt = vec3(cos(th) * r, sin(th) * r, y);
+          } else {
+            // Formation 3 (Bright Upper-Mid / High Peaks): Blooming 6-Petal Radial Vortex Cloud
+            float armIdx = floor(vDisk * 6.0);
+            float armLocal = fract(vDisk * 6.0);
+            float rBase = mix(0.24, 1.68, uDisk) * radialKick;
+            float swirl = rBase * 1.85 + flowT * 0.42;
+            float th = (armIdx / 6.0) * CYM_TAU + swirl + (armLocal - 0.5) * (0.42 + 0.22 * sin(rBase * 3.5));
+            float petalLift = sin(uDisk * CYM_PI) * (0.44 + 0.22 * hi * fd + 0.16 * kickPunch);
+            float y = -0.10 + (sheetIdx - 1.0) * 0.22 + petalLift * cos(armLocal * CYM_PI - 1.57) + (seeds.x - 0.5) * 0.04;
+            pt = vec3(cos(th) * rBase, sin(th) * rBase, y);
+          }
+
+          // Outward Kick / 808 Shockwave Swell Ring
+          float radNow = length(pt.xy);
+          if (shockEnv > 0.005 && radNow > 0.01) {
+            float swell = exp(-pow((radNow - shockR) / 0.30, 2.0)) * shockEnv;
+            vec2 outDir = pt.xy / radNow;
+            pt.xy += outDir * swell * 0.38;
+            pt.z += swell * 0.24 * cos((radNow - shockR) * 10.0);
+          }
+
+          // Highs / Hi-Hats: crisp surface micro-ripples + brief outer-edge pearl dispersion
+          float hiRipple = sin(radNow * 24.0 + atan(pt.y, pt.x) * 8.0 - flowT * 6.0) * (0.012 + 0.045 * hi * fd);
+          pt.z += hiRipple;
+          float outerMask = smoothstep(0.75, 1.45, radNow);
+          vec2 dispDir = radNow > 0.01 ? (pt.xy / radNow) : vec2(1.0, 0.0);
+          pt.xy += dispDir * outerMask * hiFlux * (0.14 + 0.22 * seeds.w);
+          pt.z += (seeds.y - 0.5) * outerMask * hiFlux * 0.22;
+
+          // Subtle airy bokeh pearls drifting off wave crests
+          pt.xy += (seeds.xy - 0.5) * (0.015 + 0.44 * isStray);
+          pt.z += (seeds.w - 0.5) * 0.40 * isStray;
+          return pt;
+        }
+
+        vec3 evalChoreographedSwarmTarget(float uDisk, float vDisk, vec4 seeds, float pitchVal, float flowT, float fd, float sub, float mid, float hi, float kickPunch, float shockR, float shockEnv, float hiFlux) {
+          float fPos = clamp(pitchVal, 0.0, 1.0) * 3.0;
+          float fFrac = smoothstep(0.12, 0.88, fract(fPos));
+          if (fPos < 1.0) {
+            vec3 a = evalSwarmFormation(0, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            vec3 b = evalSwarmFormation(1, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            return mix(a, b, fFrac);
+          } else if (fPos < 2.0) {
+            vec3 a = evalSwarmFormation(1, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            vec3 b = evalSwarmFormation(2, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            return mix(a, b, fFrac);
+          } else {
+            vec3 a = evalSwarmFormation(2, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            vec3 b = evalSwarmFormation(3, uDisk, vDisk, seeds, flowT, fd, sub, mid, hi, kickPunch, shockR, shockEnv, hiFlux);
+            return mix(a, b, fFrac);
+          }
+        }
+      `;
+
+      // PASS 1 (GPGPU): Fluid Velocity Physics Update (Smooth Damped Inertia, Zero Shaky Jitter!)
+      const FS_CYMATIC_VEL = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform sampler2D u_prevPosTex;
+        uniform sampler2D u_prevVelTex;
+        uniform float u_gridN;
+        uniform float u_time;
+        uniform float u_flowTime;
+        uniform float u_dt;
+        uniform float u_seed;
+        uniform float u_mode;
+        uniform float u_sub;
+        uniform float u_lowMid;
+        uniform float u_mid;
+        uniform float u_highMid;
+        uniform float u_high;
+        uniform float u_hiFlux;
+        uniform float u_kickPunch;
+        uniform float u_shockAge;
+        uniform float u_centroid;
+        uniform float u_freqDrive;
+        uniform float u_reset;
+        uniform float u_packed8;
+
+        ${CYMATIC_BEADS_SHARED_GLSL}
+
+        vec4 decodePos(vec4 raw) { return u_packed8 > 0.5 ? vec4((raw.rgb - 0.5) * 4.4, raw.a) : raw; }
+        vec4 decodeVel(vec4 raw) { return u_packed8 > 0.5 ? vec4((raw.rgb - 0.5) * 0.8, raw.a) : raw; }
+        vec4 encodeVel(vec4 v)   { return u_packed8 > 0.5 ? vec4(clamp(v.rgb / 0.8 + 0.5, 0.0, 1.0), clamp(v.a, 0.0, 1.0)) : v; }
+
+        void main() {
+          if (u_reset > 0.5) {
+            gl_FragColor = encodeVel(vec4(0.0, 0.0, 0.0, 0.0));
+            return;
+          }
+
+          vec4 seeds = beadSeeds(v_uv, u_gridN);
+          vec4 prevPos = decodePos(texture2D(u_prevPosTex, v_uv));
+          vec4 prevVel = decodeVel(texture2D(u_prevVelTex, v_uv));
+
+          float fd = 0.35 + 0.85 * clamp(u_freqDrive, 0.0, 1.0);
+          float totalAudio = clamp(u_sub * 0.45 + u_lowMid * 0.35 + u_highMid * 0.35 + u_high * 0.35, 0.0, 1.5);
+          float bandTilt = clamp(0.5 + 0.65 * ((u_high + u_highMid * 0.7) - (u_sub + u_lowMid * 0.6)), 0.0, 1.0);
+          float audioPitch = clamp(u_centroid * 0.76 + bandTilt * 0.24, 0.0, 1.0);
+          float idlePitch = 0.44 + 0.32 * sin(u_flowTime * 0.30 + u_seed * CYM_TAU);
+          float audioWeight = smoothstep(0.03, 0.22, totalAudio);
+          float pitchVal = mix(idlePitch, audioPitch, audioWeight);
+
+          float shockR = clamp(u_shockAge, 0.0, 2.5) * 0.96;
+          float shockEnv = exp(-u_shockAge * 2.5) * smoothstep(0.05, 0.35, u_kickPunch);
+
+          if (u_mode >= 0.5) {
+            // Mode 2: Choreographed Macro Swarm — Spring-Damped Velocity toward Pitch-Driven Sculptural Formation
+            float uDisk = clamp(v_uv.x + (seeds.x - 0.5) / max(64.0, u_gridN), 0.0005, 0.9995);
+            float vDisk = fract(v_uv.y + seeds.y * 0.015);
+            vec3 target = evalChoreographedSwarmTarget(uDisk, vDisk, seeds, pitchVal, u_flowTime, fd, u_sub, u_mid, u_high, u_kickPunch, shockR, shockEnv, u_hiFlux);
+            vec3 disp = target - prevPos.rgb;
+            float springK = clamp(0.18 + 0.14 * fd + 0.12 * u_kickPunch, 0.16, 0.42);
+            vec3 vel = prevVel.rgb * 0.84 + disp * springK;
+            float spd = length(vel);
+            if (spd > 0.26) vel = (vel / spd) * 0.26;
+            gl_FragColor = encodeVel(vec4(vel, clamp(spd * 5.0, 0.0, 1.0)));
+            return;
+          }
+
+          // Mode 1: Plate Mandalas — Smooth Fluid Velocity Physics (ZERO white-noise teleport jitter!)
+          float stackLayer = floor(seeds.z * 5.0) / 4.0;
+          float isStray = step(0.945, seeds.w);
+          // Stately energy-gated rotation so settled mandala frames stay razor-calm with zero drift jitter
+          float rotPh = u_flowTime * (0.012 + 0.012 * fd) + u_seed * CYM_TAU;
+
+          vec2 pos = prevPos.rg;
+          float zC = evalMandalaField(pos, pitchVal, rotPh, shockR, shockEnv);
+          float absZ = abs(zC);
+          float eps = 0.008;
+          // Smooth C-infinity signed-potential gradient + Newton normalization (ZERO overshoot across steep ridges!)
+          float zXR = evalMandalaField(pos + vec2(eps, 0.0), pitchVal, rotPh, shockR, shockEnv);
+          float zXL = evalMandalaField(pos - vec2(eps, 0.0), pitchVal, rotPh, shockR, shockEnv);
+          float zZU = evalMandalaField(pos + vec2(0.0, eps), pitchVal, rotPh, shockR, shockEnv);
+          float zZD = evalMandalaField(pos - vec2(0.0, eps), pitchVal, rotPh, shockR, shockEnv);
+          vec2 gradZ = vec2(zXR - zXL, zZU - zZD) / (2.0 * eps);
+          float gLen = length(gradZ);
+          vec2 unitGradZ = gLen > 1e-4 ? (gradZ / gLen) : vec2(0.0);
+          vec2 tangDir = vec2(-unitGradZ.y, unitGradZ.x);
+
+          // Stable deterministic ridge-width offset (beads spread smoothly across unbroken bands with zero clumping)
+          float widthSign = (seeds.x - 0.5) * 2.0;
+          float bandTargetOff = widthSign * mix(0.038, 0.008, stackLayer) * (0.65 + 0.55 * seeds.y);
+          float signedErr = zC - bandTargetOff * (1.0 - isStray);
+          float settleDead = smoothstep(0.004, 0.028, abs(signedErr));
+          float migGain = mix(1.0, 0.04, isStray);
+
+          // Newton-normalized step distance in world units -> identical critical damping on both gentle & steep ridges!
+          vec2 newtonStep = -(gradZ / (dot(gradZ, gradZ) + 0.85)) * clamp(signedErr, -0.75, 0.75);
+          float nearNode = 1.0 - smoothstep(0.015, 0.14, abs(signedErr));
+          float springGain = mix(0.15 + 0.07 * fd, 0.085, nearNode);
+          vec2 forceXZ = newtonStep * (springGain * settleDead * migGain);
+
+          // Time-coherent acoustic wave motion ONLY when kick/hi-flux transients hit (zero jitter at steady state!)
+          float cohPhase = u_flowTime * 4.5 + dot(pos, vec2(7.0, 5.0)) + seeds.x * CYM_TAU;
+          vec2 audioShimmer = (tangDir * cos(cohPhase) - unitGradZ * sin(cohPhase)) * absZ * (u_kickPunch * 0.008 + u_hiFlux * 0.005);
+          forceXZ += audioShimmer * migGain;
+
+          // Fluid migration momentum (0.78) transitioning to critically-damped viscous brake (0.48) once settled!
+          float damp = mix(0.78, 0.48, nearNode);
+          vec2 velXZ = prevVel.rg * damp + forceXZ;
+          float spdXZ = length(velXZ);
+          if (spdXZ > 0.055) velXZ = (velXZ / spdXZ) * 0.055;
+
+          // Smooth vertical pile height spring (fine micro-beads at 147K / 262K!)
+          float densityScale = mix(1.0, 0.74, clamp((u_gridN - 256.0) / 256.0, 0.0, 1.0));
+          float beadR = 0.0056 * densityScale * (0.78 + 0.44 * seeds.x);
+          float ridgeSupport = clamp(smoothstep(0.06, 0.35, gLen), 0.38, 1.0);
+          float settleNow = clamp(1.0 - smoothstep(0.01, 0.22, absZ), 0.0, 1.0) * (1.0 - isStray);
+          float targetY = beadR * (0.95 + stackLayer * 2.35 * settleNow * ridgeSupport)
+                        + absZ * (u_kickPunch * 0.038 + u_hiFlux * 0.018) * (0.5 + 0.5 * sin(cohPhase));
+          float velY = prevVel.b * 0.55 + (targetY - prevPos.b) * 0.16;
+
+          gl_FragColor = encodeVel(vec4(velXZ.x, velXZ.y, velY, clamp(spdXZ * 18.0, 0.0, 1.0)));
+        }
+      `;
+
+      // PASS 2 (GPGPU): Position Integration Pass (Reads Prev Pos + New Vel -> Writes Next Pos)
+      const FS_CYMATIC_SIM = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform sampler2D u_prevPosTex;
+        uniform sampler2D u_velTex;
+        uniform float u_gridN;
+        uniform float u_time;
+        uniform float u_flowTime;
+        uniform float u_seed;
+        uniform float u_mode;
+        uniform float u_sub;
+        uniform float u_lowMid;
+        uniform float u_mid;
+        uniform float u_highMid;
+        uniform float u_high;
+        uniform float u_hiFlux;
+        uniform float u_kickPunch;
+        uniform float u_shockAge;
+        uniform float u_centroid;
+        uniform float u_freqDrive;
+        uniform float u_reset;
+        uniform float u_packed8;
+
+        ${CYMATIC_BEADS_SHARED_GLSL}
+
+        vec4 decodePos(vec4 raw) { return u_packed8 > 0.5 ? vec4((raw.rgb - 0.5) * 4.4, raw.a) : raw; }
+        vec4 encodePos(vec4 p)   { return u_packed8 > 0.5 ? vec4(clamp(p.rgb / 4.4 + 0.5, 0.0, 1.0), clamp(p.a, 0.0, 1.0)) : p; }
+        vec4 decodeVel(vec4 raw) { return u_packed8 > 0.5 ? vec4((raw.rgb - 0.5) * 0.8, raw.a) : raw; }
+
+        void main() {
+          vec4 seeds = beadSeeds(v_uv, u_gridN);
+          float fd = 0.35 + 0.85 * clamp(u_freqDrive, 0.0, 1.0);
+          float totalAudio = clamp(u_sub * 0.45 + u_lowMid * 0.35 + u_highMid * 0.35 + u_high * 0.35, 0.0, 1.5);
+          float bandTilt = clamp(0.5 + 0.65 * ((u_high + u_highMid * 0.7) - (u_sub + u_lowMid * 0.6)), 0.0, 1.0);
+          float audioPitch = clamp(u_centroid * 0.76 + bandTilt * 0.24, 0.0, 1.0);
+          float idlePitch = 0.44 + 0.32 * sin(u_flowTime * 0.30 + u_seed * CYM_TAU);
+          float audioWeight = smoothstep(0.03, 0.22, totalAudio);
+          float pitchVal = mix(idlePitch, audioPitch, audioWeight);
+          float shockR = clamp(u_shockAge, 0.0, 2.5) * 0.96;
+          float shockEnv = exp(-u_shockAge * 2.5) * smoothstep(0.05, 0.35, u_kickPunch);
+
+          float uDisk = clamp(v_uv.x + (seeds.x - 0.5) / max(64.0, u_gridN), 0.0005, 0.9995);
+          float vDisk = fract(v_uv.y + seeds.y * 0.015);
+
+          if (u_reset > 0.5) {
+            if (u_mode >= 0.5) {
+              vec3 initP = evalChoreographedSwarmTarget(uDisk, vDisk, seeds, pitchVal, u_flowTime, fd, u_sub, u_mid, u_high, u_kickPunch, shockR, shockEnv, u_hiFlux);
+              gl_FragColor = encodePos(vec4(initP, 0.75));
+              return;
+            }
+            float homeR = sqrt(uDisk) * 1.13;
+            float homeA = vDisk * CYM_TAU + seeds.z * 0.12;
+            vec2 homePos = vec2(cos(homeA), sin(homeA)) * homeR;
+            gl_FragColor = encodePos(vec4(homePos.x, homePos.y, 0.006, 0.4));
+            return;
+          }
+
+          vec4 prevPos = decodePos(texture2D(u_prevPosTex, v_uv));
+          vec4 vel = decodeVel(texture2D(u_velTex, v_uv));
+          vec3 nextP = prevPos.rgb + vel.rgb;
+
+          if (u_mode >= 0.5) {
+            float settleS = clamp(0.45 + 0.55 * (1.0 - vel.a), 0.20, 1.0);
+            gl_FragColor = encodePos(vec4(nextP, settleS));
+            return;
+          }
+
+          // Soft circular plate rim containment for Plate Mandalas
+          float rNow = length(nextP.xy);
+          if (rNow > 1.13) {
+            nextP.xy = (nextP.xy / rNow) * (1.13 - seeds.x * 0.032);
+          }
+          nextP.z = max(0.004, nextP.z);
+
+          float isStray = step(0.945, seeds.w);
+          float rotPh = u_flowTime * (0.012 + 0.012 * fd) + u_seed * CYM_TAU;
+          float absZ = abs(evalMandalaField(nextP.xy, pitchVal, rotPh, shockR, shockEnv));
+          float settleNow = clamp(1.0 - smoothstep(0.01, 0.22, absZ), 0.0, 1.0) * (1.0 - isStray);
+          float settle = mix(prevPos.a, settleNow, 0.28);
+
+          gl_FragColor = encodePos(vec4(nextP, settle));
+        }
+      `;
+
+      // Full-bleed Studio Slate Plate (with subtle raking sheen + optical vignette) & Atmospheric Space Backdrop
+      const FS_CYMATIC_BEADS_BG = `
+        precision highp float;
+        varying vec2 v_uv;
+        uniform vec2 u_res;
+        uniform float u_time;
+        uniform float u_flowTime;
+        uniform float u_seed;
+        uniform float u_mode;
+        uniform vec3 u_camPos;
+        uniform vec3 u_camRight;
+        uniform vec3 u_camUp;
+        uniform vec3 u_camFwd;
+        uniform float u_tanHalfFov;
+        uniform vec3 u_beadColor;
+        uniform vec3 u_plateColor;
+        uniform float u_lightAngle;
+        uniform float u_lightRelief;
+        uniform float u_bokeh;
+        uniform float u_glow;
+        uniform float u_centroid;
+        uniform float u_sub;
+        uniform float u_lowMid;
+        uniform float u_highMid;
+        uniform float u_high;
+        uniform float u_freqDrive;
+
+        const float CYM_PI = 3.14159265359;
+        const float CYM_TAU = 6.28318530718;
+
+        float bgHash(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        float bgNoise(vec2 p) {
+          vec2 i = floor(p);
+          vec2 f = fract(p);
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(
+            mix(bgHash(i), bgHash(i + vec2(1.0, 0.0)), u.x),
+            mix(bgHash(i + vec2(0.0, 1.0)), bgHash(i + vec2(1.0, 1.0)), u.x),
+            u.y
+          );
+        }
+
+        float symOrderBg(float idx) {
+          if (idx < 0.5) return 5.0;
+          if (idx < 1.5) return 6.0;
+          if (idx < 2.5) return 8.0;
+          if (idx < 3.5) return 9.0;
+          if (idx < 4.5) return 10.0;
+          return 12.0;
+        }
+
+        float evalBgMandala(vec2 p, float k, float n, float rotPh) {
+          float rNorm = length(p) / 1.12;
+          float th = atan(p.y, p.x) + rotPh;
+          float polar = cos(k * th) * sin(n * CYM_PI * rNorm) + 0.42 * cos(k * th) * cos((n + 1.0) * CYM_PI * rNorm);
+          float sec = CYM_TAU / k;
+          float a1 = mod(th + sec * 0.5, sec) - sec * 0.5;
+          float a2 = mod(th + sec * 1.0, sec) - sec * 0.5;
+          float starWeb = sin(n * CYM_PI * rNorm * cos(a1)) * cos(n * 1.5707963 * rNorm * cos(a2));
+          float field = mix(polar * 0.68, starWeb * 1.12, 0.54) * smoothstep(0.0, 0.13, rNorm);
+          field = mix(field, sin((n + 0.5) * CYM_PI * rNorm) * 0.72, 0.22);
+          return mix(field, (rNorm - 0.96) * 2.85, smoothstep(0.86, 0.99, rNorm) * 0.80);
+        }
+
+        vec3 acesBg(vec3 x) {
+          return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+        }
+
+        void main() {
+          vec2 ndc = v_uv * 2.0 - 1.0;
+          float aspect = u_res.x / max(1.0, u_res.y);
+          vec3 rd = normalize(u_camFwd + u_camRight * (ndc.x * aspect * u_tanHalfFov) + u_camUp * (ndc.y * u_tanHalfFov));
+
+          if (u_mode >= 0.5) {
+            // Mode 2: Velvety Dark Atmospheric Studio Space (preserves Emerald Abyss Pearl aesthetic!)
+            float radV = length(ndc * vec2(0.85, 1.0));
+            vec3 deepSpace = max(u_plateColor * 0.85, vec3(0.012, 0.018, 0.016));
+            vec3 mistTint = mix(u_plateColor * 1.85 + vec3(0.015, 0.024, 0.022), u_beadColor * 0.18, 0.35);
+            float centerGlow = exp(-radV * radV * 1.35) * (0.58 + 0.25 * u_bokeh + 0.20 * u_glow);
+            float horizMist = exp(-abs(rd.y - 0.05) * 4.2) * 0.28;
+            vec3 col = deepSpace * (0.55 + 0.45 * (1.0 - clamp(radV * 0.55, 0.0, 0.75)))
+                     + mistTint * (centerGlow + horizMist);
+            gl_FragColor = vec4(acesBg(col), 1.0);
+            return;
+          }
+
+          // Mode 1: Sleek Dark Slate Acoustic Plate + Studio Raking Sheen + Soft Optical Vignette
+          vec3 studioBg = mix(u_plateColor * 0.50 + vec3(0.014, 0.018, 0.022), u_beadColor * 0.055, 0.16);
+          float horizGlow = exp(-abs(rd.y) * 6.0) * 0.42;
+          vec3 skyCol = studioBg * (0.68 + horizGlow);
+          if (rd.y >= -0.003) {
+            gl_FragColor = vec4(acesBg(skyCol), 1.0);
+            return;
+          }
+
+          float tPlate = (0.0 - u_camPos.y) / rd.y;
+          if (tPlate <= 0.0 || tPlate > 22.0) {
+            gl_FragColor = vec4(acesBg(skyCol), 1.0);
+            return;
+          }
+
+          vec3 hitPos = u_camPos + rd * tPlate;
+          float rPlate = length(hitPos.xz);
+
+          float grain1 = bgNoise(hitPos.xz * 85.0);
+          float grain2 = bgHash(floor(hitPos.xz * 360.0));
+          float brushed = bgNoise(vec2(hitPos.x * 14.0, hitPos.z * 96.0));
+          float slateTex = 0.88 + 0.12 * grain1 + 0.06 * (grain2 - 0.5) + 0.05 * (brushed - 0.5);
+
+          // Studio soft overhead pool + subtle raking directional slate sheen
+          vec3 lightDir = normalize(vec3(cos(u_lightAngle), 0.42, sin(u_lightAngle)));
+          vec3 V = -rd;
+          vec3 H = normalize(lightDir + V);
+          float rakingSheen = pow(max(dot(vec3(0.0, 1.0, 0.0), H), 0.0), 16.0) * (0.085 + 0.045 * u_lightRelief);
+          float grazingRim = pow(1.0 - max(dot(vec3(0.0, 1.0, 0.0), V), 0.0), 3.2) * 0.045;
+          float spotPool = exp(-rPlate * rPlate * 0.44) * 0.64 + 0.36;
+
+          float fd = 0.35 + 0.85 * clamp(u_freqDrive, 0.0, 1.0);
+          float totalAudio = clamp(u_sub * 0.45 + u_lowMid * 0.35 + u_highMid * 0.35 + u_high * 0.35, 0.0, 1.5);
+          float bandTilt = clamp(0.5 + 0.65 * ((u_high + u_highMid * 0.7) - (u_sub + u_lowMid * 0.6)), 0.0, 1.0);
+          float pitchVal = mix(0.44 + 0.32 * sin(u_flowTime * 0.30 + u_seed * CYM_TAU), clamp(u_centroid * 0.76 + bandTilt * 0.24, 0.0, 1.0), smoothstep(0.03, 0.22, totalAudio));
+          float rotPh = u_flowTime * (0.012 + 0.012 * fd) + u_seed * CYM_TAU;
+          float kPos = clamp(pitchVal, 0.0, 1.0) * 5.0;
+          float i0 = floor(kPos);
+          float i1 = min(5.0, i0 + 1.0);
+          float zBg = mix(evalBgMandala(hitPos.xz, symOrderBg(i0), 2.0 + i0, rotPh), evalBgMandala(hitPos.xz, symOrderBg(i1), 2.0 + i1, rotPh * 1.15), smoothstep(0.14, 0.86, fract(kPos)));
+          float bankMask = (1.0 - smoothstep(0.02, 0.16, abs(zBg))) * (1.0 - smoothstep(1.12, 1.24, rPlate));
+          float contactAO = 1.0 - bankMask * 0.50;
+
+          float bevelRing = exp(-pow((rPlate - 1.24) / 0.016, 2.0)) * 0.052;
+          vec3 baseSlate = max(u_plateColor, vec3(0.045, 0.052, 0.062)) * (1.14 * slateTex);
+          vec3 plateCol = (baseSlate * spotPool + vec3(rakingSheen + grazingRim + bevelRing) * (0.65 + 0.35 * u_lightRelief)) * contactAO;
+
+          float farFog = clamp(1.0 - exp(-max(0.0, tPlate - 2.4) * 0.25), 0.0, 1.0);
+          vec3 finalBg = mix(plateCol, skyCol, farFog);
+          // Soft optical cinema lens vignette around screen perimeter
+          float optVig = 1.0 - smoothstep(0.55, 1.55, length(ndc)) * 0.26;
+          gl_FragColor = vec4(acesBg(finalBg * optVig), 1.0);
+        }
+      `;
+
+      // Analytical 3D Sphere Impostor Vertex Shader (Smart Density 65K / 147K / 262K + True Macro DOF)
+      const VS_CYMATIC_BEADS_PTS = `
+        precision highp float;
+        attribute vec2 a_beadUv;
+        uniform sampler2D u_beadTex;
+        uniform float u_gridN;
+        uniform vec2 u_res;
+        uniform vec3 u_camPos;
+        uniform vec3 u_camRight;
+        uniform vec3 u_camUp;
+        uniform vec3 u_camFwd;
+        uniform float u_tanHalfFov;
+        uniform float u_focusDist;
+        uniform float u_mode;
+        uniform float u_bokeh;
+        uniform float u_maxPointSize;
+        uniform float u_renderPass;
+        uniform float u_packed8;
+
+        varying vec3 v_worldPos;
+        varying float v_coc;
+        varying float v_pileAo;
+        varying float v_settle;
+        varying float v_seedTone;
+        varying float v_ptSize;
+        varying float v_blurExpand;
+
+        float vHash(vec2 p) {
+          vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+          p3 += dot(p3, p3.yzx + 33.33);
+          return fract((p3.x + p3.y) * p3.z);
+        }
+
+        void main() {
+          vec4 raw = texture2D(u_beadTex, a_beadUv);
+          vec3 stPos = u_packed8 > 0.5 ? (raw.rgb - 0.5) * 4.4 : raw.rgb;
+          float settle = raw.a;
+          vec3 worldPos = vec3(stPos.x, stPos.z, stPos.y);
+
+          vec2 id = floor(a_beadUv * u_gridN + 0.0001);
+          float h1 = vHash(id + vec2(11.3, 47.9));
+          float h3 = vHash(id + vec2(37.7, 91.3));
+          float h4 = vHash(id + vec2(61.9, 5.3));
+          float stackLayer = floor(h3 * 5.0) / 4.0;
+
+          vec3 rel = worldPos - u_camPos;
+          float vx = dot(rel, u_camRight);
+          float vy = dot(rel, u_camUp);
+          float vz = dot(rel, u_camFwd);
+
+          float nearZ = 0.08;
+          float farZ = 18.0;
+          if (vz <= nearZ || vz >= farZ) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            return;
+          }
+
+          // True Cinematic Macro Depth-of-Field Circle of Confusion (with crisp focal dead-zone on hero center band!)
+          float dofAmt = clamp(u_bokeh, 0.0, 1.0);
+          float deadZone = mix(0.16, 0.12, u_mode);
+          float focalSpan = mix(0.32, 0.40, u_mode);
+          float distOff = abs(vz - u_focusDist);
+          float cocRaw = max(0.0, distOff - deadZone) / max(0.24, u_focusDist * focalSpan);
+          float coc = clamp(pow(cocRaw, 1.12) * dofAmt, 0.0, 1.0);
+
+          // Two-Pass Optical DOF split:
+          // Pass 0 = Tack-sharp depth-tested 3D spheres (coc < 0.30); Pass 1 = Creamy translucent bokeh orbs (coc >= 0.20)
+          if (u_renderPass < 0.5 && coc >= 0.30) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            return;
+          }
+          if (u_renderPass >= 0.5 && coc < 0.20) {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            return;
+          }
+
+          float aspect = u_res.x / max(1.0, u_res.y);
+          float ndcX = vx / (vz * u_tanHalfFov * aspect);
+          float ndcY = vy / (vz * u_tanHalfFov);
+          float ndcZ = (farZ + nearZ) / (farZ - nearZ) - (2.0 * farZ * nearZ) / ((farZ - nearZ) * vz);
+          gl_Position = vec4(ndcX, ndcY, ndcZ, 1.0);
+
+          // Mode-specific bead proportions:
+          // Plate Mandalas: ~43% finer micro-beads at 147K (even finer at 262K) for crisp high-res star geometry!
+          // Macro Swarm: preserves EXACT 65K frosted pearl scale (0.0092) & creamy bokeh, nudging slightly if overridden to 147K/262K.
+          float radJitter = 0.78 + 0.44 * h1;
+          float hiDensT = clamp((u_gridN - 256.0) / 256.0, 0.0, 1.0);
+          float mandalaR = 0.0056 * mix(1.0, 0.74, hiDensT);
+          float swarmR = 0.0092 * mix(1.0, 0.78, hiDensT);
+          float worldRadius = mix(mandalaR, swarmR, u_mode) * radJitter;
+
+          float sharpPx = (worldRadius * 2.0 * u_res.y) / max(0.25, 2.0 * vz * u_tanHalfFov);
+          float minSharp = mix(mix(2.3, 1.85, hiDensT), 3.4, u_mode);
+          sharpPx = max(sharpPx, minSharp);
+          float blurExpand = 1.0 + coc * mix(3.8, 4.4, u_mode);
+          float ptSize = clamp(sharpPx * blurExpand, minSharp, max(8.0, u_maxPointSize));
+          gl_PointSize = ptSize;
+
+          float pileAo = u_mode < 0.5
+            ? mix(0.42, 1.08, stackLayer) * mix(0.95, 1.0, 1.0 - settle * 0.22)
+            : mix(0.62, 1.08, clamp(0.45 + worldPos.y * 0.9, 0.0, 1.0));
+
+          v_worldPos = worldPos;
+          v_coc = coc;
+          v_pileAo = pileAo;
+          v_settle = settle;
+          v_seedTone = h4;
+          v_ptSize = ptSize;
+          v_blurExpand = blurExpand;
+        }
+      `;
+
+      // Analytical Ray-Sphere 3D Lighting + Optical Bokeh Fragment Shader
+      const FS_CYMATIC_BEADS_PTS = `
+        precision highp float;
+        uniform vec3 u_camPos;
+        uniform vec3 u_camRight;
+        uniform vec3 u_camUp;
+        uniform vec3 u_camFwd;
+        uniform vec3 u_beadColor;
+        uniform vec3 u_plateColor;
+        uniform float u_mode;
+        uniform float u_finish;
+        uniform float u_glow;
+        uniform float u_lightAngle;
+        uniform float u_lightRelief;
+        uniform float u_hiFast;
+        uniform float u_hiFlux;
+        uniform float u_kickPunch;
+        uniform float u_renderPass;
+
+        varying vec3 v_worldPos;
+        varying float v_coc;
+        varying float v_pileAo;
+        varying float v_settle;
+        varying float v_seedTone;
+        varying float v_ptSize;
+        varying float v_blurExpand;
+
+        vec3 acesBead(vec3 x) {
+          return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+        }
+
+        void main() {
+          vec2 p = vec2(gl_PointCoord.x * 2.0 - 1.0, 1.0 - gl_PointCoord.y * 2.0);
+          float r2 = dot(p, p);
+          if (r2 > 1.0) discard;
+          float r = sqrt(r2);
+          float zSphere = sqrt(max(0.0, 1.0 - r2));
+
+          vec3 Nview = normalize(vec3(p.x, p.y, zSphere));
+          vec3 N = normalize(u_camRight * Nview.x + u_camUp * Nview.y - u_camFwd * Nview.z);
+          vec3 V = normalize(u_camPos - v_worldPos);
+
+          float finish = clamp(u_finish, 0.0, 1.0);
+          float relief = clamp(u_lightRelief, 0.0, 1.0);
+          float glow = clamp(u_glow, 0.0, 1.0);
+
+          vec3 keyDir = normalize(vec3(cos(u_lightAngle), mix(0.42, 0.78, 1.0 - relief * 0.45), sin(u_lightAngle)));
+          vec3 rimDir = normalize(vec3(-keyDir.x, 0.45, -keyDir.z));
+          vec3 fillDir = normalize(vec3(0.0, 1.0, 0.0));
+
+          float NdotL = dot(N, keyDir);
+          float diffKey = clamp((NdotL + mix(0.14, 0.28, finish)) / mix(1.14, 1.28, finish), 0.0, 1.0);
+          diffKey = pow(diffKey, mix(1.15, 0.92, finish));
+          float diffFill = max(0.0, dot(N, fillDir) * 0.55 + 0.45);
+
+          float fresnel = pow(clamp(1.0 - zSphere, 0.0, 1.0), mix(2.6, 2.1, finish));
+          float rimCatch = fresnel * clamp(dot(N, rimDir) * 0.55 + 0.45, 0.0, 1.0);
+
+          vec3 H = normalize(keyDir + V);
+          float NdotH = max(dot(N, H), 0.0);
+          float specTight = pow(NdotH, mix(26.0, 96.0, finish)) * mix(0.14, 1.95, finish);
+          float specBroad = pow(NdotH, mix(8.0, 18.0, finish)) * mix(0.08, 0.48, finish);
+          float hiGlint = pow(NdotH, 48.0) * (u_hiFast * 0.65 + u_hiFlux * 0.85) * (0.22 + 0.62 * finish);
+
+          float toneVar = 0.90 + 0.20 * v_seedTone;
+          vec3 beadBase = pow(max(u_beadColor, vec3(0.005)), vec3(1.18)) * toneVar;
+          vec3 shadowTint = mix(u_plateColor * 0.45 + vec3(0.015, 0.020, 0.026), beadBase * 0.24, 0.55);
+
+          vec3 litBall = mix(shadowTint, beadBase, diffKey * 0.88 + diffFill * 0.14) * (0.28 + 0.92 * diffKey)
+                       + beadBase * diffFill * mix(0.18, 0.26, finish);
+          litBall *= v_pileAo;
+
+          vec3 specCol = mix(vec3(1.0), u_beadColor * 1.15, 0.25);
+          litBall += specCol * (specTight + specBroad + hiGlint) * (0.45 + 0.55 * v_pileAo);
+          litBall += mix(u_beadColor * 1.15, vec3(0.95, 0.99, 1.0), 0.45) * rimCatch * mix(0.32, 0.78, finish) * (0.5 + 0.5 * v_pileAo);
+          litBall *= mix(0.82, 1.0, smoothstep(-0.85, 0.25, p.y));
+
+          float glowBoost = glow * (0.55 + 0.45 * zSphere) * (0.65 + 0.35 * v_settle + 0.25 * u_kickPunch);
+          litBall += mix(u_beadColor, vec3(1.0), 0.35) * glowBoost * 0.85;
+
+          float camDist = length(u_camPos - v_worldPos);
+          if (u_mode >= 0.5) {
+            vec3 spaceFog = mix(u_plateColor * 1.3 + vec3(0.014, 0.020, 0.018), u_beadColor * 0.14, 0.28);
+            float fogA = clamp(1.0 - exp(-max(0.0, camDist - 2.1) * 0.32), 0.0, 0.65);
+            litBall = mix(litBall, spaceFog, fogA);
+          }
+
+          vec3 finalRgb = acesBead(litBall);
+
+          if (u_renderPass < 0.5) {
+            float edgeW = clamp(1.8 / max(2.2, v_ptSize), 0.06, 0.34);
+            float discA = 1.0 - smoothstep(1.0 - edgeW, 1.0, r);
+            if (discA < 0.18) discard;
+            gl_FragColor = vec4(finalRgb, 1.0);
+          } else {
+            float bokehFadeIn = smoothstep(0.20, 0.38, v_coc);
+            float softEdge = clamp(0.18 + v_coc * 0.50, 0.18, 0.70);
+            float disc = 1.0 - smoothstep(1.0 - softEdge, 1.0, r);
+            float lensRing = smoothstep(0.58, 0.86, r) * (1.0 - smoothstep(0.86, 1.0, r)) * v_coc * 0.24;
+            // Luminance-conserving optical bokeh alpha (slightly lighter for dense 147K/262K mandala bokeh!)
+            float energyScale = clamp(mix(1.15, 1.45, u_mode) / max(1.0, pow(v_blurExpand, mix(1.38, 1.15, u_mode))), 0.09, 0.82);
+            float alpha = clamp((disc + lensRing * 0.6) * energyScale * bokehFadeIn, 0.0, 0.86);
+            if (alpha < 0.008) discard;
+            gl_FragColor = vec4(finalRgb + specCol * lensRing * 0.35, alpha);
+          }
+        }
+      `;
+
+      function _createCymaticBeadTarget(size) {
+        if (!gl) return null;
+        const extFloat = gl.getExtension('OES_texture_float');
+        gl.getExtension('WEBGL_color_buffer_float');
+        const extHalf = gl.getExtension('OES_texture_half_float');
+        gl.getExtension('EXT_color_buffer_half_float');
+
+        const tryMake = (typeEnum, label, packed8) => {
+          const tex = gl.createTexture();
+          gl.bindTexture(gl.TEXTURE_2D, tex);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          try {
+            gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, size, size, 0, gl.RGBA, typeEnum, null);
+          } catch (_) {
+            gl.deleteTexture(tex);
+            return null;
+          }
+          const fbo = gl.createFramebuffer();
+          gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+          const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+          gl.getError();
+          if (st !== gl.FRAMEBUFFER_COMPLETE) {
+            gl.deleteFramebuffer(fbo);
+            gl.deleteTexture(tex);
+            return null;
+          }
+          return { fbo, tex, label, packed8 };
+        };
+
+        if (extFloat) {
+          const r32 = tryMake(gl.FLOAT, 'RGBA32F', false);
+          if (r32) return r32;
+        }
+        if (extHalf) {
+          const r16 = tryMake(extHalf.HALF_FLOAT_OES, 'RGBA16F', false);
+          if (r16) return r16;
+        }
+        return tryMake(gl.UNSIGNED_BYTE, 'RGBA8', true);
+      }
+
+      function ensureCymaticGlSceneFbo(w, h) {
+        if (!gl) return false;
+        const tw = Math.max(2, w | 0);
+        const th = Math.max(2, h | 0);
+        if (fboCymScene && texCymScene && rboCymDepth && cymSceneW === tw && cymSceneH === th) return true;
+        try {
+          if (fboCymScene) gl.deleteFramebuffer(fboCymScene);
+          if (texCymScene) gl.deleteTexture(texCymScene);
+          if (rboCymDepth) gl.deleteRenderbuffer(rboCymDepth);
+        } catch (_) {}
+        fboCymScene = null; texCymScene = null; rboCymDepth = null;
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, tw, th, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+
+        const rbo = gl.createRenderbuffer();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, rbo);
+        gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, tw, th);
+
+        const fbo = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rbo);
+        const st = gl.checkFramebufferStatus(gl.FRAMEBUFFER);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.bindRenderbuffer(gl.RENDERBUFFER, null);
+        gl.getError();
+        if (st !== gl.FRAMEBUFFER_COMPLETE) {
+          gl.deleteFramebuffer(fbo);
+          gl.deleteTexture(tex);
+          gl.deleteRenderbuffer(rbo);
+          return false;
+        }
+        fboCymScene = fbo; texCymScene = tex; rboCymDepth = rbo;
+        cymSceneW = tw; cymSceneH = th;
+        return true;
+      }
+
+      function ensureCymaticGlSimFbos(requestedN) {
+        if (!gl) return false;
+        const N = (requestedN === 256 || requestedN === 384 || requestedN === 512) ? requestedN : resolveCymaticBeadGridSize();
+        if (cymGridN === N && fboCymSimA && texCymSimA && fboCymSimB && texCymSimB && fboCymVelA && texCymVelA && fboCymVelB && texCymVelB && cymBeadBuf) {
+          return true;
+        }
+        // Cleanly dispose previous grid-size FBOs and VBO before allocating new density
+        try {
+          if (fboCymSimA) gl.deleteFramebuffer(fboCymSimA);
+          if (texCymSimA) gl.deleteTexture(texCymSimA);
+          if (fboCymSimB) gl.deleteFramebuffer(fboCymSimB);
+          if (texCymSimB) gl.deleteTexture(texCymSimB);
+          if (fboCymVelA) gl.deleteFramebuffer(fboCymVelA);
+          if (texCymVelA) gl.deleteTexture(texCymVelA);
+          if (fboCymVelB) gl.deleteFramebuffer(fboCymVelB);
+          if (texCymVelB) gl.deleteTexture(texCymVelB);
+          if (cymBeadBuf) gl.deleteBuffer(cymBeadBuf);
+        } catch (_) {}
+        fboCymSimA = null; texCymSimA = null; fboCymSimB = null; texCymSimB = null;
+        fboCymVelA = null; texCymVelA = null; fboCymVelB = null; texCymVelB = null;
+        cymBeadBuf = null; cymGridN = 0;
+
+        const pA = _createCymaticBeadTarget(N);
+        const pB = pA ? _createCymaticBeadTarget(N) : null;
+        const vA = pB ? _createCymaticBeadTarget(N) : null;
+        const vB = vA ? _createCymaticBeadTarget(N) : null;
+        if (!pA || !pB || !vA || !vB) {
+          [pA, pB, vA, vB].forEach((t) => { if (t) { gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex); } });
+          return false;
+        }
+
+        const uvs = new Float32Array(N * N * 2);
+        let p = 0;
+        for (let y = 0; y < N; y++) {
+          const v = (y + 0.5) / N;
+          for (let x = 0; x < N; x++) {
+            uvs[p++] = (x + 0.5) / N;
+            uvs[p++] = v;
+          }
+        }
+        cymBeadBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, cymBeadBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, uvs, gl.STATIC_DRAW);
+        const ptRange = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE);
+        cymMaxPointSize = Math.min(56.0, (ptRange && ptRange[1]) ? ptRange[1] : 56.0);
+
+        fboCymSimA = pA.fbo; texCymSimA = pA.tex;
+        fboCymSimB = pB.fbo; texCymSimB = pB.tex;
+        fboCymVelA = vA.fbo; texCymVelA = vA.tex;
+        fboCymVelB = vB.fbo; texCymVelB = vB.tex;
+        cymGridN = N;
+        cymSimFloatTypeLabel = pA.label;
+        cymSimPacked8 = Boolean(pA.packed8);
+        cymSimReadIdx = 0;
+        cymSimWarmed = false;
+        return true;
+      }
+
+      function disposeCymaticPowderGlResources() {
+        if (!gl) {
+          fboCymSimA = null; texCymSimA = null; fboCymSimB = null; texCymSimB = null;
+          fboCymVelA = null; texCymVelA = null; fboCymVelB = null; texCymVelB = null;
+          fboCymScene = null; texCymScene = null; rboCymDepth = null;
+          cymSceneW = 0; cymSceneH = 0; cymBeadBuf = null; cymGridN = 0;
+          cymSimWarmed = false;
+          return;
+        }
+        try {
+          if (fboCymSimA) gl.deleteFramebuffer(fboCymSimA);
+          if (texCymSimA) gl.deleteTexture(texCymSimA);
+          if (fboCymSimB) gl.deleteFramebuffer(fboCymSimB);
+          if (texCymSimB) gl.deleteTexture(texCymSimB);
+          if (fboCymVelA) gl.deleteFramebuffer(fboCymVelA);
+          if (texCymVelA) gl.deleteTexture(texCymVelA);
+          if (fboCymVelB) gl.deleteFramebuffer(fboCymVelB);
+          if (texCymVelB) gl.deleteTexture(texCymVelB);
+          if (fboCymScene) gl.deleteFramebuffer(fboCymScene);
+          if (texCymScene) gl.deleteTexture(texCymScene);
+          if (rboCymDepth) gl.deleteRenderbuffer(rboCymDepth);
+          if (cymBeadBuf) gl.deleteBuffer(cymBeadBuf);
+        } catch (_) {}
+        fboCymSimA = null; texCymSimA = null; fboCymSimB = null; texCymSimB = null;
+        fboCymVelA = null; texCymVelA = null; fboCymVelB = null; texCymVelB = null;
+        fboCymScene = null; texCymScene = null; rboCymDepth = null;
+        cymSceneW = 0; cymSceneH = 0; cymBeadBuf = null; cymGridN = 0;
+        cymSimReadIdx = 0;
+        cymSimWarmed = false;
+      }
+
+      function markCymaticNeedsWarmup() {
+        cymSimWarmed = false;
+        if (typeof resetCymaticFastEnvelopes === 'function') resetCymaticFastEnvelopes();
+        if (typeof cymaticPowderState !== 'undefined' && cymaticPowderState) {
+          cymaticPowderState.warmed = false;
+        }
+      }
+
       function _getUniformMap(prog, names) {
         const map = {};
         if (!gl || !prog) return map;
@@ -27490,6 +29193,35 @@
             'u_camYaw', 'u_camPitch', 'u_camZoom', 'u_camRoll', 'u_camPan', 'u_lightShift',
             'u_fogColor', 'u_fogDensity', 'u_density', 'u_moonGlow', 'u_mistMul', 'u_brushDensity', 'u_moodMul'
           ]) : {};
+        } else if (sceneKey === 'cymatic_powder') {
+          uLoc.cymVel = progCymaticVel ? _getUniformMap(progCymaticVel, [
+            'u_prevPosTex', 'u_prevVelTex', 'u_gridN', 'u_time', 'u_flowTime', 'u_dt', 'u_seed', 'u_mode',
+            'u_sub', 'u_lowMid', 'u_mid', 'u_highMid', 'u_high', 'u_hiFlux',
+            'u_kickPunch', 'u_shockAge', 'u_centroid', 'u_freqDrive', 'u_reset', 'u_packed8'
+          ]) : {};
+          uLoc.cymSim = progCymaticSim ? _getUniformMap(progCymaticSim, [
+            'u_prevPosTex', 'u_velTex', 'u_gridN', 'u_time', 'u_flowTime', 'u_seed', 'u_mode',
+            'u_sub', 'u_lowMid', 'u_mid', 'u_highMid', 'u_high', 'u_hiFlux',
+            'u_kickPunch', 'u_shockAge', 'u_centroid', 'u_freqDrive', 'u_reset', 'u_packed8'
+          ]) : {};
+          uLoc.cymBg = progSceneCymaticPowder ? _getUniformMap(progSceneCymaticPowder, [
+            'u_res', 'u_time', 'u_flowTime', 'u_seed', 'u_mode',
+            'u_camPos', 'u_camRight', 'u_camUp', 'u_camFwd', 'u_tanHalfFov',
+            'u_beadColor', 'u_plateColor', 'u_lightAngle', 'u_lightRelief', 'u_bokeh', 'u_glow',
+            'u_centroid', 'u_sub', 'u_lowMid', 'u_highMid', 'u_high', 'u_freqDrive'
+          ]) : {};
+          if (progSceneCymaticPts) {
+            uLoc.cymPts = _getUniformMap(progSceneCymaticPts, [
+              'u_beadTex', 'u_gridN', 'u_res', 'u_camPos', 'u_camRight', 'u_camUp', 'u_camFwd', 'u_tanHalfFov',
+              'u_focusDist', 'u_mode', 'u_bokeh', 'u_maxPointSize', 'u_renderPass', 'u_packed8',
+              'u_beadColor', 'u_plateColor', 'u_finish', 'u_glow', 'u_lightAngle', 'u_lightRelief',
+              'u_hiFast', 'u_hiFlux', 'u_kickPunch'
+            ]);
+            uAttr.cymBeadUv = gl.getAttribLocation(progSceneCymaticPts, 'a_beadUv');
+          } else {
+            uLoc.cymPts = {};
+            uAttr.cymBeadUv = -1;
+          }
         }
       }
 
@@ -27539,6 +29271,16 @@
             progSceneAbyssPts = createProgram(VS_ABYSS_PARTICLES, FS_ABYSS_PARTICLES);
             cacheSceneUniforms('bioluminescent_abyss');
             sceneShaderStatus.bioluminescent_abyss = 'ready';
+            return true;
+          }
+          if (sceneKey === 'cymatic_powder') {
+            progCymaticVel = createProgram(VS_QUAD, FS_CYMATIC_VEL);
+            progCymaticSim = createProgram(VS_QUAD, FS_CYMATIC_SIM);
+            progSceneCymaticPowder = createProgram(VS_QUAD, FS_CYMATIC_BEADS_BG);
+            progSceneCymaticPts = createProgram(VS_CYMATIC_BEADS_PTS, FS_CYMATIC_BEADS_PTS);
+            cacheSceneUniforms('cymatic_powder');
+            ensureCymaticGlSimFbos();
+            sceneShaderStatus.cymatic_powder = 'ready';
             return true;
           }
         } catch (err) {
@@ -27646,6 +29388,43 @@
             (p) => { ptsOk = p; ptsDone = true; finishAb(); },
             (err) => { console.error('Bioluminescent Abyss Pts shader error:', err); ptsDone = true; finishAb(); }
           );
+        } else if (sceneKey === 'cymatic_powder') {
+          let velDone = false, simDone = false, bgDone = false, ptsDone = false;
+          let velOk = null, simOk = null, bgOk = null, ptsOk = null;
+          const finishCym = () => {
+            if (!velDone || !simDone || !bgDone || !ptsDone) return;
+            if (velOk && simOk && bgOk && ptsOk) {
+              progCymaticVel = velOk;
+              progCymaticSim = simOk;
+              progSceneCymaticPowder = bgOk;
+              progSceneCymaticPts = ptsOk;
+              cacheSceneUniforms('cymatic_powder');
+              ensureCymaticGlSimFbos();
+              sceneShaderStatus.cymatic_powder = 'ready';
+            } else {
+              progCymaticVel = null;
+              progCymaticSim = null;
+              progSceneCymaticPowder = null;
+              progSceneCymaticPts = null;
+              sceneShaderStatus.cymatic_powder = 'error';
+            }
+          };
+          createProgramAsync(VS_QUAD, FS_CYMATIC_VEL,
+            (p) => { velOk = p; velDone = true; finishCym(); },
+            (err) => { console.error('Cymatic Beads Vel shader error:', err); velDone = true; finishCym(); }
+          );
+          createProgramAsync(VS_QUAD, FS_CYMATIC_SIM,
+            (p) => { simOk = p; simDone = true; finishCym(); },
+            (err) => { console.error('Cymatic Beads Pos shader error:', err); simDone = true; finishCym(); }
+          );
+          createProgramAsync(VS_QUAD, FS_CYMATIC_BEADS_BG,
+            (p) => { bgOk = p; bgDone = true; finishCym(); },
+            (err) => { console.error('Cymatic Beads Backdrop shader error:', err); bgDone = true; finishCym(); }
+          );
+          createProgramAsync(VS_CYMATIC_BEADS_PTS, FS_CYMATIC_BEADS_PTS,
+            (p) => { ptsOk = p; ptsDone = true; finishCym(); },
+            (err) => { console.error('Cymatic Beads Sphere shader error:', err); ptsDone = true; finishCym(); }
+          );
         }
         return false;
       }
@@ -27662,6 +29441,11 @@
         progSceneHollowMonoliths = null; progScenePrismCrystal = null; progSceneAuroraVeil = null;
         progSceneEventHorizonBg = null; progSceneEventHorizonPts = null; ehParticleBuf = null;
         progSceneAbyssBg = null; progSceneAbyssPts = null; abyssParticleBuf = null;
+        progCymaticVel = null; progCymaticSim = null; progSceneCymaticPowder = null; progSceneCymaticPts = null;
+        fboCymSimA = null; texCymSimA = null; fboCymSimB = null; texCymSimB = null;
+        fboCymVelA = null; texCymVelA = null; fboCymVelB = null; texCymVelB = null;
+        fboCymScene = null; texCymScene = null; rboCymDepth = null; cymSceneW = 0; cymSceneH = 0;
+        cymBeadBuf = null; cymGridN = 0; cymSimReadIdx = 0; cymSimWarmed = false;
         srcTex = null; srcTex1 = null; srcTex2 = null; transTexA = null; transTexB = null; baseBgTex = null;
         fboComposite = null; texComposite = null;
         for (let i = 0; i < fboTrackTrans.length; i++) { fboTrackTrans[i] = null; texTrackTrans[i] = null; }
@@ -29367,7 +31151,7 @@
       function exportProjectJson() {
         try {
           const stateCopy = {};
-          const transient = new Set(['sub', 'mid', 'high', 'kick']);
+          const transient = new Set(['sub', 'mid', 'high', 'kick', 'spectralCentroid', 'cymaticSub', 'cymaticMid', 'cymaticHigh']);
           Object.keys(state).forEach((k) => {
             if (!transient.has(k)) {
               stateCopy[k] = (ALL_FX_PARAM_KEY_SET.has(k) && baseFxState[k] !== undefined) ? baseFxState[k] : state[k];
@@ -29563,11 +31347,14 @@
 
       function sanitizeProjectStatePatch(rawState) {
         if (!rawState || typeof rawState !== 'object') return;
-        const transient = new Set(['sub', 'mid', 'high', 'kick', 'subKick', 'snarePunch', 'hiHat', 'bassExpansion', 'kickWaveAge']);
+        const transient = new Set(['sub', 'mid', 'high', 'kick', 'subKick', 'snarePunch', 'hiHat', 'bassExpansion', 'kickWaveAge', 'spectralCentroid', 'cymaticSub', 'cymaticMid', 'cymaticHigh']);
+        const incomingCamTr = rawState.camTransitionStyle !== undefined
+          ? String(rawState.camTransitionStyle)
+          : state.camTransitionStyle;
         Object.keys(rawState).forEach((k) => {
           if (transient.has(k) || !(k in state)) return;
           if (k === 'camDots') {
-            state.camDots = sanitizeCamDots(rawState.camDots);
+            state.camDots = sanitizeCamDots(rawState.camDots, incomingCamTr);
             return;
           }
           const incoming = rawState[k];
@@ -30281,6 +32068,7 @@
           syncVideoToTimeline(true);
           if (typeof resetMeltBuffers === 'function') resetMeltBuffers(true);
           if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
           if (typeof resetBlobTracker === 'function') resetBlobTracker();
           srcTexDirty = true;
           scheduleSaveTextClips();
@@ -36225,7 +38013,7 @@ if __name__ == "__main__":
         'layoutMode', 'layoutSplitStyle', 'layoutBoxRatio', 'layoutGridSize', 'opticsStepFps', 'meltDir', 'meltFreezeMode',
         'lyricStyle', 'clipFxType', 'clipFxTiming', 'clipAnimPreset', 'clipAnimEase',
         'look', 'caseMode',
-        'scene3dSource', 'glbMaterialOverride', 'floorStyle', 'weatherType', 'camTransitionStyle', 'camCutDensity'
+        'scene3dSource', 'glbMaterialOverride', 'floorStyle', 'weatherType', 'camTransitionStyle', 'camCutDensity', 'cymaticMode', 'cymaticDensity', 'cymaticCamAngle'
       ];
 
       const CHECK_KEYS = [
@@ -36236,7 +38024,8 @@ if __name__ == "__main__":
       ];
 
       const COLOR_KEYS = [
-        'edgeColor', 'tintColor', 'layoutBorderColor', 'clipTextColor', 'clipBoxColor', 'clipStrokeColor', 'haloColor', 'atmoFogTint'
+        'edgeColor', 'tintColor', 'layoutBorderColor', 'clipTextColor', 'clipBoxColor', 'clipStrokeColor', 'haloColor', 'atmoFogTint',
+        'cymaticPowderColor', 'cymaticPlateTint'
       ];
 
       const POWER_KEYS = [
@@ -37396,7 +39185,7 @@ if __name__ == "__main__":
           const rawHigh = cnt ? Math.min(1, Math.sqrt(sumH / cnt) * 4.2 * gainMult) : 0;
 
           if (state.audioReactEnabled === false) {
-            envs[f] = { sub: 0, mid: 0, high: 0, hiHat: 0, subKick: 0, snarePunch: 0, kick: 0, bassExpansion: 0, waveAge: 9.0 };
+            envs[f] = { sub: 0, mid: 0, high: 0, hiHat: 0, subKick: 0, snarePunch: 0, kick: 0, bassExpansion: 0, waveAge: 9.0, cymaticSub: 0, cymaticMid: 0, cymaticHigh: 0, spectralCentroid: 0.35 };
             continue;
           }
 
@@ -37431,6 +39220,8 @@ if __name__ == "__main__":
 
           const snareBlend = sens > 0.55 ? (sens - 0.55) * 0.44 : 0;
           const kickVal = Math.min(1, Math.max(outSubKick, outSubKick * 0.88 + outSnare * snareBlend));
+          const cDen = Math.max(0.01, outSub + outMid + outHigh);
+          const offCent = Math.max(0, Math.min(1, (outSub * 0.12 + outMid * 0.52 + outHigh * 1.0) / cDen));
           envs[f] = {
             sub: outSub,
             mid: outMid,
@@ -37440,7 +39231,13 @@ if __name__ == "__main__":
             snarePunch: outSnare,
             kick: kickVal,
             bassExpansion: Math.min(2.0, (outSubKick * 0.88 + outSub * 0.24) * gainMult),
-            waveAge
+            waveAge,
+            cymaticSub: outSub,
+            cymaticLowMid: outSub * 0.35 + outMid * 0.65,
+            cymaticMid: outMid,
+            cymaticHighMid: outMid * 0.55 + outHigh * 0.45,
+            cymaticHigh: outHigh,
+            spectralCentroid: offCent
           };
         }
         return envs;
@@ -37528,7 +39325,10 @@ if __name__ == "__main__":
             needsThree = true;
           } else if (state.scene3dSource === 'preset') {
             const k = state.demoScene;
-            if (k && DEMO_SCENES[k]?.type === 'shader') needed.add(k);
+            if (k === 'cymatic_powder') {
+              if (window.THREE) needsThree = true;
+              else needed.add(k);
+            } else if (k && DEMO_SCENES[k]?.type === 'shader') needed.add(k);
             else if (k && DEMO_SCENES[k]?.type === 'three') needsThree = true;
           }
         }
@@ -37539,7 +39339,10 @@ if __name__ == "__main__":
               needsThree = true;
             } else {
               const k = c.stageData?.worldId;
-              if (k && DEMO_SCENES[k]?.type === 'shader') needed.add(k);
+              if (k === 'cymatic_powder') {
+                if (window.THREE) needsThree = true;
+                else needed.add(k);
+              } else if (k && DEMO_SCENES[k]?.type === 'shader') needed.add(k);
               else if (k && DEMO_SCENES[k]?.type === 'three') needsThree = true;
             }
           }
@@ -37774,6 +39577,7 @@ if __name__ == "__main__":
         layoutBeatCell = 0;
         if (typeof resetMeltBuffers === 'function') resetMeltBuffers(true);
         if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
         if (typeof resetBlobTracker === 'function') resetBlobTracker();
         if (typeof syncCameraToTimelineTime === 'function') syncCameraToTimelineTime(startSec, true);
 
@@ -37796,6 +39600,10 @@ if __name__ == "__main__":
               state.kick = env.kick;
               state.bassExpansion = env.bassExpansion;
               state.kickWaveAge = env.waveAge;
+              state.cymaticSub = env.cymaticSub ?? env.sub ?? 0;
+              state.cymaticMid = env.cymaticMid ?? env.mid ?? 0;
+              state.cymaticHigh = env.cymaticHigh ?? env.high ?? 0;
+              state.spectralCentroid = env.spectralCentroid ?? 0.35;
             }
             await syncVideoClipExactForExport(tSec);
 
@@ -38905,6 +40713,23 @@ if __name__ == "__main__":
                 srcTexDirty = true;
                 syncVideoToTimeline(true);
               }
+              if (k === 'camTransitionStyle') {
+                const dotTr = val === 'cut' ? 'hard' : 'smooth';
+                const selDot = selectedCamDotId && Array.isArray(state.camDots)
+                  ? state.camDots.find((d) => d.id === selectedCamDotId)
+                  : null;
+                if (selDot) {
+                  selDot.transition = dotTr;
+                  if (typeof renderCamTrack === 'function') renderCamTrack();
+                  if (typeof syncCameraToTimelineTime === 'function') syncCameraToTimelineTime(timeline.currentTime, true);
+                  if (typeof renderCompositionPass === 'function') {
+                    const nowMs = performance.now();
+                    renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+                  }
+                  showToast(`Cam Dot → ${dotTr === 'hard' ? 'Hard Cut' : 'Smooth'}`);
+                  return;
+                }
+              }
               if (k === 'demoScene') {
                 applyWorldChangeToTarget3dClip(val, { freshSeed: true, skipUndo: true });
                 return;
@@ -39596,6 +41421,7 @@ if __name__ == "__main__":
           pushUndoSnapshot('Toggle Frame Blend');
           clip.frameBlend = !clip.frameBlend;
           if (typeof resetShutterBuffers === 'function') resetShutterBuffers(true);
+        if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
           syncSpeedGraphToolbarUI();
           if (typeof markCompDirty === 'function') markCompDirty(0);
           showToast(`Frame Blend ${clip.frameBlend ? 'ON' : 'OFF'} (${clip.name})`);
@@ -39647,6 +41473,99 @@ if __name__ == "__main__":
           document.querySelectorAll('.audio-drop-marker').forEach((m) => { m.style.display = 'none'; });
         };
 
+        // Unified whole-timeline drag-and-drop router (auto-routes by media type regardless of cursor lane)
+        const bottomTimelineEl = $('bottomTimeline');
+        const globalDropGuideEl = $('tlGlobalDropGuide');
+        const globalDropBadgeEl = $('tlGlobalDropBadge');
+        const clearTimelineRouteFeedback = () => {
+          bottomTimelineEl?.classList.remove('tl-route-audio', 'tl-route-video');
+          if (globalDropGuideEl) {
+            globalDropGuideEl.style.display = 'none';
+            globalDropGuideEl.classList.remove('is-audio', 'is-both');
+          }
+          clearMediaDropState();
+          clearAudioDropState();
+        };
+        const getTimelineDropTimeFromX = (clientX, altKey) => {
+          const rulerSlot = $('tlRulerSlot');
+          const rect = rulerSlot?.getBoundingClientRect();
+          if (!rect || !rect.width) return Math.max(0, Number(timeline.currentTime || 0));
+          const rawT = clientXToTimelineSec(clientX, rect);
+          const snapped = getTimelineSnapTimeSec(rawT, null, rect.width, Boolean(altKey), 0, Math.max(timeline.duration, rawT + 10), false);
+          return Number(Math.max(0, snapped).toFixed(3));
+        };
+        const inspectDraggedMediaTypes = (e) => {
+          const items = Array.from(e.dataTransfer?.items || []);
+          let hasAudio = false;
+          let hasMedia = false;
+          for (let i = 0; i < items.length; i++) {
+            if (items[i].kind !== 'file') continue;
+            const tp = String(items[i].type || '').toLowerCase();
+            if (tp.startsWith('audio/')) hasAudio = true;
+            else if (tp.startsWith('video/') || tp.startsWith('image/')) hasMedia = true;
+          }
+          return { hasAudio, hasMedia };
+        };
+        if (bottomTimelineEl) {
+          bottomTimelineEl.addEventListener('dragover', (e) => {
+            if (!hasDragFiles(e)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            e.dataTransfer.dropEffect = 'copy';
+
+            const { hasAudio, hasMedia } = inspectDraggedMediaTypes(e);
+            const showAudio = hasAudio || (!hasAudio && !hasMedia);
+            const showVideo = hasMedia || (!hasAudio && !hasMedia);
+            bottomTimelineEl.classList.toggle('tl-route-audio', showAudio);
+            bottomTimelineEl.classList.toggle('tl-route-video', showVideo);
+
+            const rulerRect = $('tlRulerSlot')?.getBoundingClientRect();
+            const rowsRect = $('tlTracksRows')?.getBoundingClientRect();
+            const dropT = getTimelineDropTimeFromX(e.clientX, e.altKey);
+            if (globalDropGuideEl && rulerRect && rowsRect) {
+              const frac = timeToViewFrac(dropT);
+              const leftPx = (rulerRect.left - rowsRect.left) + frac * rulerRect.width;
+              globalDropGuideEl.style.display = 'block';
+              globalDropGuideEl.style.left = `${leftPx.toFixed(1)}px`;
+              globalDropGuideEl.classList.toggle('is-audio', hasAudio && !hasMedia);
+              globalDropGuideEl.classList.toggle('is-both', showAudio && showVideo);
+              if (globalDropBadgeEl) {
+                const lbl = (hasAudio && hasMedia)
+                  ? 'AUDIO + VIDEO'
+                  : (hasAudio ? 'AUDIO' : (hasMedia ? 'VIDEO' : 'DROP'));
+                globalDropBadgeEl.textContent = `${lbl} · ${formatTime(dropT)}`;
+              }
+            }
+          }, true);
+
+          bottomTimelineEl.addEventListener('dragleave', (e) => {
+            if (e.relatedTarget && bottomTimelineEl.contains(e.relatedTarget)) return;
+            clearTimelineRouteFeedback();
+          }, true);
+
+          bottomTimelineEl.addEventListener('drop', (e) => {
+            if (!hasDragFiles(e)) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const dropT = getTimelineDropTimeFromX(e.clientX, e.altKey);
+            clearTimelineRouteFeedback();
+
+            const files = Array.from(e.dataTransfer?.files || []);
+            const audioFiles = files.filter(isAudioDropFile);
+            const mediaFiles = files.filter(isAcceptedMediaDropFile);
+            if (!audioFiles.length && !mediaFiles.length) {
+              showToast('Drop audio (.mp3, .wav, .m4a, .aac, .ogg, .flac) or video/image (.mp4, .mov, .webm, .mkv, .png, .jpg, .webp, .gif) files.');
+              return;
+            }
+            if (audioFiles.length) {
+              loadAudioFile(audioFiles, { insertAtSec: dropT, autoRouteStack: true });
+            }
+            if (mediaFiles.length) {
+              loadUserMedia(mediaFiles, { insertAtSec: dropT, autoRouteStack: true });
+            }
+          }, true);
+        }
+
         window.addEventListener('dragover', (e) => {
           if (hasDragFiles(e)) {
             e.preventDefault();
@@ -39654,8 +41573,7 @@ if __name__ == "__main__":
           }
         });
         window.addEventListener('drop', (e) => {
-          clearMediaDropState();
-          clearAudioDropState();
+          clearTimelineRouteFeedback();
           if (!hasDragFiles(e)) return;
           const alreadyHandled = e.defaultPrevented;
           e.preventDefault();
@@ -42625,6 +44543,8 @@ if __name__ == "__main__":
           if (uAttr.abyssPos > 0) gl.disableVertexAttribArray(uAttr.abyssPos);
           if (uAttr.abyssProps > 0) gl.disableVertexAttribArray(uAttr.abyssProps);
           gl.disable(gl.BLEND);
+        } else if (scKey === 'cymatic_powder' && progCymaticSim && progSceneCymaticPowder) {
+          renderCymaticPowderGlPass(nowMs, evalTime, speedMul, orbitMul, Boolean(isOfflineExporting || isMediaRecorderExporting));
         }
 
         let outTex = texScene;
@@ -42739,70 +44659,90 @@ if __name__ == "__main__":
         const bank = getWorldShotBank(sourceMode, worldId);
         if (!bank || !bank.length) return null;
 
-        let activeDotIdx = -1;
+        let prevDotIdx = -1;
         for (let i = 0; i < dots.length; i++) {
           const dt = Number(dots[i]?.time);
           if (Number.isFinite(dt) && dt <= tSec + 1e-4) {
-            activeDotIdx = i;
+            prevDotIdx = i;
           }
         }
-        if (activeDotIdx < 0) return null;
+        if (prevDotIdx < 0) return null;
 
         const isAshen = Boolean(sourceMode !== 'glb' && worldId === 'ashen_canopy');
-        let prevShotIdx = Number.isFinite(Number(fallbackShotIdx)) ? Math.round(Number(fallbackShotIdx)) : -1;
-        let curShotIdx = prevShotIdx;
-        for (let i = 0; i <= activeDotIdx; i++) {
-          prevShotIdx = curShotIdx;
-          curShotIdx = resolveDotWorldShotIdx(dots[i], i, bank.length, prevShotIdx);
+        const nextDotIdx = prevDotIdx + 1;
+        const maxResolveIdx = nextDotIdx < dots.length ? nextDotIdx : prevDotIdx;
+        const shotIdxByDot = [];
+        let runPrevShot = Number.isFinite(Number(fallbackShotIdx)) ? Math.round(Number(fallbackShotIdx)) : -1;
+        for (let i = 0; i <= maxResolveIdx; i++) {
+          const resolved = resolveDotWorldShotIdx(dots[i], i, bank.length, runPrevShot);
+          shotIdxByDot.push(resolved);
+          runPrevShot = resolved;
         }
 
-        const curDot = dots[activeDotIdx];
-        const curPose = cloneShotCamSnapshot(sourceMode, worldId, curShotIdx);
-        if (!curPose) return null;
+        const prevShotIdx = shotIdxByDot[prevDotIdx];
+        const prevPose = cloneShotCamSnapshot(sourceMode, worldId, prevShotIdx);
+        if (!prevPose) return null;
 
-        const isCut = (camTransitionStyle === 'cut');
-        const dtSinceDot = Math.max(0, tSec - Number(curDot.time || 0));
-        const glideDur = 0.85;
-        let pose = curPose;
-        if (!isCut && allowGlide && dtSinceDot < glideDur) {
-          const prevPose = activeDotIdx > 0
-            ? cloneShotCamSnapshot(sourceMode, worldId, prevShotIdx)
-            : (fallbackPose || cloneShotCamSnapshot(sourceMode, worldId, fallbackShotIdx));
-          if (prevPose) {
-            const u = Math.max(0, Math.min(1, dtSinceDot / glideDur));
-            pose = isAshen
-              ? lerpAshenShotPose(prevPose, curPose, u)
-              : lerpRigPose(prevPose, curPose, u);
+        let pose = prevPose;
+        let reportDotIdx = prevDotIdx;
+        let reportShotIdx = prevShotIdx;
+
+        if (nextDotIdx < dots.length && allowGlide) {
+          const prevDot = dots[prevDotIdx];
+          const nextDot = dots[nextDotIdx];
+          const enterTr = normalizeCamDotTransition(nextDot?.transition, camTransitionStyle);
+          if (enterTr === 'smooth') {
+            const t0 = Number(prevDot?.time || 0);
+            const t1 = Number(nextDot?.time || t0);
+            const span = Math.max(1e-4, t1 - t0);
+            const u = Math.max(0, Math.min(1, (tSec - t0) / span));
+            const nextShotIdx = shotIdxByDot[nextDotIdx];
+            const nextPose = cloneShotCamSnapshot(sourceMode, worldId, nextShotIdx);
+            if (nextPose) {
+              pose = isAshen
+                ? lerpAshenShotPose(prevPose, nextPose, u)
+                : lerpRigPose(prevPose, nextPose, u);
+              if (u >= 0.5) {
+                reportDotIdx = nextDotIdx;
+                reportShotIdx = nextShotIdx;
+              }
+            }
           }
         }
-        const entry = bank[curShotIdx] || null;
+        const entry = bank[reportShotIdx] || null;
         return {
           pose,
-          shotIdx: curShotIdx,
-          shotName: entry ? entry.name : `Shot ${curShotIdx + 1}`,
+          shotIdx: reportShotIdx,
+          shotName: entry ? entry.name : `Shot ${reportShotIdx + 1}`,
           bankLen: bank.length,
-          dotIdx: activeDotIdx,
+          dotIdx: reportDotIdx,
           totalDots: dots.length
         };
       }
 
       function evaluateRawCamDotsRigAt(dots, tSec, camTransitionStyle, allowGlide = true) {
         if (!Array.isArray(dots) || !dots.length) return null;
-        let activeIdx = -1;
+        let prevIdx = -1;
         for (let i = 0; i < dots.length; i++) {
           const dt = Number(dots[i]?.time);
-          if (Number.isFinite(dt) && dt <= tSec + 1e-4) activeIdx = i;
+          if (Number.isFinite(dt) && dt <= tSec + 1e-4) prevIdx = i;
         }
-        if (activeIdx < 0) return null;
-        const cur = dots[activeIdx]?.cam;
-        if (!cur) return null;
-        const isCut = (camTransitionStyle === 'cut');
-        const dtSince = Math.max(0, tSec - Number(dots[activeIdx].time || 0));
-        const glideDur = 0.85;
-        if (!isCut && allowGlide && dtSince < glideDur && activeIdx > 0 && dots[activeIdx - 1]?.cam) {
-          return lerpRigPose(dots[activeIdx - 1].cam, cur, dtSince / glideDur);
+        if (prevIdx < 0) return null;
+        const prevCam = dots[prevIdx]?.cam;
+        if (!prevCam) return null;
+        const nextIdx = prevIdx + 1;
+        if (nextIdx < dots.length && allowGlide) {
+          const nextDot = dots[nextIdx];
+          const enterTr = normalizeCamDotTransition(nextDot?.transition, camTransitionStyle);
+          if (enterTr === 'smooth' && nextDot?.cam) {
+            const t0 = Number(dots[prevIdx]?.time || 0);
+            const t1 = Number(nextDot?.time || t0);
+            const span = Math.max(1e-4, t1 - t0);
+            const u = Math.max(0, Math.min(1, (tSec - t0) / span));
+            return lerpRigPose(prevCam, nextDot.cam, u);
+          }
         }
-        return { ...defaultCamRig(), ...cur };
+        return { ...defaultCamRig(), ...prevCam };
       }
 
       function renderStage3dClipToSlot(clip, tSec, nowMs, isOfflineStep, slotIdx, W, H, allowSmoothPrev = true) {
@@ -42827,7 +44767,7 @@ if __name__ == "__main__":
             effTransitionStyle,
             sd.shotIndex,
             sd.camSnapshot,
-            Boolean(timeline.isPlaying || isOfflineStep)
+            true
           );
         }
 
@@ -42930,7 +44870,7 @@ if __name__ == "__main__":
           const cDollyMul = Math.max(0, Math.min(2, Number(state.camDollySpeed ?? 100) / 100));
           const evalTime = (timeline.isPlaying || isOfflineStep) ? tSec : ((nowMs - bootTimeMs) / 1000);
 
-          const useThreePath = Boolean(sd.sourceMode === 'glb' || DEMO_SCENES[sd.worldId]?.type === 'three');
+          const useThreePath = Boolean(sd.sourceMode === 'glb' || DEMO_SCENES[sd.worldId]?.type === 'three' || (sd.worldId === 'cymatic_powder' && window.THREE));
           if (useThreePath) {
             if (!window.THREE || typeof renderThreeStage !== 'function') {
               return { ok: false, tex: null, w: W, h: H };
@@ -42950,9 +44890,14 @@ if __name__ == "__main__":
               if (targetPose && typeof applyAshenShot === 'function') {
                 applyAshenShot(targetPose, true);
               }
-            } else if (targetPose) {
-              Object.assign(currentCamRig, targetPose);
-              Object.assign(targetCamRig, targetPose);
+            } else {
+              if (sd.worldId === 'cymatic_powder' && typeof cymaticPowderState !== 'undefined' && !cymaticPowderState.built && typeof buildCymaticPowderScene === 'function') {
+                buildCymaticPowderScene();
+              }
+              if (targetPose) {
+                Object.assign(currentCamRig, targetPose);
+                Object.assign(targetCamRig, targetPose);
+              }
             }
             renderThreeStage(W, H, nowMs);
             const targetTex = texStage3dPool[slotIdx];
@@ -43036,16 +44981,24 @@ if __name__ == "__main__":
           if (window.__OSCIL_THREE_STATUS === 'failed' && (state.scene3dSource === 'glb' || state.demoScene === 'ashen_canopy')) {
             if (typeof handleThreeUnavailable === 'function') handleThreeUnavailable();
           }
-          if (state.scene3dSource === 'preset' && DEMO_SCENES[state.demoScene]?.type === 'shader') {
+          if (state.scene3dSource === 'preset' && (DEMO_SCENES[state.demoScene]?.type === 'shader' || (state.demoScene === 'cymatic_powder' && !window.THREE))) {
             const shStatus = sceneShaderStatus[state.demoScene];
             if (shStatus === 'idle') {
-              ensureSceneShaderReady(state.demoScene);
-              return;
+              if (isOfflineStep && typeof ensureSceneShaderReadySync === 'function') {
+                ensureSceneShaderReadySync(state.demoScene);
+              } else {
+                ensureSceneShaderReady(state.demoScene);
+                return;
+              }
             }
-            if (shStatus === 'compiling') {
-              return;
+            if (sceneShaderStatus[state.demoScene] === 'compiling') {
+              if (isOfflineStep && typeof ensureSceneShaderReadySync === 'function') {
+                ensureSceneShaderReadySync(state.demoScene);
+              } else {
+                return;
+              }
             }
-            if (state.demoScene === 'hollow_monoliths' && shStatus === 'error') {
+            if (state.demoScene === 'hollow_monoliths' && sceneShaderStatus[state.demoScene] === 'error') {
               console.error('[Oscil WebGL] Falling back to The Ashen Canopy because shader failed to compile:', state.demoScene);
               setDemoScene('ashen_canopy', false, false);
               syncAllUI();
@@ -43093,6 +45046,11 @@ if __name__ == "__main__":
           if (DEMO_SCENES[sd.worldId]?.type === 'three') {
             return Boolean(window.THREE && typeof ashenCanopyState !== 'undefined' && ashenCanopyState.built);
           }
+          if (sd.worldId === 'cymatic_powder') {
+            return window.THREE
+              ? Boolean(typeof cymaticPowderState !== 'undefined' && cymaticPowderState.built)
+              : (sceneShaderStatus.cymatic_powder === 'ready');
+          }
           return sceneShaderStatus[sd.worldId] === 'ready';
         };
         let occludedBelowTrack = -1;
@@ -43113,10 +45071,10 @@ if __name__ == "__main__":
           occludedBelowTrack < 0 &&
           (state.sourceMode === 'demo' || (wantMultiComposite && !timelineHasStage3d) || (!activeMediaClips.length && !hasAnyTrackTrans))
         );
-        const isThreePreset = Boolean(want3dStage && state.scene3dSource === 'preset' && DEMO_SCENES[state.demoScene]?.type === 'three');
+        const isThreePreset = Boolean(want3dStage && state.scene3dSource === 'preset' && (DEMO_SCENES[state.demoScene]?.type === 'three' || (state.demoScene === 'cymatic_powder' && window.THREE)));
         const useThreeStage = Boolean(want3dStage && (state.scene3dSource === 'glb' || isThreePreset) && typeof renderThreeStage === 'function' && window.THREE);
 
-        if (want3dStage && !window.THREE && (state.scene3dSource === 'glb' || isThreePreset)) {
+        if (want3dStage && !window.THREE && (state.scene3dSource === 'glb' || (state.scene3dSource === 'preset' && DEMO_SCENES[state.demoScene]?.type === 'three'))) {
           if (window.__OSCIL_THREE_STATUS !== 'loading') {
             if (typeof handleThreeUnavailable === 'function') handleThreeUnavailable();
           } else if (state.sourceMode === 'demo') {
@@ -43125,8 +45083,10 @@ if __name__ == "__main__":
         }
 
         if (useThreeStage) {
-          if (isThreePreset && typeof ashenCanopyState !== 'undefined' && !ashenCanopyState.built && typeof buildAshenCanopyScene === 'function') {
+          if (isThreePreset && state.demoScene === 'ashen_canopy' && typeof ashenCanopyState !== 'undefined' && !ashenCanopyState.built && typeof buildAshenCanopyScene === 'function') {
             buildAshenCanopyScene();
+          } else if (isThreePreset && state.demoScene === 'cymatic_powder' && typeof cymaticPowderState !== 'undefined' && !cymaticPowderState.built && typeof buildCymaticPowderScene === 'function') {
+            buildCymaticPowderScene();
           }
           // Dedicated Three.js Stage (GLB or built-in procedural 3D preset)
           renderThreeStage(W, H, nowMs);
@@ -43141,20 +45101,21 @@ if __name__ == "__main__":
           needsUpload = (lastUploadedSrcEl !== blackCanvas || srcTexDirty);
         } else if (
           want3dStage &&
-          DEMO_SCENES[state.demoScene]?.type === 'shader' &&
+          (DEMO_SCENES[state.demoScene]?.type === 'shader' || (state.demoScene === 'cymatic_powder' && !window.THREE)) &&
           ((state.demoScene === 'hollow_monoliths' && progSceneHollowMonoliths) ||
            (state.demoScene === 'crystal_bicone' && progScenePrismCrystal) ||
            (state.demoScene === 'aurora_veil' && progSceneAuroraVeil) ||
            (state.demoScene === 'event_horizon' && progSceneEventHorizonBg && progSceneEventHorizonPts) ||
-           (state.demoScene === 'bioluminescent_abyss' && progSceneAbyssBg && progSceneAbyssPts))
+           (state.demoScene === 'bioluminescent_abyss' && progSceneAbyssBg && progSceneAbyssPts) ||
+           (state.demoScene === 'cymatic_powder' && progCymaticSim && progSceneCymaticPowder))
         ) {
           useShaderScene = true;
           // Reduced internal size for fast 60fps preview; full export resolution while recording
           let targetW = W;
           let targetH = H;
-          if (!isRecording) {
+          if (!isRecording && !isOfflineStep) {
             const maxDim = Math.max(W, H);
-            const cap = (state.demoScene === 'event_horizon' || state.demoScene === 'bioluminescent_abyss') ? 1280 : 768;
+            const cap = (state.demoScene === 'cymatic_powder') ? 1920 : ((state.demoScene === 'event_horizon' || state.demoScene === 'bioluminescent_abyss') ? 1280 : 768);
             const previewScale = Math.min(1, cap / Math.max(1, maxDim));
             targetW = Math.max(64, Math.round(W * previewScale));
             targetH = Math.max(64, Math.round(H * previewScale));
@@ -43549,6 +45510,12 @@ if __name__ == "__main__":
             if (uAttr.abyssProps > 0) gl.disableVertexAttribArray(uAttr.abyssProps);
             gl.disable(gl.BLEND);
 
+            srcW = sceneW;
+            srcH = sceneH;
+            srcTexDirty = false;
+          } else if (state.demoScene === 'cymatic_powder' && progCymaticSim && progSceneCymaticPowder) {
+            const cymEvalT = (timeline.isPlaying || isOfflineStep) ? timeline.currentTime : liveElapsed;
+            renderCymaticPowderGlPass(nowMs, cymEvalT, speedMul, orbitMul, Boolean(isOfflineStep));
             srcW = sceneW;
             srcH = sceneH;
             srcTexDirty = false;
@@ -47157,6 +49124,505 @@ if __name__ == "__main__":
         }
       }
 
+      // =======================================================================
+      // 7TH 3D STAGE (THREE.JS ENGINE): CYMATIC POWDER v3
+      // 512x512 Ping-Pong Relief Heightfield + Oversized 320x320 Displaced Mesh
+      // =======================================================================
+      const cymaticPowderState = {
+        built: false,
+        warmed: false,
+        lastSeed: -1,
+        lastClock: null,
+        readIdx: 0,
+        useHalfFloat: false,
+        rootGroup: null,
+        simScene: null,
+        simCamera: null,
+        simQuadGeo: null,
+        simMat: null,
+        simQuad: null,
+        rtA: null,
+        rtB: null,
+        plateGeo: null,
+        plateMat: null,
+        plateMesh: null
+      };
+
+      const VS_THREE_CYMATIC_QUAD = `
+        precision highp float;
+        attribute vec3 position;
+        attribute vec2 uv;
+        varying vec2 v_uv;
+        void main() {
+          v_uv = uv;
+          gl_Position = vec4(position.xy, 0.0, 1.0);
+        }
+      `;
+
+      function disposeCymaticPowderScene() {
+        const THREE = window.THREE;
+        if (cymaticPowderState.rootGroup && threeRoot && cymaticPowderState.rootGroup.parent === threeRoot) {
+          threeRoot.remove(cymaticPowderState.rootGroup);
+        }
+        try { cymaticPowderState.rtA?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtB?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtVelA?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtVelB?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.simQuadGeo?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.velMat?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.simMat?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.bgGeo?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.bgMat?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.beadGeo?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.ptsSolidMat?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.ptsBokehMat?.dispose?.(); } catch (_) {}
+
+        cymaticPowderState.rootGroup = null;
+        cymaticPowderState.simScene = null;
+        cymaticPowderState.velScene = null;
+        cymaticPowderState.simCamera = null;
+        cymaticPowderState.simQuadGeo = null;
+        cymaticPowderState.velMat = null;
+        cymaticPowderState.simMat = null;
+        cymaticPowderState.velQuad = null;
+        cymaticPowderState.simQuad = null;
+        cymaticPowderState.rtA = null;
+        cymaticPowderState.rtB = null;
+        cymaticPowderState.rtVelA = null;
+        cymaticPowderState.rtVelB = null;
+        cymaticPowderState.bgGeo = null;
+        cymaticPowderState.bgMat = null;
+        cymaticPowderState.bgMesh = null;
+        cymaticPowderState.beadGeo = null;
+        cymaticPowderState.ptsSolidMat = null;
+        cymaticPowderState.ptsBokehMat = null;
+        cymaticPowderState.ptsSolidMesh = null;
+        cymaticPowderState.ptsBokehMesh = null;
+        cymaticPowderState.gridN = 0;
+        cymaticPowderState.built = false;
+        cymaticPowderState.warmed = false;
+        cymaticPowderState.readIdx = 0;
+        cymaticPowderState.lastClock = null;
+        cymaticPowderState.lastMode = null;
+        cymaticPowderState.swarmFlowClock = 0;
+
+        if (threeCamera) {
+          threeCamera.fov = 45;
+          threeCamera.near = 0.1;
+          threeCamera.far = 250;
+          threeCamera.updateProjectionMatrix();
+        }
+        if (threeScene && THREE) {
+          threeScene.background = new THREE.Color(0x3a4658);
+          threeScene.fog = new THREE.FogExp2(0x3a4658, 0.031);
+        }
+        if (threeViewportGrid) threeViewportGrid.visible = true;
+        if (threeUpdateFn === updateCymaticPowder) threeUpdateFn = null;
+      }
+
+      function rebuildThreeCymaticDensityBuffers(N) {
+        const THREE = window.THREE;
+        if (!THREE || !cymaticPowderState.built) return;
+        if (cymaticPowderState.gridN === N && cymaticPowderState.rtA && cymaticPowderState.rtVelA && cymaticPowderState.beadGeo) return;
+        try { cymaticPowderState.rtA?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtB?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtVelA?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.rtVelB?.dispose?.(); } catch (_) {}
+        try { cymaticPowderState.beadGeo?.dispose?.(); } catch (_) {}
+
+        const rtOpts = {
+          type: cymaticPowderState.rtType || THREE.UnsignedByteType,
+          minFilter: THREE.NearestFilter,
+          magFilter: THREE.NearestFilter,
+          format: THREE.RGBAFormat,
+          depthBuffer: false,
+          stencilBuffer: false,
+          wrapS: THREE.ClampToEdgeWrapping,
+          wrapT: THREE.ClampToEdgeWrapping
+        };
+        cymaticPowderState.rtA = new THREE.WebGLRenderTarget(N, N, rtOpts);
+        cymaticPowderState.rtB = new THREE.WebGLRenderTarget(N, N, rtOpts);
+        cymaticPowderState.rtVelA = new THREE.WebGLRenderTarget(N, N, rtOpts);
+        cymaticPowderState.rtVelB = new THREE.WebGLRenderTarget(N, N, rtOpts);
+
+        const count = N * N;
+        const zeros = new Float32Array(count * 3);
+        const beadUvs = new Float32Array(count * 2);
+        let ptr = 0;
+        for (let y = 0; y < N; y++) {
+          const v = (y + 0.5) / N;
+          for (let x = 0; x < N; x++) {
+            beadUvs[ptr++] = (x + 0.5) / N;
+            beadUvs[ptr++] = v;
+          }
+        }
+        const beadGeo = new THREE.BufferGeometry();
+        beadGeo.setAttribute('position', new THREE.BufferAttribute(zeros, 3));
+        beadGeo.setAttribute('a_beadUv', new THREE.BufferAttribute(beadUvs, 2));
+        cymaticPowderState.beadGeo = beadGeo;
+        if (cymaticPowderState.ptsSolidMesh) cymaticPowderState.ptsSolidMesh.geometry = beadGeo;
+        if (cymaticPowderState.ptsBokehMesh) cymaticPowderState.ptsBokehMesh.geometry = beadGeo;
+        cymaticPowderState.gridN = N;
+        cymaticPowderState.readIdx = 0;
+        cymaticPowderState.warmed = false;
+      }
+
+      function buildCymaticPowderScene() {
+        const THREE = window.THREE;
+        if (!THREE || !initThreeStage()) return false;
+        disposeAshenCanopyScene();
+        disposeCymaticPowderScene();
+        clearThreeRoot();
+        if (threeViewportGrid) threeViewportGrid.visible = false;
+
+        let rtType = THREE.UnsignedByteType;
+        let packed8 = true;
+        try {
+          const caps = threeRenderer.capabilities;
+          const glThree = threeRenderer.getContext();
+          const hasFloat = caps.isWebGL2
+            ? Boolean(glThree.getExtension('EXT_color_buffer_float'))
+            : Boolean(glThree.getExtension('OES_texture_float'));
+          const hasHalf = caps.isWebGL2
+            ? Boolean(glThree.getExtension('EXT_color_buffer_half_float') || glThree.getExtension('EXT_color_buffer_float'))
+            : Boolean(glThree.getExtension('OES_texture_half_float'));
+          if (hasFloat && THREE.FloatType !== undefined) {
+            rtType = THREE.FloatType;
+            packed8 = false;
+          } else if (hasHalf && THREE.HalfFloatType !== undefined) {
+            rtType = THREE.HalfFloatType;
+            packed8 = false;
+          }
+          const ptR = glThree.getParameter(glThree.ALIASED_POINT_SIZE_RANGE);
+          cymaticPowderState.maxPointSize = Math.min(56.0, (ptR && ptR[1]) ? ptR[1] : 56.0);
+        } catch (_) {
+          rtType = THREE.UnsignedByteType;
+          packed8 = true;
+          cymaticPowderState.maxPointSize = 56.0;
+        }
+        cymaticPowderState.rtType = rtType;
+        cymaticPowderState.packed8 = packed8;
+
+        const initN = resolveCymaticBeadGridSize();
+        cymaticPowderState.simCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+        cymaticPowderState.simQuadGeo = new THREE.PlaneGeometry(2, 2);
+
+        const makeSimUniforms = (isVel) => ({
+          u_prevPosTex: { value: null },
+          ...(isVel ? { u_prevVelTex: { value: null }, u_dt: { value: 1 / 60 } } : { u_velTex: { value: null } }),
+          u_gridN: { value: initN },
+          u_time: { value: 0 },
+          u_flowTime: { value: 0 },
+          u_seed: { value: 0.1 },
+          u_mode: { value: 0.0 },
+          u_sub: { value: 0 },
+          u_lowMid: { value: 0 },
+          u_mid: { value: 0 },
+          u_highMid: { value: 0 },
+          u_high: { value: 0 },
+          u_hiFlux: { value: 0 },
+          u_kickPunch: { value: 0 },
+          u_shockAge: { value: 9.0 },
+          u_centroid: { value: 0.35 },
+          u_freqDrive: { value: 0.82 },
+          u_reset: { value: 1.0 },
+          u_packed8: { value: packed8 ? 1.0 : 0.0 }
+        });
+
+        cymaticPowderState.velScene = new THREE.Scene();
+        cymaticPowderState.velMat = new THREE.RawShaderMaterial({
+          vertexShader: VS_THREE_CYMATIC_QUAD,
+          fragmentShader: FS_CYMATIC_VEL,
+          depthTest: false,
+          depthWrite: false,
+          uniforms: makeSimUniforms(true)
+        });
+        cymaticPowderState.velQuad = new THREE.Mesh(cymaticPowderState.simQuadGeo, cymaticPowderState.velMat);
+        cymaticPowderState.velScene.add(cymaticPowderState.velQuad);
+
+        cymaticPowderState.simScene = new THREE.Scene();
+        cymaticPowderState.simMat = new THREE.RawShaderMaterial({
+          vertexShader: VS_THREE_CYMATIC_QUAD,
+          fragmentShader: FS_CYMATIC_SIM,
+          depthTest: false,
+          depthWrite: false,
+          uniforms: makeSimUniforms(false)
+        });
+        cymaticPowderState.simQuad = new THREE.Mesh(cymaticPowderState.simQuadGeo, cymaticPowderState.simMat);
+        cymaticPowderState.simScene.add(cymaticPowderState.simQuad);
+
+        const root = new THREE.Group();
+        const bgGeo = new THREE.PlaneGeometry(2, 2);
+        const bgMat = new THREE.RawShaderMaterial({
+          vertexShader: VS_THREE_CYMATIC_QUAD,
+          fragmentShader: FS_CYMATIC_BEADS_BG,
+          depthTest: false,
+          depthWrite: false,
+          uniforms: {
+            u_res: { value: new THREE.Vector2(1280, 720) },
+            u_time: { value: 0 },
+            u_flowTime: { value: 0 },
+            u_seed: { value: 0.1 },
+            u_mode: { value: 0.0 },
+            u_camPos: { value: new THREE.Vector3(0, 2.5, 0.2) },
+            u_camRight: { value: new THREE.Vector3(1, 0, 0) },
+            u_camUp: { value: new THREE.Vector3(0, 0, -1) },
+            u_camFwd: { value: new THREE.Vector3(0, -1, 0) },
+            u_tanHalfFov: { value: Math.tan((38 * Math.PI) / 360) },
+            u_beadColor: { value: new THREE.Color(state.cymaticPowderColor || '#eaeef2') },
+            u_plateColor: { value: new THREE.Color(state.cymaticPlateTint || '#14181e') },
+            u_lightAngle: { value: (42 * Math.PI) / 180 },
+            u_lightRelief: { value: 0.78 },
+            u_bokeh: { value: 0.55 },
+            u_glow: { value: 0.10 },
+            u_centroid: { value: 0.35 },
+            u_sub: { value: 0 },
+            u_lowMid: { value: 0 },
+            u_highMid: { value: 0 },
+            u_high: { value: 0 },
+            u_freqDrive: { value: 0.82 }
+          }
+        });
+        const bgMesh = new THREE.Mesh(bgGeo, bgMat);
+        bgMesh.frustumCulled = false;
+        bgMesh.renderOrder = 0;
+        root.add(bgMesh);
+
+        const makePtsUniforms = (passVal) => ({
+          u_beadTex: { value: null },
+          u_gridN: { value: initN },
+          u_res: { value: new THREE.Vector2(1280, 720) },
+          u_camPos: { value: new THREE.Vector3(0, 2.5, 0.2) },
+          u_camRight: { value: new THREE.Vector3(1, 0, 0) },
+          u_camUp: { value: new THREE.Vector3(0, 0, -1) },
+          u_camFwd: { value: new THREE.Vector3(0, -1, 0) },
+          u_tanHalfFov: { value: Math.tan((38 * Math.PI) / 360) },
+          u_focusDist: { value: 2.0 },
+          u_mode: { value: 0.0 },
+          u_bokeh: { value: 0.55 },
+          u_maxPointSize: { value: cymaticPowderState.maxPointSize || 56.0 },
+          u_renderPass: { value: passVal },
+          u_packed8: { value: packed8 ? 1.0 : 0.0 },
+          u_beadColor: { value: new THREE.Color(state.cymaticPowderColor || '#eaeef2') },
+          u_plateColor: { value: new THREE.Color(state.cymaticPlateTint || '#14181e') },
+          u_finish: { value: 0.28 },
+          u_glow: { value: 0.10 },
+          u_lightAngle: { value: (42 * Math.PI) / 180 },
+          u_lightRelief: { value: 0.78 },
+          u_hiFast: { value: 0.0 },
+          u_hiFlux: { value: 0.0 },
+          u_kickPunch: { value: 0.0 }
+        });
+
+        const placeholderGeo = new THREE.BufferGeometry();
+        const ptsSolidMat = new THREE.RawShaderMaterial({
+          vertexShader: VS_CYMATIC_BEADS_PTS,
+          fragmentShader: FS_CYMATIC_BEADS_PTS,
+          depthTest: true,
+          depthWrite: true,
+          transparent: false,
+          uniforms: makePtsUniforms(0.0)
+        });
+        const ptsSolidMesh = new THREE.Points(placeholderGeo, ptsSolidMat);
+        ptsSolidMesh.frustumCulled = false;
+        ptsSolidMesh.renderOrder = 1;
+        root.add(ptsSolidMesh);
+
+        const ptsBokehMat = new THREE.RawShaderMaterial({
+          vertexShader: VS_CYMATIC_BEADS_PTS,
+          fragmentShader: FS_CYMATIC_BEADS_PTS,
+          depthTest: true,
+          depthWrite: false,
+          transparent: true,
+          blending: THREE.NormalBlending,
+          uniforms: makePtsUniforms(1.0)
+        });
+        const ptsBokehMesh = new THREE.Points(placeholderGeo, ptsBokehMat);
+        ptsBokehMesh.frustumCulled = false;
+        ptsBokehMesh.renderOrder = 2;
+        root.add(ptsBokehMesh);
+
+        cymaticPowderState.rootGroup = root;
+        cymaticPowderState.bgGeo = bgGeo;
+        cymaticPowderState.bgMat = bgMat;
+        cymaticPowderState.bgMesh = bgMesh;
+        cymaticPowderState.beadGeo = placeholderGeo;
+        cymaticPowderState.ptsSolidMat = ptsSolidMat;
+        cymaticPowderState.ptsBokehMat = ptsBokehMat;
+        cymaticPowderState.ptsSolidMesh = ptsSolidMesh;
+        cymaticPowderState.ptsBokehMesh = ptsBokehMesh;
+        cymaticPowderState.built = true;
+        cymaticPowderState.gridN = 0;
+        rebuildThreeCymaticDensityBuffers(initN);
+        cymaticPowderState.warmed = false;
+        cymaticPowderState.lastSeed = -1;
+        cymaticPowderState.lastMode = null;
+        cymaticPowderState.swarmFlowClock = 0;
+        threeRoot.add(root);
+
+        threeScene.background = new THREE.Color(0x050709);
+        threeScene.fog = null;
+        threeCamera.fov = 38;
+        threeCamera.near = 0.05;
+        threeCamera.far = 40;
+        threeCamera.updateProjectionMatrix();
+        threeUpdateFn = updateCymaticPowder;
+        return true;
+      }
+
+      function updateCymaticPowder(clockSec, audio, dtOverride) {
+        const THREE = window.THREE;
+        if (!THREE || !cymaticPowderState.built || !threeRenderer) return;
+        const targetN = resolveCymaticBeadGridSize();
+        if (cymaticPowderState.gridN !== targetN) {
+          rebuildThreeCymaticDensityBuffers(targetN);
+        }
+        const seedNorm = ((state.demoSceneSeed || 1) % 997) / 997;
+        const modeVal = state.cymaticMode === 'swarm' ? 1.0 : 0.0;
+        const freqDrive = Math.max(0, Math.min(1, Number(state.cymaticFreqDrive ?? 82) / 100));
+        const finish = Math.max(0, Math.min(1, Number(state.cymaticBeadFinish ?? 28) / 100));
+        const bokeh = Math.max(0, Math.min(1, Number(state.cymaticBokeh ?? (modeVal > 0.5 ? 76 : 55)) / 100));
+        const glow = Math.max(0, Math.min(1, Number(state.cymaticGlow ?? 10) / 100));
+        const lightAngleRad = ((Number(state.cymaticLightAngle ?? 42) || 0) * Math.PI) / 180;
+        const lightRelief = Math.max(0, Math.min(1, Number(state.cymaticLightRelief ?? 78) / 100));
+        const orbitMul = Math.max(0, Math.min(2, Number(state.camOrbitSpeed ?? 100) / 100));
+        const speedMul = Math.max(0.15, Number(state.threeSpeed ?? 100) / 100);
+        const fixedDt = 1 / 60;
+
+        const jumped = (cymaticPowderState.lastClock !== null && Math.abs(clockSec - cymaticPowderState.lastClock) > 0.35);
+        const seedChanged = (cymaticPowderState.lastSeed !== state.demoSceneSeed);
+        const modeChanged = (cymaticPowderState.lastMode !== state.cymaticMode);
+        const needWarmup = (!cymaticPowderState.warmed || jumped || seedChanged || modeChanged);
+        cymaticPowderState.lastClock = clockSec;
+        cymaticPowderState.lastSeed = state.demoSceneSeed;
+        cymaticPowderState.lastMode = state.cymaticMode;
+
+        if (needWarmup) {
+          resetCymaticFastEnvelopes(true);
+          cymaticPowderState.swarmFlowClock = clockSec * 0.15;
+        }
+        const bands = getCymaticEffectiveBands(true, fixedDt);
+        const energyNorm = Math.min(1.2, bands.sub * 0.45 + bands.mid * 0.40 + bands.high * 0.35 + bands.kickPunch * 0.45);
+        const flowRate = (0.15 + 0.95 * Math.min(1.0, energyNorm)) * speedMul;
+
+        const syncSimU = (u, tVal, fClock, isReset) => {
+          u.u_gridN.value = cymaticPowderState.gridN;
+          u.u_time.value = tVal;
+          u.u_flowTime.value = fClock;
+          u.u_seed.value = seedNorm;
+          u.u_mode.value = modeVal;
+          u.u_sub.value = bands.sub;
+          u.u_lowMid.value = bands.lowMid;
+          u.u_mid.value = bands.mid;
+          u.u_highMid.value = bands.highMid;
+          u.u_high.value = bands.high;
+          u.u_hiFlux.value = bands.hiFlux;
+          u.u_kickPunch.value = bands.kickPunch;
+          u.u_shockAge.value = bands.shockAge;
+          u.u_centroid.value = bands.centroid;
+          u.u_freqDrive.value = freqDrive;
+          u.u_reset.value = isReset ? 1.0 : 0.0;
+        };
+
+        const prevTarget = threeRenderer.getRenderTarget();
+        const stepSim = (tVal, fClock, isReset) => {
+          const readPos = cymaticPowderState.readIdx === 0 ? cymaticPowderState.rtA : cymaticPowderState.rtB;
+          const writePos = cymaticPowderState.readIdx === 0 ? cymaticPowderState.rtB : cymaticPowderState.rtA;
+          const readVel = cymaticPowderState.readIdx === 0 ? cymaticPowderState.rtVelA : cymaticPowderState.rtVelB;
+          const writeVel = cymaticPowderState.readIdx === 0 ? cymaticPowderState.rtVelB : cymaticPowderState.rtVelA;
+
+          const vu = cymaticPowderState.velMat.uniforms;
+          vu.u_prevPosTex.value = readPos.texture;
+          vu.u_prevVelTex.value = readVel.texture;
+          vu.u_dt.value = fixedDt;
+          syncSimU(vu, tVal, fClock, isReset);
+          threeRenderer.setRenderTarget(writeVel);
+          threeRenderer.render(cymaticPowderState.velScene, cymaticPowderState.simCamera);
+
+          const su = cymaticPowderState.simMat.uniforms;
+          su.u_prevPosTex.value = readPos.texture;
+          su.u_velTex.value = writeVel.texture;
+          syncSimU(su, tVal, fClock, isReset);
+          threeRenderer.setRenderTarget(writePos);
+          threeRenderer.render(cymaticPowderState.simScene, cymaticPowderState.simCamera);
+
+          cymaticPowderState.readIdx = 1 - cymaticPowderState.readIdx;
+        };
+
+        if (needWarmup) {
+          const warmSteps = 46;
+          const baseFlow = cymaticPowderState.swarmFlowClock;
+          stepSim(Math.max(0, clockSec - warmSteps * fixedDt), baseFlow, true);
+          for (let w = warmSteps - 1; w >= 0; w--) {
+            stepSim(Math.max(0, clockSec - w * fixedDt), baseFlow, false);
+          }
+          cymaticPowderState.warmed = true;
+        } else {
+          cymaticPowderState.swarmFlowClock += fixedDt * flowRate;
+          stepSim(clockSec, cymaticPowderState.swarmFlowClock, false);
+          stepSim(clockSec + 0.008, cymaticPowderState.swarmFlowClock, false);
+        }
+        threeRenderer.setRenderTarget(prevTarget);
+
+        const curTex = (cymaticPowderState.readIdx === 0 ? cymaticPowderState.rtA : cymaticPowderState.rtB).texture;
+        const cam = computeCymaticCameraBasis(clockSec, orbitMul, true);
+        const rw = threeRenderer.domElement ? threeRenderer.domElement.width : 1280;
+        const rh = threeRenderer.domElement ? threeRenderer.domElement.height : 720;
+
+        const bu = cymaticPowderState.bgMat.uniforms;
+        bu.u_res.value.set(rw, rh);
+        bu.u_time.value = clockSec;
+        bu.u_flowTime.value = cymaticPowderState.swarmFlowClock;
+        bu.u_seed.value = seedNorm;
+        bu.u_mode.value = modeVal;
+        bu.u_camPos.value.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+        bu.u_camRight.value.set(cam.right[0], cam.right[1], cam.right[2]);
+        bu.u_camUp.value.set(cam.up[0], cam.up[1], cam.up[2]);
+        bu.u_camFwd.value.set(cam.fwd[0], cam.fwd[1], cam.fwd[2]);
+        bu.u_tanHalfFov.value = cam.tanHalfFov;
+        bu.u_beadColor.value.set(state.cymaticPowderColor || '#eaeef2');
+        bu.u_plateColor.value.set(state.cymaticPlateTint || '#14181e');
+        bu.u_lightAngle.value = lightAngleRad;
+        bu.u_lightRelief.value = lightRelief;
+        bu.u_bokeh.value = bokeh;
+        bu.u_glow.value = glow;
+        bu.u_centroid.value = bands.centroid;
+        bu.u_sub.value = bands.sub;
+        bu.u_lowMid.value = bands.lowMid;
+        bu.u_highMid.value = bands.highMid;
+        bu.u_high.value = bands.high;
+        bu.u_freqDrive.value = freqDrive;
+
+        const syncPts = (mat) => {
+          const u = mat.uniforms;
+          u.u_beadTex.value = curTex;
+          u.u_gridN.value = cymaticPowderState.gridN;
+          u.u_res.value.set(rw, rh);
+          u.u_camPos.value.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+          u.u_camRight.value.set(cam.right[0], cam.right[1], cam.right[2]);
+          u.u_camUp.value.set(cam.up[0], cam.up[1], cam.up[2]);
+          u.u_camFwd.value.set(cam.fwd[0], cam.fwd[1], cam.fwd[2]);
+          u.u_tanHalfFov.value = cam.tanHalfFov;
+          u.u_focusDist.value = cam.focusDist || cam.dist || 2.0;
+          u.u_mode.value = modeVal;
+          u.u_bokeh.value = bokeh;
+          u.u_beadColor.value.set(state.cymaticPowderColor || '#eaeef2');
+          u.u_plateColor.value.set(state.cymaticPlateTint || '#14181e');
+          u.u_finish.value = finish;
+          u.u_glow.value = glow;
+          u.u_lightAngle.value = lightAngleRad;
+          u.u_lightRelief.value = lightRelief;
+          u.u_hiFast.value = bands.hiFast;
+          u.u_hiFlux.value = bands.hiFlux;
+          u.u_kickPunch.value = bands.kickPunch;
+        };
+        syncPts(cymaticPowderState.ptsSolidMat);
+        syncPts(cymaticPowderState.ptsBokehMat);
+        if (cymaticPowderState.ptsBokehMesh) {
+          cymaticPowderState.ptsBokehMesh.visible = bokeh > 0.01;
+        }
+      }
+
       function updateAshenCanopy(clockSec, audio, dtOverride) {
         const THREE = window.THREE;
         if (!THREE || !ashenCanopyState.built || !threeScene) return;
@@ -47493,8 +49959,8 @@ if __name__ == "__main__":
       function applyStageEnvironment() {
         const THREE = window.THREE;
         if (!THREE) return;
-        if (state.scene3dSource === 'preset' && state.demoScene === 'ashen_canopy') {
-          if (ashenCanopyState.built) updateAshenCanopyThemeAndFog();
+        if (state.scene3dSource === 'preset' && (state.demoScene === 'ashen_canopy' || state.demoScene === 'cymatic_powder')) {
+          if (state.demoScene === 'ashen_canopy' && ashenCanopyState.built) updateAshenCanopyThemeAndFog();
           return;
         }
         if (state.scene3dSource !== 'glb' && !threeRenderer) return;
@@ -47850,6 +50316,14 @@ if __name__ == "__main__":
           { id: 'ab_silhouettes', name: 'Distant Overcast Silhouettes', rig: { azimuth: -2.42, elevation: 0.08, distance: 9.2, roll: -0.05, targetX: -0.95, targetY: 0.55, targetZ: 0, keyAzimuth: -0.6, keyElevation: 0.45, keyColor: '#e2e8f0', rimColor: '#64748b' } },
           { id: 'ab_overhead_sweep', name: 'Overhead Diagonal Sweep', rig: { azimuth: 2.28, elevation: 0.78, distance: 6.0, roll: -0.34, targetX: 1.05, targetY: 0.92, targetZ: 0, keyAzimuth: 1.2, keyElevation: 0.78, keyColor: '#fef3c7', rimColor: '#94a3b8' } }
         ],
+        cymatic_powder: [
+          { id: 'cym_zenith',     name: 'Zenith Mandala',      rig: { azimuth: 0.0,   elevation: 1.50, distance: 3.55, roll: 0.0,   targetX: 0.0,   targetY: 0.03, targetZ: 0.0,   keyAzimuth: 0.72, keyElevation: 0.42, keyColor: '#fff9f0', rimColor: '#cdebe2' } },
+          { id: 'cym_closeup',    name: 'Macro Edge Close-Up', rig: { azimuth: 0.52,  elevation: 0.56, distance: 1.44, roll: -0.04, targetX: 0.30,  targetY: 0.04, targetZ: 0.16,  keyAzimuth: 0.90, keyElevation: 0.36, keyColor: '#fff9f0', rimColor: '#eaeef2' } },
+          { id: 'cym_low_side',   name: 'Low Side Skim',       rig: { azimuth: 0.44,  elevation: 0.28, distance: 1.88, roll: 0.0,   targetX: 0.0,   targetY: 0.07, targetZ: 0.0,   keyAzimuth: 1.15, keyElevation: 0.32, keyColor: '#fff9f0', rimColor: '#c4f0f5' } },
+          { id: 'cym_dutch_side', name: 'Dutch Macro Sweep',   rig: { azimuth: -0.68, elevation: 0.42, distance: 1.68, roll: 0.16,  targetX: -0.14, targetY: 0.08, targetZ: 0.06,  keyAzimuth: -0.58, keyElevation: 0.38, keyColor: '#fff9f0', rimColor: '#d0b0ff' } },
+          { id: 'cym_orbit_34',   name: '3/4 Studio Orbit',    rig: { azimuth: 0.86,  elevation: 0.78, distance: 2.35, roll: -0.03, targetX: 0.0,   targetY: 0.05, targetZ: 0.0,   keyAzimuth: 1.40, keyElevation: 0.44, keyColor: '#fff9f0', rimColor: '#e6b85c' } },
+          { id: 'cym_swarm_fly',  name: 'Swarm Fly-Through',   rig: { azimuth: 2.18,  elevation: 0.26, distance: 2.55, roll: 0.08,  targetX: 0.0,   targetY: 0.08, targetZ: 0.0,   keyAzimuth: 2.20, keyElevation: 0.40, keyColor: '#fff9f0', rimColor: '#cdebe2' } }
+        ],
         glb: [
           { id: 'glb_hero_wide', name: 'Hero 3/4 Establishing', rig: { azimuth: 0.78, elevation: 0.28, distance: 5.6, roll: -0.05, targetX: 0, targetY: 0.05, targetZ: 0, keyAzimuth: 1.1, keyElevation: 0.72, keyColor: '#fff4e6', rimColor: '#38bdf8' } },
           { id: 'glb_low_titan', name: 'Low Heroic Up-Angle', rig: { azimuth: -0.62, elevation: -0.45, distance: 3.8, roll: 0.12, targetX: 0, targetY: 0.28, targetZ: 0, keyAzimuth: 2.2, keyElevation: 0.55, keyColor: '#fef3c7', rimColor: '#a855f7' } },
@@ -48172,6 +50646,7 @@ if __name__ == "__main__":
         // Smooth glide vs hard cut interpolation handled by stepCamRig(nowMs) in renderFrame
 
         const isAshenPreset = Boolean(state.scene3dSource === 'preset' && state.demoScene === 'ashen_canopy' && ashenCanopyState.built);
+        const isCymaticPreset = Boolean(state.scene3dSource === 'preset' && state.demoScene === 'cymatic_powder' && cymaticPowderState.built);
         if (isAshenPreset) {
           const s = ensureAshenScratch(THREE);
           const cur = ashenCanopyState.camShot;
@@ -48282,6 +50757,15 @@ if __name__ == "__main__":
             s.basisMat.makeBasis(s.camR, s.camU, s.camNegF);
             threeCamera.quaternion.setFromRotationMatrix(s.basisMat);
           }
+        } else if (isCymaticPreset) {
+          const cam = computeCymaticCameraBasis(threeAnimClock, orbitMul, true);
+          if (Math.abs(threeCamera.fov - cam.fovDeg) > 0.02) {
+            threeCamera.fov = cam.fovDeg;
+            threeCamera.updateProjectionMatrix();
+          }
+          threeCamera.position.set(cam.pos[0], cam.pos[1], cam.pos[2]);
+          threeCamera.up.set(cam.up[0], cam.up[1], cam.up[2]);
+          threeCamera.lookAt(cam.target[0], cam.target[1], cam.target[2]);
         } else {
           const orbitOffset = state.threeAutoOrbit ? threeOrbitClock * 0.22 : 0;
           const shakeAmt = hasDots ? 0 : Math.max(0, Math.min(1, Number(state.camBeatShake || 0) / 100));
@@ -48321,7 +50805,7 @@ if __name__ == "__main__":
 
         const scaleMul = Math.max(0.1, Number(state.threeScale ?? 100) / 100);
         if (threeRoot) {
-          threeRoot.scale.setScalar(isAshenPreset ? 1 : scaleMul);
+          threeRoot.scale.setScalar((isAshenPreset || isCymaticPreset) ? 1 : scaleMul);
         }
         if (studioStageState.mistEntries.length > 0) {
           studioStageState.mistEntries.forEach((entry) => {
@@ -48357,20 +50841,54 @@ if __name__ == "__main__":
       }
 
       // ---------------- CAM ANGLES Timeline Dots & Beat-Drop Analyzer ----------------
+      function getCamDotShotName(dot, dotIdx) {
+        const srcMode = state.scene3dSource === 'glb' ? 'glb' : 'builtin';
+        const bank = typeof getWorldShotBank === 'function' ? getWorldShotBank(srcMode, state.demoScene) : [];
+        if (Array.isArray(bank) && bank.length) {
+          const idx = Number.isFinite(Number(dot?.shotIdx))
+            ? (Math.round(Number(dot.shotIdx)) % bank.length + bank.length) % bank.length
+            : (dotIdx % bank.length);
+          if (bank[idx]?.name) return bank[idx].name;
+        }
+        return `Shot ${(Number.isFinite(Number(dot?.shotIdx)) ? Math.round(Number(dot.shotIdx)) : dotIdx) + 1}`;
+      }
+
+      function syncSidebarTransitionToDot(dot) {
+        if (!dot) return;
+        const tr = normalizeCamDotTransition(dot.transition);
+        const selVal = tr === 'hard' ? 'cut' : 'glide';
+        state.camTransitionStyle = selVal;
+        const trEl = $('camTransitionStyle');
+        if (trEl) trEl.value = selVal;
+      }
+
       function renderCamTrack() {
         const track = $('camTrackStage');
         if (!track) return;
-        track.querySelectorAll('.cam-dot').forEach((el) => el.remove());
-        const dur = Math.max(0.1, timeline.duration);
+        track.querySelectorAll('.cam-dot, .cam-glide-line').forEach((el) => el.remove());
         const dots = Array.isArray(state.camDots) ? state.camDots : [];
         track.classList.toggle('is-empty', dots.length === 0);
 
-        dots.forEach((dot) => {
+        dots.forEach((dot, idx) => {
+          const dotTr = normalizeCamDotTransition(dot.transition);
+          const leftPct = timeToViewPct(dot.time);
+
+          if (idx > 0 && dotTr === 'smooth') {
+            const prevPct = timeToViewPct(dots[idx - 1].time);
+            const seg = document.createElement('div');
+            seg.className = 'cam-glide-line';
+            seg.style.left = `${Math.min(prevPct, leftPct).toFixed(3)}%`;
+            seg.style.width = `${Math.max(0, Math.abs(leftPct - prevPct)).toFixed(3)}%`;
+            track.appendChild(seg);
+          }
+
           const el = document.createElement('div');
-          el.className = `cam-dot${dot.id === selectedCamDotId ? ' selected' : ''}${selectedClipIds.has(`cam:${dot.id}`) ? ' multi-selected' : ''}`;
+          const trClass = dotTr === 'hard' ? ' is-hard' : ' is-smooth';
+          const trLabel = dotTr === 'hard' ? 'Hard Cut' : 'Smooth';
+          el.className = `cam-dot${trClass}${dot.id === selectedCamDotId ? ' selected' : ''}${selectedClipIds.has(`cam:${dot.id}`) ? ' multi-selected' : ''}`;
           el.dataset.camDotId = dot.id;
-          el.style.left = `${timeToViewPct(dot.time).toFixed(3)}%`;
-          el.title = `Cam Cut @ ${formatTime(dot.time)} — Click to preview · Shift/Ctrl+Click to multi-select · Drag to move · Double/Right-click to remove`;
+          el.style.left = `${leftPct.toFixed(3)}%`;
+          el.title = `${getCamDotShotName(dot, idx)} @ ${formatTime(dot.time)} [${trLabel}] · Alt+Click: toggle · Click: jump · Drag: move · Double/Right-click: remove`;
 
           let dragging = false;
           let moved = false;
@@ -48378,11 +50896,27 @@ if __name__ == "__main__":
           el.addEventListener('pointerdown', (e) => {
             e.stopPropagation();
             if (e.button === 2) return;
+            if (e.altKey) {
+              pushUndoSnapshot('Toggle camera dot transition');
+              dot.transition = dotTr === 'hard' ? 'smooth' : 'hard';
+              selectedCamDotId = dot.id;
+              selectedClipType = 'cam';
+              lastTimelineSelection = 'cam';
+              syncSidebarTransitionToDot(dot);
+              renderCamTrack();
+              syncCameraToTimelineTime(timeline.currentTime, true);
+              if (typeof renderCompositionPass === 'function') {
+                const nowMs = performance.now();
+                renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+              }
+              showToast(`Cam Dot → ${dot.transition === 'hard' ? 'Hard Cut' : 'Smooth'}`);
+              return;
+            }
             if (handleMultiSelectOrGroupDragPointerDown(e, 'cam', dot.id, track, () => {
               selectedCamDotId = dot.id;
               selectedClipType = 'cam';
               lastTimelineSelection = 'cam';
-              applyCamState(dot.cam, state.camTransitionStyle === 'cut');
+              syncSidebarTransitionToDot(dot);
               renderCamTrack();
               seekTimeline(dot.time);
             })) return;
@@ -48407,11 +50941,13 @@ if __name__ == "__main__":
             el.releasePointerCapture?.(e.pointerId);
             state.camDots.sort((a, b) => a.time - b.time);
             selectedCamDotId = dot.id;
+            syncSidebarTransitionToDot(dot);
             if (moved && beforeSnap) pushUndoSnapshot('Move camera keyframe', beforeSnap);
-            applyCamState(dot.cam, state.camTransitionStyle === 'cut');
             renderCamTrack();
             if (!moved) {
               seekTimeline(dot.time);
+            } else {
+              syncCameraToTimelineTime(timeline.currentTime, true);
             }
           });
           el.addEventListener('dblclick', (e) => {
@@ -48444,18 +50980,25 @@ if __name__ == "__main__":
         const prevShot = prevDot && Number.isFinite(Number(prevDot.shotIdx)) ? Number(prevDot.shotIdx) : -1;
         let nextShot = Math.floor(Math.random() * 8);
         if (nextShot === prevShot) nextShot = (nextShot + 1) % 8;
+        const cymBank = (state.scene3dSource === 'preset' && state.demoScene === 'cymatic_powder' && SCENE_AUTO_VIBE_SHOTS.cymatic_powder)
+          ? SCENE_AUTO_VIBE_SHOTS.cymatic_powder
+          : null;
+        const dotCam = cymBank
+          ? { ...defaultCamRig(), ...(cymBank[nextShot % cymBank.length]?.rig || {}) }
+          : generateRandomCamRig(prevCam);
         const dot = {
           id: `cam_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
           time: clamped,
+          transition: getDefaultCamDotTransition(),
           shotIdx: nextShot,
-          cam: generateRandomCamRig(prevCam)
+          cam: dotCam
         };
         state.camDots.push(dot);
         state.camDots.sort((a, b) => a.time - b.time);
         selectedCamDotId = dot.id;
-        applyCamState(dot.cam, state.camTransitionStyle === 'cut');
+        syncCameraToTimelineTime(timeline.currentTime, true);
         renderCamTrack();
-        showToast(`Added Cam Dot @ ${formatTime(clamped)}`);
+        showToast(`Added Cam Dot @ ${formatTime(clamped)} [${dot.transition === 'hard' ? 'Hard Cut' : 'Smooth'}]`);
       }
 
       function syncCameraToTimelineTime(tNow, isSeek = false) {
@@ -48464,42 +51007,25 @@ if __name__ == "__main__":
           lastCamSyncTime = tNow;
           return;
         }
-        const applyDotForLiveMode = (dotIdx, instantFlag) => {
-          const d = dots[dotIdx];
-          if (!d) return;
-          // In standalone shader-world live preview (no stage3d clips), resolve dot onto the active world's 8-shot bank!
-          if (!hasStage3dClipsOnTimeline() && state.scene3dSource === 'preset' && DEMO_SCENES[state.demoScene]?.type === 'shader') {
-            const evalRes = evaluateCamDotsPoseForWorld(dots, d.time + 0.001, 'builtin', state.demoScene, 'cut', 0, null, false);
-            if (evalRes && evalRes.pose) {
-              applyCamState(evalRes.pose, instantFlag, 0.85);
-              if (typeof setAutoVibeShotStatus === 'function') {
-                setAutoVibeShotStatus(`Beat #${evalRes.dotIdx + 1}/${evalRes.totalDots} · Shot ${evalRes.shotIdx + 1}/${evalRes.bankLen} · ${evalRes.shotName}`);
-              }
-              return;
-            }
-          }
-          applyCamState(d.cam, instantFlag);
-        };
         if (isSeek) {
           camRigLastMs = null;
           camRigTransition.active = false;
-          let activeIdx = -1;
-          for (let i = 0; i < dots.length; i++) {
-            if (dots[i].time <= tNow + 0.02) activeIdx = i;
-          }
-          if (activeIdx >= 0) {
-            applyDotForLiveMode(activeIdx, true);
-          }
-          lastCamSyncTime = tNow;
-          return;
         }
-        // Check if playback crossed any dot between lastCamSyncTime and tNow
-        if (lastCamSyncTime >= 0 && tNow >= lastCamSyncTime) {
-          for (let i = 0; i < dots.length; i++) {
-            if (dots[i].time > lastCamSyncTime && dots[i].time <= tNow) {
-              applyDotForLiveMode(i, state.camTransitionStyle === 'cut');
+        // Always evaluate deterministically across [prevDot.t, nextDot.t] using per-dot transition (matches exportViaWebCodecs 1:1)
+        if (!hasStage3dClipsOnTimeline() && state.scene3dSource === 'preset' && (DEMO_SCENES[state.demoScene]?.type === 'shader' || state.demoScene === 'cymatic_powder')) {
+          const evalRes = evaluateCamDotsPoseForWorld(dots, tNow, 'builtin', state.demoScene, state.camTransitionStyle, 0, null, true);
+          if (evalRes && evalRes.pose) {
+            applyCamState(evalRes.pose, true);
+            if (typeof setAutoVibeShotStatus === 'function') {
+              setAutoVibeShotStatus(`Beat #${evalRes.dotIdx + 1}/${evalRes.totalDots} · Shot ${evalRes.shotIdx + 1}/${evalRes.bankLen} · ${evalRes.shotName}`);
             }
+            lastCamSyncTime = tNow;
+            return;
           }
+        }
+        const rawRig = evaluateRawCamDotsRigAt(dots, tNow, state.camTransitionStyle, true);
+        if (rawRig) {
+          applyCamState(rawRig, true);
         }
         lastCamSyncTime = tNow;
       }
@@ -48595,6 +51121,7 @@ if __name__ == "__main__":
             newDots.push({
               id: `cam_${Date.now()}_${i}`,
               time: Number(c.t.toFixed(2)),
+              transition: getDefaultCamDotTransition(),
               shotIdx: drawNextBeatShotIdx(),
               cam
             });
@@ -48761,12 +51288,78 @@ if __name__ == "__main__":
           e.stopPropagation();
           state.enable3d = true;
           if (state.scene3dSource === 'preset') {
-            const picked = pickRandomDemoScene(true);
-            applyWorldChangeToTarget3dClip(picked, { freshSeed: false, undoLabel: 'Auto-vibe 3D world' });
+            if (state.demoScene === 'cymatic_powder') {
+              shuffleCymaticPowderLook(true);
+              state.cymaticCamAngle = 'auto';
+            } else {
+              const picked = pickRandomDemoScene(true);
+              applyWorldChangeToTarget3dClip(picked, { freshSeed: false, undoLabel: 'Auto-vibe 3D world' });
+              if (picked === 'cymatic_powder') {
+                shuffleCymaticPowderLook(false);
+                state.cymaticCamAngle = 'auto';
+              }
+            }
           }
           autoVibeCameraAngle();
           syncThreeNoticeBannerVisibility(false);
           syncAllUI();
+        });
+
+        $('cymaticShuffleLookBtn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          shuffleCymaticPowderLook(true);
+          if (typeof renderCompositionPass === 'function') {
+            const nowMs = performance.now();
+            renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+          }
+        });
+
+        $('cymaticMode')?.addEventListener('change', (e) => {
+          const modeVal = e.target.value === 'swarm' ? 'swarm' : 'mandala';
+          state.cymaticMode = modeVal;
+          if (modeVal === 'swarm' && Number(state.cymaticBokeh) < 62) state.cymaticBokeh = 76;
+          if (modeVal === 'mandala' && Number(state.cymaticBokeh) > 68) state.cymaticBokeh = 55;
+          if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
+          if (typeof syncLiveParamsIntoActiveStage3dClip === 'function') syncLiveParamsIntoActiveStage3dClip();
+          if (typeof syncAllUI === 'function') syncAllUI();
+          if (typeof renderCompositionPass === 'function') {
+            const nowMs = performance.now();
+            renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+          }
+        });
+
+        $('cymaticDensity')?.addEventListener('change', (e) => {
+          const val = ['auto', '65k', '147k', '262k'].includes(e.target.value) ? e.target.value : 'auto';
+          state.cymaticDensity = val;
+          if (typeof markCymaticNeedsWarmup === 'function') markCymaticNeedsWarmup();
+          if (typeof syncLiveParamsIntoActiveStage3dClip === 'function') syncLiveParamsIntoActiveStage3dClip();
+          if (typeof syncAllUI === 'function') syncAllUI();
+          if (typeof renderCompositionPass === 'function') {
+            const nowMs = performance.now();
+            renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+          }
+        });
+
+        $('cymaticCamAngle')?.addEventListener('change', (e) => {
+          const val = String(e.target.value || 'auto');
+          state.cymaticCamAngle = val;
+          if (val !== 'auto' && SCENE_AUTO_VIBE_SHOTS.cymatic_powder) {
+            const bank = SCENE_AUTO_VIBE_SHOTS.cymatic_powder;
+            const idx = bank.findIndex((s) => s.id === val);
+            if (idx >= 0 && bank[idx].rig) {
+              currentStage3dShotIdx = idx;
+              const snapNow = !timeline.isPlaying || state.camTransitionStyle === 'cut';
+              applyCamState(bank[idx].rig, snapNow, 1.15);
+              setAutoVibeShotStatus(`Shot ${idx + 1}/${bank.length} · ${bank[idx].name}`);
+            }
+          } else {
+            setAutoVibeShotStatus('');
+          }
+          if (typeof syncLiveParamsIntoActiveStage3dClip === 'function') syncLiveParamsIntoActiveStage3dClip();
+          if (typeof renderCompositionPass === 'function') {
+            const nowMs = performance.now();
+            renderCompositionPass(nowMs, (nowMs - bootTimeMs) / 1000, false);
+          }
         });
 
         // Remove duplicate conflicting #demoScene / #shuffleSceneBtn listeners (handled cleanly by applyWorldChangeToTarget3dClip above)
@@ -48873,6 +51466,8 @@ if __name__ == "__main__":
             initThreeStage();
           } else if (state.scene3dSource === 'preset' && state.demoScene === 'ashen_canopy') {
             buildAshenCanopyScene();
+          } else if (state.scene3dSource === 'preset' && state.demoScene === 'cymatic_powder') {
+            buildCymaticPowderScene();
           }
           syncAllUI();
         });
@@ -49041,7 +51636,7 @@ if __name__ == "__main__":
 
         const verEl = $('csSplashVer');
         if (verEl) {
-          verEl.textContent = 'v' + (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.0.0');
+          verEl.textContent = 'v1.1';
         }
         setSplashStatus('Initializing engine...');
         // Hard safety ceiling so splash never traps user if GPU context fails
